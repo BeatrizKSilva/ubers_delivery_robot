@@ -25,31 +25,16 @@
     <visual>  <!-- so aparencia -->
       <geometry><mesh filename="package://uber_robot_description/meshes/uber_robot.dae"/></geometry>
     </visual>
-    <!-- Colisao em 2 caixas com uma FRESTA na altura do LiDAR (z 0,24 a 0,36),
-         para o laser nao bater no proprio corpo -->
-    <collision name="saia">
-      <origin xyz="0 0 0.16"/><geometry><box size="${L} ${W} 0.16"/></geometry>
-    </collision>
+    <!-- SEM colisao no corpo (decisao do projeto, testada): no Gazebo Classic/ODE o LiDAR
+         as vezes enxergava a caixa de colisao do proprio corpo (0 a 30% dos raios, aleatorio).
+         So rodas e rodizios colidem. "Colisao" com o mundo e medida pelo LiDAR
+         (obstaculo a menos de 5 cm da borda do robo), ver o script de entregas. -->
     <inertial>  <!-- 45 kg, centro de massa baixo = nao tomba -->
-      <origin xyz="0 0 0.30"/><mass value="40"/>
+      <origin xyz="0 0 0.25"/><mass value="45"/>
       <inertia ixx="${45*(W*W+0.9*0.9)/12}" iyy="${45*(L*L+0.9*0.9)/12}" izz="${45*(L*L+W*W)/12}"
                ixy="0" ixz="0" iyz="0"/>
     </inertial>
   </link>
-
-  <!-- Corpo superior em um link SEPARADO (junta fixa preservada). Motivo: com tudo num link so,
-       o LiDAR via o proprio robo quando ele inclinava um pouco (testado). Separado, nao ve. -->
-  <link name="corpo_link">
-    <collision name="corpo">
-      <origin xyz="0 0 0.70"/><geometry><box size="${L} ${W} 0.68"/></geometry>
-    </collision>
-    <inertial><origin xyz="0 0 0.70"/><mass value="5"/>
-      <inertia ixx="0.32" iyy="0.45" izz="0.39" ixy="0" ixz="0" iyz="0"/></inertial>
-  </link>
-  <joint name="junta_corpo" type="fixed">
-    <parent link="base_link"/><child link="corpo_link"/><origin xyz="0 0 0"/>
-  </joint>
-  <gazebo reference="junta_corpo"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
 
   <!-- Rodas motrizes (invisiveis: as rodas do mesh ja aparecem) -->
   <xacro:macro name="roda" params="nome y">
@@ -102,7 +87,7 @@
         <noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise>
       </ray>
       <plugin name="lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
-        <ros><remapping>~/out:=scan</remapping></ros>
+        <ros><remapping>~/out:=scan_raw</remapping></ros>
         <output_type>sensor_msgs/LaserScan</output_type>
         <frame_name>lidar_link</frame_name>
       </plugin>

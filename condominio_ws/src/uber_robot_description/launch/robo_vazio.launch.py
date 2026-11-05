@@ -28,6 +28,9 @@ def generate_launch_description():
                                  condition=__import__('launch.conditions', fromlist=['IfCondition']).IfCondition(gui)),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': robot_desc, 'use_sim_time': True}]),
+        # filtro: /scan_raw (bruto) -> /scan (sem o proprio robo)
+        Node(package='uber_robot_description', executable='filtro_scan.py',
+             parameters=[{'use_sim_time': True}]),
         Node(package='gazebo_ros', executable='spawn_entity.py', output='screen',
              arguments=['-topic', 'robot_description', '-entity', 'uber_robot',
                         '-x', LaunchConfiguration('x'), '-y', LaunchConfiguration('y'),

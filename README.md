@@ -37,15 +37,20 @@ condominio_ws/src/uber_robot_description robô: URDF, mesh, launch e teste
   Ficou um pouco maior que os 0,6 m do pedido original, para bater com o robô real.
 - **Base diferencial:** 2 rodas motrizes no meio e 2 rodízios sem atrito na frente e atrás.
   Os rodízios ficam 4 mm acima do chão, para o peso ficar nas rodas e elas não patinarem. Esse problema apareceu nos testes.
-- **Massa:** 45 kg no total, com o centro de massa baixo para não tombar. O robô real pesa cerca de 73 kg.
-  Usamos menos para a física ficar mais estável.
+- **Massa:** 45 kg no total, com o centro de massa a 0,25 m do chão (o robô real pesa cerca de 73 kg).
 - **Velocidade máxima** de cerca de 0,5 m/s. O limite fica no Nav2, na Etapa 4.
 - **Sensores:**
-  - LiDAR 2D de 360 amostras a 10 Hz, a 0,30 m do chão, numa "fresta" da colisão.
-  - Câmera frontal de 640×480 a 10 Hz.
-  - IMU a 50 Hz.
-- **Por que o corpo superior está num link separado:** com tudo num link só, o LiDAR "via" o próprio robô
-  quando ele inclinava 1,5° ao frear. Separar resolveu (testado).
+  - LiDAR 2D de 360 amostras a 10 Hz, a 0,30 m do chão. Ele publica em `/scan_raw`, e o `filtro_scan.py` republica em `/scan`.
+  - Câmera frontal de 640×480 a 10 Hz (`/camera/frontal/image_raw`).
+  - IMU a 50 Hz (`/imu`).
+- **Decisão importante: o corpo NÃO tem colisão, só as rodas e os rodízios têm.**
+  Com uma caixa de colisão no corpo, o Gazebo Classic (física ODE) às vezes fazia o LiDAR enxergar o próprio robô,
+  de 0 a 30% dos raios e de forma aleatória, mesmo com o laser 10 cm abaixo da caixa.
+  Testamos 4 variações: com caixa o melhor resultado foi 4 de 5 rodadas limpas; sem caixa, 5 de 5.
+  Consequência: se o Nav2 errar, o corpo atravessa paredes em vez de bater. Por isso as "colisões" das métricas
+  são medidas pelo LiDAR (obstáculo a menos de 5 cm da borda do robô).
+  A versão com caixa está guardada em `ferramentas/uber_robot_com_caixa.urdf.xacro.bak`.
+- **`filtro_scan.py`:** segurança extra. Apaga as leituras que caem dentro do retângulo do robô.
 - **Rodas:** as rodas do mesh não giram. Elas fazem parte do visual, e as rodas físicas são invisíveis.
 
 ### Teste do robô (sem janela)
@@ -62,4 +67,5 @@ Para ver com janela: `ros2 launch uber_robot_description robo_vazio.launch.py gu
 |---|---|---|
 | `gzserver ... exit code -11` ao iniciar | Falha intermitente do Gazebo 11 no WSL (cerca de 1 vez em 3) | A função `subir_sim` já tenta de novo até 3 vezes |
 | Gazebo lento | O OpenGL estava usando a Intel ou a CPU | O `ambiente.sh` define `GALLIUM_DRIVER=d3d12` e `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` |
+| Teste com distâncias estranhas (0 m ou 2,6 m) | O teste media o tempo do relógio do PC, e não o da simulação | Corrigido: o teste usa `use_sim_time` |
 | `trimesh` dá erro de numpy | O numpy do sistema é antigo (1.21) | A venv `~/condominio_ws/.venv` usa numpy 1.26.4 |
