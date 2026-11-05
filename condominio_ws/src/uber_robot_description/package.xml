@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>uber_robot_description</name>
+  <version>0.1.0</version>
+  <description>Robo de entregas (visual: "Uber's delivery robot" por RoboticModels, CC-BY-4.0) para Gazebo Classic + Nav2</description>
+  <maintainer email="beatrizkauany22@gmail.com">BeatrizKSilva</maintainer>
+  <license>MIT (codigo) / CC-BY-4.0 (mesh)</license>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <export>
+    <build_type>ament_python</build_type>
+    <!-- faz o Gazebo achar package://uber_robot_description/meshes/... -->
+    <gazebo_ros gazebo_model_path="${prefix}/.."/>
+  </export>
+</package>

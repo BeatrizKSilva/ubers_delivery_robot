@@ -1,0 +1,11 @@
+Model Information:
+* title:	Uber's delivery robot
+* source:	https://sketchfab.com/3d-models/ubers-delivery-robot-8a31364eefb44b6db6be58fb8e5c737b
+* author:	RoboticModels (https://sketchfab.com/RoboticModels)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Uber's delivery robot" (https://sketchfab.com/3d-models/ubers-delivery-robot-8a31364eefb44b6db6be58fb8e5c737b) by RoboticModels (https://sketchfab.com/RoboticModels) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

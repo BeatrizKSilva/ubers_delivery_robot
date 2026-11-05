@@ -1,0 +1,23 @@
+# ambiente.sh - carregue com: source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
+export PROJ=/mnt/c/Users/beatr/Downloads/ubers_delivery_robot
+export WS=~/condominio_ws
+source /opt/ros/humble/setup.bash
+[ -f $WS/install/setup.bash ] && source $WS/install/setup.bash
+source /usr/share/gazebo/setup.sh
+# OpenGL pela placa NVIDIA (sem isso o WSL usa a Intel ou CPU)
+export GALLIUM_DRIVER=d3d12
+export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+export ROS_DOMAIN_ID=42          # isola de outros ROS na rede
+compilar(){ (cd $WS && colcon build --base-paths $PROJ/condominio_ws/src "$@") && source $WS/install/setup.bash; }
+parar_sim(){ pkill -INT -f "ros2 launch" 2>/dev/null; sleep 2; pkill -9 -x gzserver; pkill -9 -x gzclient; pkill -f robot_state_publisher; local k; for k in 1 2 3 4 5 6 7 8 9 10; do pgrep -x gzserver >/dev/null || break; sleep 1; done; }
+# subir_sim <log> <comando launch...>: sobe a simulacao e, se o gzserver cair na partida
+# (segfault intermitente do Gazebo 11 no WSL, visto ~1 em 3 vezes), tenta de novo ate 3x.
+subir_sim(){ local log=$1; shift; local t
+  for t in 1 2 3; do
+    parar_sim
+    setsid "$@" > "$log" 2>&1 & SIM_PID=$!
+    sleep 22
+    if ! grep -q "exit code -11" "$log" && pgrep -x gzserver >/dev/null; then echo "simulacao no ar (tentativa $t)"; return 0; fi
+    echo "gzserver caiu na partida (tentativa $t), repetindo..."
+  done
+  return 1; }

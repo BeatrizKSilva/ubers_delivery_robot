@@ -1,0 +1,8 @@
+ponte/
+diagnostico.txt
+build/
+install/
+log/
+__pycache__/
+*.pyc
+resultados/*.mp4
