@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!-- GERADO por ferramentas/gerar_mundo.py: edite o script, nao este arquivo -->
+<sdf version="1.6">
+  <world name="condominio">
+    <physics type="ode"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor>
+      <real_time_update_rate>500</real_time_update_rate></physics>
+    <scene><shadows>false</shadows><grid>false</grid><ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.7 0.8 0.95 1</background></scene>
+    <light name="sol" type="directional"><cast_shadows>false</cast_shadows><pose>0 0 30 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular><direction>-0.4 0.3 -0.9</direction></light>
+    <model name="chao"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="grama_geral"><pose>0.0 29.0 0.002 0 0 0</pose>
+        <geometry><box><size>68 86 0.004</size></box></geometry>
+        <material><ambient>0.35 0.55 0.30 1</ambient><diffuse>0.35 0.55 0.30 1</diffuse></material></visual>
+      <visual name="rua_entrada"><pose>0.0 -4.5 0.006 0 0 0</pose>
+        <geometry><box><size>6 15 0.004</size></box></geometry>
+        <material><ambient>0.25 0.25 0.27 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse></material></visual>
+      <visual name="rua_baixo"><pose>0.0 6.0 0.006 0 0 0</pose>
+        <geometry><box><size>34 6 0.004</size></box></geometry>
+        <material><ambient>0.25 0.25 0.27 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse></material></visual>
+      <visual name="rua_topo"><pose>0.0 50.0 0.006 0 0 0</pose>
+        <geometry><box><size>34 6 0.004</size></box></geometry>
+        <material><ambient>0.25 0.25 0.27 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse></material></visual>
+      <visual name="rua_esq"><pose>-14.0 28.0 0.006 0 0 0</pose>
+        <geometry><box><size>6 50 0.004</size></box></geometry>
+        <material><ambient>0.25 0.25 0.27 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse></material></visual>
+      <visual name="rua_dir"><pose>14.0 28.0 0.006 0 0 0</pose>
+        <geometry><box><size>6 50 0.004</size></box></geometry>
+        <material><ambient>0.25 0.25 0.27 1</ambient><diffuse>0.25 0.25 0.27 1</diffuse></material></visual>
+      <visual name="calc_esq_fora"><pose>-18.0 28.0 0.01 0 0 0</pose>
+        <geometry><box><size>2 54 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_dir_fora"><pose>18.0 28.0 0.01 0 0 0</pose>
+        <geometry><box><size>2 54 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_topo_fora"><pose>0.0 54.0 0.01 0 0 0</pose>
+        <geometry><box><size>38 2 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_baixo_fora_e"><pose>-11.0 2.0 0.01 0 0 0</pose>
+        <geometry><box><size>16 2 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_baixo_fora_d"><pose>11.0 2.0 0.01 0 0 0</pose>
+        <geometry><box><size>16 2 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_esq_dentro"><pose>-10.0 28.0 0.01 0 0 0</pose>
+        <geometry><box><size>2 38 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_dir_dentro"><pose>10.0 28.0 0.01 0 0 0</pose>
+        <geometry><box><size>2 38 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_baixo_dentro"><pose>0.0 10.0 0.01 0 0 0</pose>
+        <geometry><box><size>18 2 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="calc_topo_dentro"><pose>0.0 46.0 0.01 0 0 0</pose>
+        <geometry><box><size>18 2 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+      <visual name="portaria_piso"><pose>0.0 -6.5 0.004 0 0 0</pose>
+        <geometry><box><size>18 11 0.004</size></box></geometry>
+        <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material></visual>
+    </link></model>
+    <model name="muro"><static>true</static><link name="link">
+      <collision name="c0"><pose>0.0 -14.1 1.0 0 0 0</pose><geometry><box><size>68 0.1999999999999993 2.0</size></box></geometry></collision>
+      <visual name="v0"><pose>0.0 -14.1 1.0 0 0 0</pose><geometry><box><size>68 0.1999999999999993 2.0</size></box></geometry><material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+      <collision name="c1"><pose>0.0 72.1 1.0 0 0 0</pose><geometry><box><size>68 0.20000000000000284 2.0</size></box></geometry></collision>
+      <visual name="v1"><pose>0.0 72.1 1.0 0 0 0</pose><geometry><box><size>68 0.20000000000000284 2.0</size></box></geometry><material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+      <collision name="c2"><pose>-34.1 29.0 1.0 0 0 0</pose><geometry><box><size>0.20000000000000284 86 2.0</size></box></geometry></collision>
+      <visual name="v2"><pose>-34.1 29.0 1.0 0 0 0</pose><geometry><box><size>0.20000000000000284 86 2.0</size></box></geometry><material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+      <collision name="c3"><pose>34.1 29.0 1.0 0 0 0</pose><geometry><box><size>0.20000000000000284 86 2.0</size></box></geometry></collision>
+      <visual name="v3"><pose>34.1 29.0 1.0 0 0 0</pose><geometry><box><size>0.20000000000000284 86 2.0</size></box></geometry><material><ambient>0.85 0.82 0.75 1</ambient><diffuse>0.85 0.82 0.75 1</diffuse></material></visual>
+    </link></model>
+    <include><uri>model://house_1</uri><name>casa_1</name><static>true</static>
+      <pose>-26.00 11.00 0 0 0 1.5708</pose></include>
+    <include><uri>model://house_2</uri><name>casa_2</name><static>true</static>
+      <pose>-26.00 28.00 0 0 0 1.5708</pose></include>
+    <include><uri>model://house_3</uri><name>casa_3</name><static>true</static>
+      <pose>-26.00 45.00 0 0 0 1.5708</pose></include>
+    <include><uri>model://house_1</uri><name>casa_4</name><static>true</static>
+      <pose>-8.00 62.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://house_2</uri><name>casa_5</name><static>true</static>
+      <pose>8.00 62.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://house_3</uri><name>casa_6</name><static>true</static>
+      <pose>26.00 45.00 0 0 0 -1.5708</pose></include>
+    <include><uri>model://house_1</uri><name>casa_7</name><static>true</static>
+      <pose>26.00 28.00 0 0 0 -1.5708</pose></include>
+    <include><uri>model://house_2</uri><name>casa_8</name><static>true</static>
+      <pose>26.00 11.00 0 0 0 -1.5708</pose></include>
+    <include><uri>model://security_booth</uri><name>guarita</name><static>true</static>
+      <pose>7.50 -6.50 0 0 0 0.0000</pose></include>
+    <include><uri>model://stop_sign</uri><name>pare</name><static>true</static>
+      <pose>3.60 1.60 0 0 0 3.1416</pose></include>
+    <include><uri>model://fence</uri><name>cerca_1</name><static>true</static>
+      <pose>-6.00 -2.00 0 0 0 1.5708</pose></include>
+    <include><uri>model://fence</uri><name>cerca_2</name><static>true</static>
+      <pose>-11.00 -2.00 0 0 0 1.5708</pose></include>
+    <include><uri>model://standing_person</uri><name>porteiro</name><static>true</static>
+      <pose>5.00 -9.50 0 0 0 1.5708</pose></include>
+    <include><uri>model://fire_hydrant</uri><name>hidrante</name><static>true</static>
+      <pose>-19.50 6.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://construction_cone</uri><name>cone_1</name><static>true</static>
+      <pose>-17.90 35.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://construction_cone</uri><name>cone_2</name><static>true</static>
+      <pose>-17.60 35.80 0 0 0 0.0000</pose></include>
+    <include><uri>model://construction_cone</uri><name>cone_3</name><static>true</static>
+      <pose>0.80 6.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_o0</name><static>true</static>
+      <pose>-19.70 21.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_l0</name><static>true</static>
+      <pose>19.70 21.00 0 0 0 3.1416</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_o1</name><static>true</static>
+      <pose>-19.70 35.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_l1</name><static>true</static>
+      <pose>19.70 35.00 0 0 0 3.1416</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_o2</name><static>true</static>
+      <pose>-19.70 49.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://lamp_post</uri><name>poste_l2</name><static>true</static>
+      <pose>19.70 49.00 0 0 0 3.1416</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_1</name><static>true</static>
+      <pose>-19.60 14.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_2</name><static>true</static>
+      <pose>-19.60 31.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_3</name><static>true</static>
+      <pose>-19.60 48.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_4</name><static>true</static>
+      <pose>-5.00 55.60 0 0 0 1.5708</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_5</name><static>true</static>
+      <pose>11.00 55.60 0 0 0 1.5708</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_6</name><static>true</static>
+      <pose>19.60 48.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_7</name><static>true</static>
+      <pose>19.60 31.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://mailbox</uri><name>correio_8</name><static>true</static>
+      <pose>19.60 14.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://oak_tree</uri><name>arvore_0</name><static>true</static>
+      <pose>-5.00 18.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://pine_tree</uri><name>arvore_1</name><static>true</static>
+      <pose>5.00 18.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://oak_tree</uri><name>arvore_2</name><static>true</static>
+      <pose>-5.00 38.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://pine_tree</uri><name>arvore_3</name><static>true</static>
+      <pose>5.00 38.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://bench</uri><name>banco_1</name><static>true</static>
+      <pose>-2.00 28.00 0 0 0 0.0000</pose></include>
+    <include><uri>model://bench</uri><name>banco_2</name><static>true</static>
+      <pose>2.00 28.00 0 0 0 3.1416</pose></include>
+    <include><uri>model://trash_bin</uri><name>lixo_1</name><static>true</static>
+      <pose>0.00 31.50 0 0 0 0.0000</pose></include>
+    <include><uri>model://trash_bin</uri><name>lixo_2</name><static>true</static>
+      <pose>-12.00 1.50 0 0 0 0.0000</pose></include>
+  </world>
+</sdf>

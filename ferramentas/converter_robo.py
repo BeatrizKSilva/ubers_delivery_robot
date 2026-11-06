@@ -20,7 +20,7 @@ from collada import material, source, geometry, scene
 
 ORIGEM, DESTINO = sys.argv[1], sys.argv[2]
 COMPRIMENTO_ALVO = float(sys.argv[3]) if len(sys.argv) > 3 else 0.79   # Serve real ~0,79 m
-MAX_FACES_POR_MALHA = 4000                                             # limite do decimate
+MAX_FACES_POR_MALHA = int(sys.argv[4]) if len(sys.argv) > 4 else 4000   # limite do decimate
 
 cena = trimesh.load(ORIGEM, force="scene")
 

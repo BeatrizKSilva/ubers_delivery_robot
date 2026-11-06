@@ -3,7 +3,7 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.actions import Node
@@ -15,9 +15,12 @@ def generate_launch_description():
     xacro_file = os.path.join(pkg, 'urdf', 'uber_robot.urdf.xacro')
     gui = LaunchConfiguration('gui')
     world = LaunchConfiguration('world')
-    robot_desc = ParameterValue(Command(['xacro ', xacro_file]), value_type=str)
+    robot_desc = ParameterValue(Command(['xacro ', xacro_file, ' camera:=', LaunchConfiguration('camera'), ' mesh:=', LaunchConfiguration('mesh')]), value_type=str)
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='false'),
+        DeclareLaunchArgument('camera', default_value='true'),
+        DeclareLaunchArgument('mesh', default_value='uber_robot_leve.dae'),
+        DeclareLaunchArgument('atraso_spawn', default_value='12.0'),
         DeclareLaunchArgument('world', default_value=os.path.join(gz, 'worlds', 'empty.world')),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
@@ -31,8 +34,11 @@ def generate_launch_description():
         # filtro: /scan_raw (bruto) -> /scan (sem o proprio robo)
         Node(package='uber_robot_description', executable='filtro_scan.py',
              parameters=[{'use_sim_time': True}]),
+        # espera o Gazebo terminar de carregar o mundo antes de colocar o robo:
+        # com a camera, colocar cedo demais derrubava o gzserver (segfault, testado)
+        TimerAction(period=LaunchConfiguration('atraso_spawn'), actions=[
         Node(package='gazebo_ros', executable='spawn_entity.py', output='screen',
              arguments=['-topic', 'robot_description', '-entity', 'uber_robot',
                         '-x', LaunchConfiguration('x'), '-y', LaunchConfiguration('y'),
-                        '-z', '0.02', '-Y', LaunchConfiguration('yaw')]),
+                        '-z', '0.02', '-Y', LaunchConfiguration('yaw')])]),
     ])

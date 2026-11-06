@@ -117,3 +117,26 @@ Todos foram baixados do Gazebo Fuel (https://app.gazebosim.org/fuel), sem login,
 | `Unable to find uri[model://...]` e abertura lenta | Caminho dos modelos errado; o Gazebo tentava baixar da internet | Corrigido no `package.xml`, e `GAZEBO_MODEL_DATABASE_URI=""` está no `ambiente.sh` |
 | Pedestre "voando" e invisível ao LiDAR | Actor com z=1,0 | Os pés ficam em z=0 |
 | Vários `filtro_scan` rodando ao mesmo tempo | Processos de testes antigos que não morreram | O `parar_sim` agora mata todos com `-9` |
+
+## Mapa e Nav2 (Etapa 4)
+- **Como o mapa foi gerado (automático):**
+  1. Abre o `condominio_mapeamento.world`, que é o mundo sem pedestres e sem cachorro, para eles não virarem "paredes" no mapa.
+  2. Liga o SLAM Toolbox.
+  3. O `explorar_mapa.py` dirige o robô por uma rota fixa nas ruas.
+  4. O `map_saver` grava o resultado em `condominio_mundo/maps/condominio.yaml` e `.pgm`.
+  5. Uma prévia fica em `resultados/mapa_condominio.png`.
+- **O frame do mapa é igual ao do mundo.** O plugin da base publica a odometria já em coordenadas do mundo, então as coordenadas do `casas.yaml` valem direto no Nav2.
+- **Nav2:** o `ferramentas/configurar_nav.py` parte dos arquivos padrão do ROS e muda só o necessário:
+  - Footprint (contorno do robô) de 0,84 × 0,62 m, que é o robô com 2,5 cm de folga.
+  - Inflação, que é a margem de segurança das paredes: 0,9 m no mapa global e 0,7 m no local.
+  - Velocidade máxima de 0,5 m/s.
+  - Pose inicial da AMCL na portaria.
+  - `allow_unknown: false`: o miolo da praça ficou "desconhecido" no mapa, e assim o robô não planeja passar por lá.
+- **Teste:** portaria → casa 1 em 63 s, e casa 1 → portaria em 58 s. O obstáculo mais próximo ficou a 0,80 m, então o robô não raspou em nada.
+- **Mapear de novo:** veja o job `ponte/feitos/060_mapear.sh` (cerca de 10 min de simulação).
+
+| Problema | Causa | Solução |
+|---|---|---|
+| gzserver cai (segfault) logo depois de colocar o robô | Mesh de 61 mil triângulos + câmera | Mesh `uber_robot_leve.dae`, com 44 mil (0 quedas em 5, contra 2 a 3 em 5) |
+| Robô "travado" na frente da casa 4 durante o mapeamento | O script somava (0, −6) a uma odometria que já estava no mundo | Corrigido; o explorador agora também pula pontos onde fica preso |
+| Mapeamento lento ou instável | Câmera ligada sem necessidade | O mapeamento roda com `camera:=false` |

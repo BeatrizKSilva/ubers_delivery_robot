@@ -148,11 +148,15 @@ for i, (x0, x1, y0, y1) in enumerate(MUROS):
 w.append("    </link></model>\n")
 for n, mod, x, y, yaw, _ in CASAS:
     w.append(incluir(mod, f"casa_{n}", x, y, yaw))
-w += [incluir(*a) for a in ADERECOS]
-w += [pedestre(*p) for p in PEDESTRES]
-w.append("  </world>\n</sdf>\n")
+base = list(w)
 os.makedirs(f"{PKG}/worlds", exist_ok=True)
+# mundo completo (com pedestres e cachorro)
+w = base + [incluir(*a) for a in ADERECOS] + [pedestre(*p) for p in PEDESTRES] + ["  </world>\n</sdf>\n"]
 open(f"{PKG}/worlds/condominio.world", "w").write("".join(w))
+# mundo para gerar o MAPA: sem o que se move ou nao e "parede" (pedestres e cachorro),
+# senao eles virariam obstaculos fixos no mapa
+w = base + [incluir(*a) for a in ADERECOS if a[0] != "dog"] + ["  </world>\n</sdf>\n"]
+open(f"{PKG}/worlds/condominio_mapeamento.world", "w").write("".join(w))
 
 # ------------------------------------------------------------------ casas.yaml
 y = ["# GERADO por ferramentas/gerar_mundo.py",

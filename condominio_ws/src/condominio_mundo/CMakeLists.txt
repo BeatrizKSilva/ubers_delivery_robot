@@ -12,5 +12,5 @@ add_library(ActorCollisionsPlugin SHARED src/ActorCollisionsPlugin.cc)
 target_link_libraries(ActorCollisionsPlugin ${GAZEBO_LIBRARIES})
 install(TARGETS ActorCollisionsPlugin LIBRARY DESTINATION lib)
 
-install(DIRECTORY models worlds launch config DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY models worlds launch config maps DESTINATION share/${PROJECT_NAME})
 ament_package()

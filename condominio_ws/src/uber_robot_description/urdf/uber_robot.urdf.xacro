@@ -7,6 +7,8 @@
   Medidas reais de referencia (Serve Robotics): ~0,79 x 0,64 x 1,05 m, ~73 kg.
 -->
 <robot name="uber_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="camera" default="true"/>
+  <xacro:arg name="mesh" default="uber_robot_leve.dae"/>  <!-- 44 mil triangulos: com o de 61 mil o gzserver caia (segfault) ao ligar a camera, testado 0/5 vs 2-3/5 -->   <!-- false = sem camera (diagnostico) -->
   <xacro:property name="L" value="0.79"/>   <!-- comprimento -->
   <xacro:property name="W" value="0.56"/>   <!-- largura do corpo de colisao -->
   <xacro:property name="r_roda" value="0.10"/>
@@ -23,7 +25,7 @@
 
   <link name="base_link">
     <visual>  <!-- so aparencia -->
-      <geometry><mesh filename="package://uber_robot_description/meshes/uber_robot.dae"/></geometry>
+      <geometry><mesh filename="package://uber_robot_description/meshes/$(arg mesh)"/></geometry>
     </visual>
     <!-- SEM colisao no corpo (decisao do projeto, testada): no Gazebo Classic/ODE o LiDAR
          as vezes enxergava a caixa de colisao do proprio corpo (0 a 30% dos raios, aleatorio).
@@ -94,6 +96,7 @@
     </sensor>
   </gazebo>
 
+  <xacro:if value="$(arg camera)">
   <!-- Camera frontal 640x480 @ 10 Hz -->
   <gazebo reference="camera_link">
     <sensor name="camera" type="camera">
@@ -110,6 +113,8 @@
       </plugin>
     </sensor>
   </gazebo>
+
+  </xacro:if>
 
   <!-- IMU -->
   <gazebo reference="imu_link">
