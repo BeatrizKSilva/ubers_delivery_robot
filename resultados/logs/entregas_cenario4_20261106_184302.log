@@ -1,0 +1,12 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   25.0s] obstaculo extra colocado em (-14.0, 19.0)
+[   25.2s] obstaculo extra colocado em (-16.8, 23.5)
+[   25.4s]   de (0.0, -6.0): casa 2=38 m, casa 6=54 m -> casa 2
+[   25.5s]   de (-18, 28): casa 6=40 m -> casa 6
+[   25.5s] ordem (vizinho mais proximo): [2, 6] | ~79 m ate a ultima casa
+[   25.5s] [1/2] indo para a casa 2 (tentativa 1)
+[  109.1s]   pacote deixado na frente da casa 2; esperando 3 s
+[  112.1s] [2/2] indo para a casa 6 (tentativa 1)
+[  195.8s]   pacote deixado na frente da casa 6; esperando 3 s
+[  198.8s] voltando para a portaria
+[  314.3s] FIM: 2/2 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal: 0, tempo total: 289 s

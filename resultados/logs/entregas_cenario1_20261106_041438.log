@@ -1,0 +1,7 @@
+[    0.0s] cenario cenario1: Uma entrega | pedidos: [3]
+[   32.0s]   de (0.0, -6.0): casa 3=54 m -> casa 3
+[   32.0s] ordem (vizinho mais proximo): [3] | ~54 m ate a ultima casa
+[   32.0s] [1/1] indo para a casa 3 (tentativa 1)
+[  145.6s]   pacote deixado na frente da casa 3; esperando 3 s
+[  148.6s] voltando para a portaria
+[  269.4s] FIM: 1/1 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal: 0, tempo total: 237 s

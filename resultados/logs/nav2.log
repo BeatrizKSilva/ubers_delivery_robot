@@ -1,486 +1,630 @@
-[INFO] [launch]: All log files can be found below /home/beatr/.ros/log/2026-11-06-02-44-43-439164-Justablumoon-84503
+[INFO] [launch]: All log files can be found below /home/beatr/.ros/log/2026-11-06-18-42-59-194369-Justablumoon-187698
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [map_server-1]: process started with pid [84505]
-[INFO] [amcl-2]: process started with pid [84507]
-[INFO] [lifecycle_manager-3]: process started with pid [84509]
-[INFO] [controller_server-4]: process started with pid [84511]
-[INFO] [smoother_server-5]: process started with pid [84513]
-[INFO] [planner_server-6]: process started with pid [84515]
-[INFO] [behavior_server-7]: process started with pid [84517]
-[INFO] [bt_navigator-8]: process started with pid [84519]
-[INFO] [waypoint_follower-9]: process started with pid [84521]
-[INFO] [velocity_smoother-10]: process started with pid [84523]
-[INFO] [lifecycle_manager-11]: process started with pid [84525]
-[amcl-2] [INFO] [1793943885.113041138] [amcl]: 
-[amcl-2] 	amcl lifecycle node launched. 
-[amcl-2] 	Waiting on external lifecycle transitions to activate
-[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[amcl-2] [INFO] [1793943885.115019892] [amcl]: Creating
-[lifecycle_manager-11] [INFO] [1793943885.410897087] [lifecycle_manager_navigation]: Creating
-[lifecycle_manager-11] [INFO] [1793943885.420674567] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[waypoint_follower-9] [INFO] [1793943885.723949644] [waypoint_follower]: 
-[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
-[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
-[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[waypoint_follower-9] [INFO] [1793943885.725330203] [waypoint_follower]: Creating
-[controller_server-4] [INFO] [1793943885.908489241] [controller_server]: 
+[INFO] [map_server-1]: process started with pid [187702]
+[INFO] [lifecycle_manager-2]: process started with pid [187704]
+[INFO] [static_transform_publisher-3]: process started with pid [187706]
+[INFO] [controller_server-4]: process started with pid [187708]
+[INFO] [smoother_server-5]: process started with pid [187710]
+[INFO] [planner_server-6]: process started with pid [187712]
+[INFO] [behavior_server-7]: process started with pid [187714]
+[INFO] [bt_navigator-8]: process started with pid [187716]
+[INFO] [waypoint_follower-9]: process started with pid [187720]
+[INFO] [velocity_smoother-10]: process started with pid [187722]
+[INFO] [lifecycle_manager-11]: process started with pid [187725]
+[static_transform_publisher-3] [INFO] [1794001379.412555684] [map_para_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'map' to 'odom'
+[lifecycle_manager-2] [INFO] [1794001379.433677929] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-2] [INFO] [1794001379.435050696] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-4] [INFO] [1794001379.472170098] [controller_server]: 
 [controller_server-4] 	controller_server lifecycle node launched. 
 [controller_server-4] 	Waiting on external lifecycle transitions to activate
 [controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-4] [INFO] [1793943885.928616498] [controller_server]: Creating controller server
-[controller_server-4] [INFO] [1793943885.965483736] [local_costmap.local_costmap]: 
+[controller_server-4] [INFO] [1794001379.475242878] [controller_server]: Creating controller server
+[controller_server-4] [INFO] [1794001379.481521038] [local_costmap.local_costmap]: 
 [controller_server-4] 	local_costmap lifecycle node launched. 
 [controller_server-4] 	Waiting on external lifecycle transitions to activate
 [controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-4] [INFO] [1793943885.968333357] [local_costmap.local_costmap]: Creating Costmap
-[planner_server-6] [INFO] [1793943886.559883143] [planner_server]: 
-[planner_server-6] 	planner_server lifecycle node launched. 
-[planner_server-6] 	Waiting on external lifecycle transitions to activate
-[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[lifecycle_manager-3] [INFO] [1793943886.579964259] [lifecycle_manager_localization]: Creating
-[planner_server-6] [INFO] [1793943886.581351876] [planner_server]: Creating
-[lifecycle_manager-3] [INFO] [1793943886.623640699] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[smoother_server-5] [INFO] [1793943886.636156229] [smoother_server]: 
+[controller_server-4] [INFO] [1794001379.482093985] [local_costmap.local_costmap]: Creating Costmap
+[smoother_server-5] [INFO] [1794001379.499134329] [smoother_server]: 
 [smoother_server-5] 	smoother_server lifecycle node launched. 
 [smoother_server-5] 	Waiting on external lifecycle transitions to activate
 [smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[smoother_server-5] [INFO] [1793943886.641663027] [smoother_server]: Creating smoother server
-[planner_server-6] [INFO] [1793943886.693549291] [global_costmap.global_costmap]: 
+[smoother_server-5] [INFO] [1794001379.500386127] [smoother_server]: Creating smoother server
+[planner_server-6] [INFO] [1794001379.532773132] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1794001379.534384019] [planner_server]: Creating
+[planner_server-6] [INFO] [1794001379.542025328] [global_costmap.global_costmap]: 
 [planner_server-6] 	global_costmap lifecycle node launched. 
 [planner_server-6] 	Waiting on external lifecycle transitions to activate
 [planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-6] [INFO] [1793943886.695638029] [global_costmap.global_costmap]: Creating Costmap
-[velocity_smoother-10] [INFO] [1793943886.845066183] [velocity_smoother]: 
-[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
-[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
-[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[bt_navigator-8] [INFO] [1793943887.321125637] [bt_navigator]: 
-[bt_navigator-8] 	bt_navigator lifecycle node launched. 
-[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
-[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[bt_navigator-8] [INFO] [1793943887.321926281] [bt_navigator]: Creating
-[behavior_server-7] [INFO] [1793943887.459617806] [behavior_server]: 
-[behavior_server-7] 	behavior_server lifecycle node launched. 
-[behavior_server-7] 	Waiting on external lifecycle transitions to activate
-[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[lifecycle_manager-11] [INFO] [1793943887.788563336] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-11] [INFO] [1793943887.788764345] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
-[controller_server-4] [INFO] [1793943887.980204376] [controller_server]: Configuring controller interface
-[controller_server-4] [INFO] [1793943887.982648755] [controller_server]: getting goal checker plugins..
-[controller_server-4] [INFO] [1793943887.983084406] [controller_server]: Controller frequency set to 20.0000Hz
-[controller_server-4] [INFO] [1793943887.983171895] [local_costmap.local_costmap]: Configuring
-[map_server-1] [INFO] [1793943888.078012570] [map_server]: 
+[planner_server-6] [INFO] [1794001379.542631516] [global_costmap.global_costmap]: Creating Costmap
+[map_server-1] [INFO] [1794001379.557697824] [map_server]: 
 [map_server-1] 	map_server lifecycle node launched. 
 [map_server-1] 	Waiting on external lifecycle transitions to activate
 [map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[map_server-1] [INFO] [1793943888.078613836] [map_server]: Creating
-[controller_server-4] [INFO] [1793943888.123610581] [local_costmap.local_costmap]: Using plugin "voxel_layer"
-[controller_server-4] [INFO] [1793943888.145631813] [local_costmap.local_costmap]: Subscribed to Topics: scan
-[controller_server-4] [INFO] [1793943888.203303295] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
-[controller_server-4] [INFO] [1793943888.203421108] [local_costmap.local_costmap]: Using plugin "inflation_layer"
-[controller_server-4] [INFO] [1793943888.207317471] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
-[controller_server-4] [INFO] [1793943888.233364389] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
-[controller_server-4] [INFO] [1793943888.239735998] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
-[controller_server-4] [INFO] [1793943888.246566778] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
-[controller_server-4] [INFO] [1793943888.258748572] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
-[controller_server-4] [INFO] [1793943888.264637868] [controller_server]: Setting transform_tolerance to 0.200000
-[controller_server-4] [INFO] [1793943888.305919757] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
-[controller_server-4] [INFO] [1793943888.307957217] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.308436105] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
-[controller_server-4] [INFO] [1793943888.310587484] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.311199928] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
-[controller_server-4] [INFO] [1793943888.311975232] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.312419175] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
-[controller_server-4] [INFO] [1793943888.313584829] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.314049245] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
-[controller_server-4] [INFO] [1793943888.317220700] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.320055256] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
-[controller_server-4] [INFO] [1793943888.322623480] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.323660151] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
-[controller_server-4] [INFO] [1793943888.325180687] [controller_server]: Critic plugin initialized
-[controller_server-4] [INFO] [1793943888.325255189] [controller_server]: Controller Server has FollowPath  controllers available.
-[lifecycle_manager-11] [INFO] [1793943888.361050752] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
-[smoother_server-5] [INFO] [1793943888.361653646] [smoother_server]: Configuring smoother server
-[lifecycle_manager-3] [INFO] [1793943888.397940631] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-3] [INFO] [1793943888.398171355] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
-[map_server-1] [INFO] [1793943888.402944915] [map_server]: Configuring
-[map_server-1] [INFO] [1793943888.403120895] [map_io]: Loading yaml file: /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.yaml
-[map_server-1] [INFO] [1793943888.404796989] [map_io]: resolution: 0.05
-[map_server-1] [INFO] [1793943888.404855790] [map_io]: origin[0]: -25.7
-[map_server-1] [INFO] [1793943888.404869046] [map_io]: origin[1]: -14.7
-[map_server-1] [INFO] [1793943888.404879552] [map_io]: origin[2]: 0
-[map_server-1] [INFO] [1793943888.404890204] [map_io]: free_thresh: 0.25
-[map_server-1] [INFO] [1793943888.404900340] [map_io]: occupied_thresh: 0.65
-[map_server-1] [INFO] [1793943888.404915475] [map_io]: mode: trinary
-[map_server-1] [INFO] [1793943888.404927972] [map_io]: negate: 0
-[map_server-1] [INFO] [1793943888.407141251] [map_io]: Loading image_file: /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.pgm
-[smoother_server-5] [INFO] [1793943888.414284973] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
-[smoother_server-5] [INFO] [1793943888.414964891] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
-[lifecycle_manager-11] [INFO] [1793943888.440072371] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
-[planner_server-6] [INFO] [1793943888.446483073] [planner_server]: Configuring
-[planner_server-6] [INFO] [1793943888.446593141] [global_costmap.global_costmap]: Configuring
-[planner_server-6] [INFO] [1793943888.498630542] [global_costmap.global_costmap]: Using plugin "static_layer"
-[planner_server-6] [INFO] [1793943888.515224257] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
-[planner_server-6] [INFO] [1793943888.528057255] [global_costmap.global_costmap]: Initialized plugin "static_layer"
-[planner_server-6] [INFO] [1793943888.528156295] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
-[planner_server-6] [INFO] [1793943888.531905859] [global_costmap.global_costmap]: Subscribed to Topics: scan
-[planner_server-6] [INFO] [1793943888.538409681] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
-[planner_server-6] [INFO] [1793943888.538742110] [global_costmap.global_costmap]: Using plugin "inflation_layer"
-[planner_server-6] [INFO] [1793943888.543385531] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
-[planner_server-6] [INFO] [1793943888.580812692] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
-[planner_server-6] [INFO] [1793943888.580956456] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
-[planner_server-6] [INFO] [1793943888.589122216] [planner_server]: Planner Server has GridBased  planners available.
-[lifecycle_manager-11] [INFO] [1793943888.638574550] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
-[behavior_server-7] [INFO] [1793943888.639802349] [behavior_server]: Configuring
-[behavior_server-7] [INFO] [1793943888.672328933] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
-[behavior_server-7] [INFO] [1793943888.675940098] [behavior_server]: Configuring spin
-[behavior_server-7] [INFO] [1793943888.704389293] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
-[behavior_server-7] [INFO] [1793943888.707154359] [behavior_server]: Configuring backup
-[behavior_server-7] [INFO] [1793943888.726876811] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
-[behavior_server-7] [INFO] [1793943888.729126596] [behavior_server]: Configuring drive_on_heading
-[behavior_server-7] [INFO] [1793943888.758390086] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
-[behavior_server-7] [INFO] [1793943888.762537056] [behavior_server]: Configuring assisted_teleop
-[behavior_server-7] [INFO] [1793943888.789566720] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
-[behavior_server-7] [INFO] [1793943888.792023871] [behavior_server]: Configuring wait
-[lifecycle_manager-11] [INFO] [1793943888.809139668] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
-[bt_navigator-8] [INFO] [1793943888.809857111] [bt_navigator]: Configuring
-[map_server-1] [INFO] [1793943888.851842674] [map_io]: Read map /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.pgm: 1034 X 1520 map @ 0.05 m/cell
-[lifecycle_manager-3] [INFO] [1793943888.876130545] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
-[amcl-2] [INFO] [1793943888.878099377] [amcl]: Configuring
-[amcl-2] [INFO] [1793943888.878426225] [amcl]: initTransforms
-[amcl-2] [INFO] [1793943888.917249776] [amcl]: initPubSub
-[amcl-2] [INFO] [1793943888.934219381] [amcl]: Subscribed to map topic.
-[lifecycle_manager-3] [INFO] [1793943888.950522363] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
-[map_server-1] [INFO] [1793943888.950974447] [map_server]: Activating
-[map_server-1] [INFO] [1793943888.957076172] [map_server]: Creating bond (map_server) to lifecycle manager.
-[amcl-2] [INFO] [1793943888.971909452] [amcl]: Received a 1034 X 1520 map @ 0.050 m/pix
-[planner_server-6] [INFO] [1793943888.974750655] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 1034 X 1520 at 0.050000 m/pix
-[lifecycle_manager-3] [INFO] [1793943889.077158848] [lifecycle_manager_localization]: Server map_server connected with bond.
-[lifecycle_manager-3] [INFO] [1793943889.077280593] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
-[lifecycle_manager-11] [INFO] [1793943889.102046635] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
-[waypoint_follower-9] [INFO] [1793943889.102861763] [waypoint_follower]: Configuring
-[waypoint_follower-9] [INFO] [1793943889.143429876] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
-[lifecycle_manager-11] [INFO] [1793943889.146955729] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
-[velocity_smoother-10] [INFO] [1793943889.148412844] [velocity_smoother]: Configuring velocity smoother
-[amcl-2] [INFO] [1793943889.155126568] [amcl]: Activating
-[amcl-2] [INFO] [1793943889.155212337] [amcl]: initialPoseReceived
-[amcl-2] [INFO] [1793943889.155250131] [amcl]: Setting pose (19.900000): -0.000 -6.000 1.571
-[amcl-2] [INFO] [1793943889.155943340] [amcl]: Creating bond (amcl) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943889.161079807] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
-[controller_server-4] [INFO] [1793943889.161968662] [controller_server]: Activating
-[controller_server-4] [INFO] [1793943889.162069409] [local_costmap.local_costmap]: Activating
-[controller_server-4] [INFO] [1793943889.162103950] [local_costmap.local_costmap]: Checking transform
-[controller_server-4] [INFO] [1793943889.162437934] [local_costmap.local_costmap]: start
-[amcl-2] [INFO] [1793943889.198795027] [amcl]: createLaserObject
-[lifecycle_manager-3] [INFO] [1793943889.272541741] [lifecycle_manager_localization]: Server amcl connected with bond.
-[lifecycle_manager-3] [INFO] [1793943889.272646871] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-3] [INFO] [1793943889.272662699] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
-[controller_server-4] [INFO] [1793943889.415763622] [controller_server]: Creating bond (controller_server) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943889.521335325] [lifecycle_manager_navigation]: Server controller_server connected with bond.
-[lifecycle_manager-11] [INFO] [1793943889.521588079] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
-[smoother_server-5] [INFO] [1793943889.522173568] [smoother_server]: Activating
-[smoother_server-5] [INFO] [1793943889.522228275] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943889.633342187] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
-[lifecycle_manager-11] [INFO] [1793943889.633530624] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
-[planner_server-6] [INFO] [1793943889.634223978] [planner_server]: Activating
-[planner_server-6] [INFO] [1793943889.634292837] [global_costmap.global_costmap]: Activating
-[planner_server-6] [INFO] [1793943889.634307990] [global_costmap.global_costmap]: Checking transform
-[planner_server-6] [INFO] [1793943889.634397835] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 20.450000 but the earliest data is at time 21.012000, when looking up transform from frame [base_footprint] to frame [map]
-[planner_server-6] [INFO] [1793943890.134613685] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 20.950000 but the earliest data is at time 21.012000, when looking up transform from frame [base_footprint] to frame [map]
-[planner_server-6] [INFO] [1793943890.634956736] [global_costmap.global_costmap]: start
-[planner_server-6] [INFO] [1793943891.687404764] [planner_server]: Activating plugin GridBased of type NavfnPlanner
-[planner_server-6] [INFO] [1793943891.690675840] [planner_server]: Creating bond (planner_server) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943891.805510969] [lifecycle_manager_navigation]: Server planner_server connected with bond.
-[lifecycle_manager-11] [INFO] [1793943891.805652885] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
-[behavior_server-7] [INFO] [1793943891.806513901] [behavior_server]: Activating
-[behavior_server-7] [INFO] [1793943891.806558315] [behavior_server]: Activating spin
-[behavior_server-7] [INFO] [1793943891.806572223] [behavior_server]: Activating backup
-[behavior_server-7] [INFO] [1793943891.806581421] [behavior_server]: Activating drive_on_heading
-[behavior_server-7] [INFO] [1793943891.806589898] [behavior_server]: Activating assisted_teleop
-[behavior_server-7] [INFO] [1793943891.806597433] [behavior_server]: Activating wait
-[behavior_server-7] [INFO] [1793943891.806610065] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943891.919569199] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
-[lifecycle_manager-11] [INFO] [1793943891.919768591] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
-[bt_navigator-8] [INFO] [1793943891.920731194] [bt_navigator]: Activating
-[bt_navigator-8] [INFO] [1793943892.105183150] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943892.227385509] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
-[lifecycle_manager-11] [INFO] [1793943892.227620833] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
-[waypoint_follower-9] [INFO] [1793943892.228396110] [waypoint_follower]: Activating
-[waypoint_follower-9] [INFO] [1793943892.228482996] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943892.344826917] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
-[lifecycle_manager-11] [INFO] [1793943892.344956804] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
-[velocity_smoother-10] [INFO] [1793943892.345700740] [velocity_smoother]: Activating
-[velocity_smoother-10] [INFO] [1793943892.345779749] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793943892.461403858] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
-[lifecycle_manager-11] [INFO] [1793943892.461472743] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-11] [INFO] [1793943892.461505620] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
-[amcl-2] [INFO] [1793943900.227231861] [amcl]: initialPoseReceived
-[amcl-2] [WARN] [1793943900.227662426] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1793943900.165955 but the latest data is at time 31.712000, when looking up transform from frame [odom] to frame [base_footprint])
-[amcl-2] [INFO] [1793943900.227723042] [amcl]: Setting pose (30.700000): 0.000 -6.000 1.571
-[bt_navigator-8] [INFO] [1793943904.259729278] [bt_navigator]: Begin navigating from current location (0.00, -6.00) to (-18.00, 11.00)
-[controller_server-4] [INFO] [1793943904.354093499] [controller_server]: Received a goal, begin computing control effort.
-[controller_server-4] [WARN] [1793943904.354340415] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
-[controller_server-4] [INFO] [1793943905.456718189] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943906.477917192] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943906.506665900] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943907.569892440] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943907.606713604] [controller_server]: Passing new path to controller.
-[bt_navigator-8] [WARN] [1793943907.821244794] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
-[controller_server-4] [INFO] [1793943908.706671196] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943909.756666547] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943910.782008694] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943910.806720895] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943911.906779789] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943912.919310033] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943912.956686748] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943914.006660513] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943915.029055949] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943915.056671491] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943916.106676291] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943917.148045323] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943917.206800146] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943918.256673143] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943919.265762583] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943919.306706639] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943920.356709083] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943921.388894058] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943921.406706020] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943922.506699044] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943923.510248374] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943923.556707543] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943924.606674072] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943925.652500578] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943925.706759849] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943926.756677452] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943927.779098313] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943927.806708530] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943928.856716526] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943929.891394323] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943929.956736678] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943931.006744740] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943932.013556241] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943932.056669190] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943933.106848159] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943934.132216249] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943934.156645943] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943935.256719000] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943936.267571012] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943936.306714686] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943937.356677556] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943938.381808731] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943938.406671335] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943939.506704305] [controller_server]: Passing new path to controller.
-[controller_server-4] [ERROR] [1793943939.807050610] [controller_server]: Failed to make progress
-[controller_server-4] [WARN] [1793943939.807341625] [controller_server]: [follow_path] [ActionServer] Aborting handle.
-[controller_server-4] [INFO] [1793943939.820490807] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
-[controller_server-4] [INFO] [1793943939.822981732] [controller_server]: Received a goal, begin computing control effort.
-[controller_server-4] [WARN] [1793943939.984385563] [controller_server]: Control loop missed its desired rate of 20.0000Hz
-[planner_server-6] [WARN] [1793943940.523638161] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943940.584529391] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943941.560115735] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
-[planner_server-6] [WARN] [1793943941.560246386] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-18.00, 11.00)
-[planner_server-6] [WARN] [1793943941.560272983] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
-[planner_server-6] [INFO] [1793943941.580749936] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
-[planner_server-6] [WARN] [1793943941.700187334] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943941.734570404] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943942.755671349] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943942.784521368] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943943.834544540] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943944.890356140] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943944.934504758] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943945.984513964] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943946.991243428] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943947.034537154] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943948.084551573] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943949.134507804] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943950.130075587] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943950.184503437] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943951.234494031] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943952.234539611] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943953.284552339] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943954.334513248] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943955.384536656] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943956.434521998] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943957.484489749] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943958.484536948] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943959.534533623] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943960.584532056] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943961.634698761] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943962.621735020] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943962.684511453] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943963.684537359] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943964.734545529] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943965.784514302] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943966.834558763] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943967.884641540] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943968.884484803] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943969.934570442] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943970.984501016] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943971.984574016] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943973.034565838] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943973.644713178] [controller_server]: Reached the goal!
-[bt_navigator-8] [INFO] [1793943973.681172760] [bt_navigator]: Goal succeeded
-[bt_navigator-8] [INFO] [1793943973.694434475] [bt_navigator]: Begin navigating from current location (-17.80, 10.89) to (0.00, -6.00)
-[controller_server-4] [INFO] [1793943973.758156505] [controller_server]: Received a goal, begin computing control effort.
-[controller_server-4] [INFO] [1793943974.808899085] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943975.908909470] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943976.958944542] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943977.998374433] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943978.058915720] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943979.108936118] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943980.114596055] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943980.158901131] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943981.208915422] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943982.253323563] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943982.308977252] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943983.358965550] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943984.373023301] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943984.408998030] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943985.458914220] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943986.485635930] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943986.508895551] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943987.608938881] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943988.617673294] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943988.658952960] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943989.708893531] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943990.717707802] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943990.758911756] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943991.808924303] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793943992.834433837] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793943992.858913559] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943993.908894625] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943994.958919808] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943996.008896840] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943997.058879576] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943998.108914620] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793943999.159633607] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793944000.186637557] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793944000.208891509] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944001.258919876] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944002.308940579] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944003.358934292] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944004.408889258] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944005.458874816] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944006.458923052] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944007.508911525] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944008.558902561] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944009.609007666] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944010.658970288] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944011.708886921] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944012.708896952] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944013.758890133] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944014.808906971] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944015.858885295] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944016.908929931] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944017.908888087] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944018.958933404] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944020.008956432] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944021.058880585] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793944022.036859511] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793944022.058940526] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944023.108874735] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944024.158899326] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944025.158883366] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944026.208886307] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944027.258916181] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793944028.257055546] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793944028.308936497] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944029.358919200] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944030.358900749] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944031.408885091] [controller_server]: Passing new path to controller.
-[planner_server-6] [WARN] [1793944032.415707089] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
-[controller_server-4] [INFO] [1793944032.458910749] [controller_server]: Passing new path to controller.
-[controller_server-4] [INFO] [1793944032.466082928] [controller_server]: Reached the goal!
-[bt_navigator-8] [INFO] [1793944032.515121097] [bt_navigator]: Goal succeeded
-[velocity_smoother-10] [INFO] [1793944032.925136126] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[velocity_smoother-10] [INFO] [1793944032.925679875] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
-[waypoint_follower-9] [INFO] [1793944032.925163791] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[waypoint_follower-9] [INFO] [1793944032.925443020] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
-[bt_navigator-8] [INFO] [1793944032.925219450] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[bt_navigator-8] [INFO] [1793944032.925334876] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
-[bt_navigator-8] [INFO] [1793944032.925553593] [bt_navigator]: Deactivating
-[bt_navigator-8] [INFO] [1793944032.925602751] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
-[controller_server-4] [INFO] [1793944032.925247583] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[controller_server-4] [INFO] [1793944032.925524964] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
-[controller_server-4] [INFO] [1793944032.925629572] [controller_server]: Deactivating
-[controller_server-4] [INFO] [1793944032.925712592] [local_costmap.local_costmap]: Deactivating
-[amcl-2] [INFO] [1793944032.925277579] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[amcl-2] [INFO] [1793944032.925450696] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
-[amcl-2] [INFO] [1793944032.925605789] [amcl]: Deactivating
-[amcl-2] [INFO] [1793944032.925637901] [amcl]: Destroying bond (amcl) to lifecycle manager.
-[lifecycle_manager-3] [INFO] [1793944032.925350246] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[lifecycle_manager-3] [INFO] [1793944032.925501440] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
-[lifecycle_manager-3] [INFO] [1793944032.925644849] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
-[lifecycle_manager-11] [INFO] [1793944032.925173412] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[lifecycle_manager-11] [INFO] [1793944032.925493952] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
-[lifecycle_manager-11] [INFO] [1793944032.925571374] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
-[behavior_server-7] [INFO] [1793944032.925318822] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[behavior_server-7] [INFO] [1793944032.925577368] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
-[behavior_server-7] [INFO] [1793944032.925813836] [behavior_server]: Deactivating
-[behavior_server-7] [INFO] [1793944032.926144101] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
-[smoother_server-5] [INFO] [1793944032.925651925] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[smoother_server-5] [INFO] [1793944032.926840663] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
-[smoother_server-5] [INFO] [1793944032.927018592] [smoother_server]: Deactivating
-[smoother_server-5] [INFO] [1793944032.927136492] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
-[planner_server-6] [INFO] [1793944032.925932191] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[planner_server-6] [INFO] [1793944032.926053998] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
-[planner_server-6] [INFO] [1793944032.926329538] [planner_server]: Deactivating
-[planner_server-6] [INFO] [1793944032.927109581] [global_costmap.global_costmap]: Deactivating
-[waypoint_follower-9] [INFO] [1793944032.928149241] [waypoint_follower]: Deactivating
-[waypoint_follower-9] [INFO] [1793944032.928249373] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
-[velocity_smoother-10] [INFO] [1793944032.929440003] [velocity_smoother]: Deactivating
-[velocity_smoother-10] [INFO] [1793944032.929550199] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
-[map_server-1] [INFO] [1793944032.928856206] [rclcpp]: signal_handler(SIGINT/SIGTERM)
-[map_server-1] [INFO] [1793944032.930422072] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
-[map_server-1] [INFO] [1793944032.930995759] [map_server]: Deactivating
-[map_server-1] [INFO] [1793944032.931079875] [map_server]: Destroying bond (map_server) to lifecycle manager.
-[amcl-2] [INFO] [1793944032.936206670] [amcl]: Cleaning up
-[behavior_server-7] [INFO] [1793944032.937286579] [behavior_server]: Cleaning up
-[smoother_server-5] [INFO] [1793944032.938123315] [smoother_server]: Cleaning up
-[velocity_smoother-10] [INFO] [1793944032.942425258] [velocity_smoother]: Cleaning up
-[velocity_smoother-10] [INFO] [1793944032.942680342] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
-[map_server-1] [INFO] [1793944032.942585325] [map_server]: Cleaning up
-[bt_navigator-8] [INFO] [1793944032.943005823] [bt_navigator]: Cleaning up
-[waypoint_follower-9] [INFO] [1793944032.943100560] [waypoint_follower]: Cleaning up
-[map_server-1] [INFO] [1793944032.964280763] [map_server]: Destroying bond (map_server) to lifecycle manager.
-[map_server-1] [INFO] [1793944032.972720128] [map_server]: Destroying
-[controller_server-4] [INFO] [1793944032.966412353] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
-[velocity_smoother-10] [INFO] [1793944032.978852353] [velocity_smoother]: Destroying
-[smoother_server-5] [INFO] [1793944033.011315189] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
-[INFO] [velocity_smoother-10]: process has finished cleanly [pid 84523]
-[INFO] [map_server-1]: process has finished cleanly [pid 84505]
-[smoother_server-5] [INFO] [1793944033.018252014] [smoother_server]: Destroying
-[controller_server-4] [INFO] [1793944033.020030334] [controller_server]: Cleaning up
-[controller_server-4] [INFO] [1793944033.021275284] [local_costmap.local_costmap]: Cleaning up
-[INFO] [smoother_server-5]: process has finished cleanly [pid 84513]
-[lifecycle_manager-3] [INFO] [1793944033.078577390] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
-[behavior_server-7] [INFO] [1793944033.084185243] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
-[waypoint_follower-9] [INFO] [1793944033.090010183] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
-[waypoint_follower-9] [INFO] [1793944033.104725135] [waypoint_follower]: Destroying
-[amcl-2] [INFO] [1793944033.145976530] [amcl]: Destroying bond (amcl) to lifecycle manager.
-[lifecycle_manager-11] [INFO] [1793944033.160390626] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
-[amcl-2] [INFO] [1793944033.187022358] [amcl]: Destroying
-[behavior_server-7] [INFO] [1793944033.250897521] [behavior_server]: Destroying
-[controller_server-4] [INFO] [1793944033.275980815] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
-[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 84525]
-[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 84509]
-[controller_server-4] [INFO] [1793944033.291128307] [local_costmap.local_costmap]: Destroying
-[controller_server-4] [INFO] [1793944033.323395841] [controller_server]: Destroying
-[INFO] [waypoint_follower-9]: process has finished cleanly [pid 84521]
-[INFO] [amcl-2]: process has finished cleanly [pid 84507]
-[bt_navigator-8] [INFO] [1793944033.400535153] [bt_navigator]: Completed Cleaning up
-[bt_navigator-8] [INFO] [1793944033.400658246] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
-[bt_navigator-8] [INFO] [1793944033.416403679] [bt_navigator]: Destroying
-[INFO] [behavior_server-7]: process has finished cleanly [pid 84517]
-[INFO] [controller_server-4]: process has finished cleanly [pid 84511]
-[INFO] [bt_navigator-8]: process has finished cleanly [pid 84519]
-[planner_server-6] [INFO] [1793944033.635394900] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
-[planner_server-6] [INFO] [1793944033.635568641] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
-[planner_server-6] [INFO] [1793944033.645988927] [planner_server]: Cleaning up
-[planner_server-6] [INFO] [1793944033.661854977] [global_costmap.global_costmap]: Cleaning up
-[planner_server-6] [INFO] [1793944033.667379592] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
-[planner_server-6] [INFO] [1793944033.668848036] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
-[planner_server-6] [INFO] [1793944033.682638008] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
-[planner_server-6] [INFO] [1793944033.690650547] [global_costmap.global_costmap]: Destroying
-[planner_server-6] [INFO] [1793944033.708661993] [planner_server]: Destroying
-[INFO] [planner_server-6]: process has finished cleanly [pid 84515]
+[map_server-1] [INFO] [1794001379.557845182] [map_server]: Creating
+[lifecycle_manager-2] [INFO] [1794001379.558097466] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1794001379.558135179] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1794001379.558975008] [map_server]: Configuring
+[map_server-1] [INFO] [1794001379.559045356] [map_io]: Loading yaml file: /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.yaml
+[map_server-1] [INFO] [1794001379.559290639] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1794001379.559301353] [map_io]: origin[0]: -25.7
+[map_server-1] [INFO] [1794001379.559304111] [map_io]: origin[1]: -14.7
+[map_server-1] [INFO] [1794001379.559306346] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1794001379.559308792] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1794001379.559311155] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1794001379.559313777] [map_io]: mode: trinary
+[map_server-1] [INFO] [1794001379.559316854] [map_io]: negate: 0
+[map_server-1] [INFO] [1794001379.559507925] [map_io]: Loading image_file: /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.pgm
+[waypoint_follower-9] [INFO] [1794001379.581803431] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1794001379.582396598] [waypoint_follower]: Creating
+[lifecycle_manager-11] [INFO] [1794001379.607319221] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-11] [INFO] [1794001379.609571814] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[behavior_server-7] [INFO] [1794001379.632897811] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-10] [INFO] [1794001379.653535507] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1794001379.674514689] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1794001379.674766463] [bt_navigator]: Creating
+[map_server-1] [INFO] [1794001379.699631460] [map_io]: Read map /home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/maps/condominio.pgm: 1034 X 1520 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1794001379.706256511] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1794001379.706446381] [map_server]: Activating
+[map_server-1] [INFO] [1794001379.707199993] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001379.728444759] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1794001379.728536761] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1794001379.729471229] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1794001379.729661286] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1794001379.730031515] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1794001379.730210164] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1794001379.734858793] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-4] [INFO] [1794001379.739106684] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1794001379.745204039] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-4] [INFO] [1794001379.745296598] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1794001379.746352113] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1794001379.751965963] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1794001379.752805840] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1794001379.753150010] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1794001379.754702924] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-4] [INFO] [1794001379.755583410] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-4] [INFO] [1794001379.765862502] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-4] [INFO] [1794001379.766463423] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.766608799] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-4] [INFO] [1794001379.767387891] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.767536824] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-4] [INFO] [1794001379.767693995] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.767846651] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-4] [INFO] [1794001379.768814370] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.769118989] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-4] [INFO] [1794001379.769598294] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.770325249] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-4] [INFO] [1794001379.770970842] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.771371541] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-4] [INFO] [1794001379.771748251] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1794001379.771783419] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1794001379.776898610] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1794001379.777350243] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1794001379.784510631] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1794001379.784920275] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1794001379.790932523] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1794001379.791501322] [planner_server]: Configuring
+[planner_server-6] [INFO] [1794001379.791572796] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1794001379.797068506] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1794001379.799669795] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1794001379.800562050] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1794001379.800894052] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1794001379.801625420] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1794001379.807707543] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1794001379.807884229] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1794001379.810447757] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-2] [INFO] [1794001379.810722906] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1794001379.810769378] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1794001379.810779347] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-6] [INFO] [1794001379.823809284] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1794001379.823858723] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1794001379.824329529] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-6] [INFO] [1794001379.835071448] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 1034 X 1520 at 0.050000 m/pix
+[lifecycle_manager-11] [INFO] [1794001379.836352930] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1794001379.836738026] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1794001379.842668041] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1794001379.843662317] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1794001379.848311620] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1794001379.849525099] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1794001379.854242852] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1794001379.855192788] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1794001379.858314372] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-7] [INFO] [1794001379.859977680] [behavior_server]: Configuring assisted_teleop
+[behavior_server-7] [INFO] [1794001379.864404316] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1794001379.865136758] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1794001379.871194569] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1794001379.871563600] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1794001379.926770336] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1794001379.927173073] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1794001379.934355419] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-11] [INFO] [1794001379.936712640] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1794001379.937161257] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1794001379.942645901] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1794001379.942986222] [controller_server]: Activating
+[controller_server-4] [INFO] [1794001379.943026602] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1794001379.943040913] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1794001379.943171324] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1794001380.144157169] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001380.248296807] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1794001380.248396722] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1794001380.248784792] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1794001380.248823649] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001380.351656437] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1794001380.351737192] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1794001380.352142185] [planner_server]: Activating
+[planner_server-6] [INFO] [1794001380.352176488] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1794001380.352203144] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1794001380.352366317] [global_costmap.global_costmap]: start
+[planner_server-6] [INFO] [1794001381.402823504] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1794001381.403346490] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001381.506903805] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1794001381.507050854] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1794001381.507479744] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1794001381.507510253] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1794001381.507531647] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1794001381.507539631] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1794001381.507546446] [behavior_server]: Activating assisted_teleop
+[behavior_server-7] [INFO] [1794001381.507553242] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1794001381.507585380] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001381.610628015] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1794001381.610685643] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1794001381.611165499] [bt_navigator]: Activating
+[bt_navigator-8] [INFO] [1794001381.660749211] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001381.765411616] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1794001381.765466207] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1794001381.765831116] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1794001381.765899124] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001381.869631789] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1794001381.869681904] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1794001381.870012021] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1794001381.870079259] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1794001381.974274181] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1794001381.974343536] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1794001381.974351817] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-6] [WARN] [1794001387.063341502] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[planner_server-6] [WARN] [1794001387.674516316] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-6] [WARN] [1794001387.769143146] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-6] [WARN] [1794001387.871647999] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-8] [INFO] [1794001387.921140956] [bt_navigator]: Begin navigating from current location (0.00, -6.01) to (-18.00, 28.00)
+[planner_server-6] [WARN] [1794001387.953419425] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001387.974986560] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1794001387.975107323] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1794001389.075851136] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001390.071252672] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001390.125819382] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001391.175858871] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001392.225907071] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001393.275884708] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001394.325857000] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001395.361491017] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001395.425842396] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001396.475845038] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001397.525846836] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001398.575964216] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001399.625909635] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001400.660537860] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001400.725794246] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001401.775832901] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001402.782757640] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001402.825830227] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001403.875863370] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001404.925847237] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001405.975852538] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001407.075831592] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001408.071424551] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001408.125812100] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001409.175842602] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001410.191839541] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001410.225831145] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001411.275829579] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001412.375978946] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001413.425840901] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001414.475972433] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001415.525861395] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001416.575885906] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001417.625953149] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001418.675871509] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001419.725911957] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001420.710388011] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001420.758873570] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001421.808967570] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001422.858887807] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001423.908881027] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001424.896448559] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001424.958929805] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001426.008882741] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001426.995628738] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001427.058876792] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001428.108853040] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001429.092632174] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001429.158941674] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001430.158913355] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001431.209219350] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001432.258865779] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001433.308883099] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001434.308949469] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001435.358940449] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001436.408955926] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001437.458992478] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001438.458944173] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001439.508880737] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001440.558907108] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001441.608858242] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001442.658885064] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001443.658861953] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001444.708882579] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001445.758988182] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001446.758997256] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001447.808843716] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001448.808909483] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001449.858881831] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001450.908881565] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001451.908885058] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001453.280601250] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001453.303985799] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001454.353994993] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001455.403981907] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001456.403925290] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001457.453886586] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001458.453883881] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001459.453909457] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001460.503915927] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001461.553914713] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001462.553899825] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001463.603936304] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001464.603885128] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001465.653902117] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001466.653879404] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001467.703965788] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001468.703945134] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001469.714810597] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001469.753882507] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001470.803900546] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001471.803873143] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001471.857681835] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1794001471.889462383] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1794001474.973496644] [bt_navigator]: Begin navigating from current location (-17.83, 27.83) to (18.00, 45.00)
+[controller_server-4] [INFO] [1794001475.036386644] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1794001476.136858509] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001477.153569014] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001477.186895060] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001478.286884519] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001479.337039795] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001480.362445051] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001480.386905521] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001481.486912429] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001482.536934118] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001483.569873578] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001483.586944795] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001484.686884632] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001486.115968708] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.0000 Hz
+[controller_server-4] [INFO] [1794001486.136666270] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001487.236688374] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001488.250742570] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001488.286728770] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001489.336618674] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001490.436653470] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001491.453537673] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001491.486754493] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001492.536642080] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001493.636615765] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001494.686612648] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001495.736715235] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001496.756575946] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001496.786634510] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001497.836605833] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001498.936666408] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001499.986561964] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001501.036632979] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001502.052814072] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001502.086666588] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001503.136633049] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001504.173501885] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001504.236616770] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001505.236603319] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001506.271024858] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001506.336674893] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001507.386613461] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001508.436693701] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001509.486638233] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001510.536612663] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001511.586584495] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001512.636644303] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001513.686581656] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001514.736667571] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001515.786630458] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001516.836671768] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001517.886622087] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001518.917619284] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.0000 Hz
+[controller_server-4] [INFO] [1794001518.956034952] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001520.006058976] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001521.056096060] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001522.106102634] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001523.156091044] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001524.156103622] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001525.206091379] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001526.256018127] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001527.306250625] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001528.306114841] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001529.356122239] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001530.406047542] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001531.456023723] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001532.506127348] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001533.482186429] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001533.506102978] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001534.556049756] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001535.606075766] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001536.656060368] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001537.656059799] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001538.706077726] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001539.690993994] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001539.706047995] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001540.756076735] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001541.756026958] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001542.806099159] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001543.856069305] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001544.856052715] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001545.906107543] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001546.906057431] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001547.956052430] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001549.006096393] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001550.006053080] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001551.056085837] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001552.094753473] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001553.094770891] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001554.144817035] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001555.117590010] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001555.144758340] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001556.194779847] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001557.194759350] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001558.244723834] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001559.147898610] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1794001559.181893592] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1794001562.335021646] [bt_navigator]: Begin navigating from current location (17.77, 44.95) to (0.00, -6.00)
+[controller_server-4] [INFO] [1794001562.399030344] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-6] [WARN] [1794001563.442987429] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001563.499620090] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001564.549504813] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001565.649544892] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001566.653440152] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001566.699610594] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001567.749621172] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001568.849583004] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001569.863639454] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001569.899507338] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001570.999556120] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001572.049644768] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001573.077442831] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001573.149551242] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001574.149806158] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001574.199596407] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001575.249796689] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001576.283964612] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001576.349651578] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001577.355729065] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001577.399547369] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001578.449569155] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001579.549532505] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001580.572558820] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001580.599559718] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001581.699550377] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001582.749597955] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001583.785424115] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001583.849523890] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001584.876965119] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001585.976991137] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001586.996123950] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001587.027038610] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001588.068326162] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001588.126958059] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001589.176961723] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001590.201650108] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001590.226980158] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001591.271628744] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001591.327008271] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001592.377010098] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001593.476924779] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001594.481580754] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001594.527046724] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001595.576968814] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001596.676978204] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001597.690195019] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001597.727016216] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001598.826907206] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001599.877015950] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001600.887818515] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001600.926949455] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001601.976912930] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001603.006217433] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001603.026949590] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001604.126981925] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001605.177002426] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001606.189734845] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001606.226939071] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001607.276960673] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001608.303694765] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001608.327033164] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001609.426911966] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001610.476956679] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001611.526914349] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001612.576935780] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001613.599898657] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001613.626916808] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001614.676947796] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001615.726911563] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001616.777108368] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001617.816777262] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001618.825972516] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001618.866678264] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001619.916717558] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001620.926649786] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001620.966696135] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001622.016678993] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001623.022999064] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001623.066689755] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001624.116735568] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001625.127085554] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001625.166679469] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001626.216674837] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001627.230408078] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001627.266685768] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001628.316623764] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001629.330738718] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001629.366697001] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001630.416665643] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001631.429362516] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001631.466648513] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001632.516674093] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001633.566649214] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001634.566666857] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001635.616626300] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001636.666795271] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001637.716689997] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001638.766654238] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001639.744791462] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001639.766903570] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001640.816691948] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001641.866688635] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001642.916658811] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001643.966790010] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001644.966664068] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001646.016634190] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001647.066731611] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001648.051532375] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001648.116666859] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001649.116686867] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001650.252022159] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001650.304094344] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001651.353981502] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001652.353922676] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001653.403980528] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001654.403932612] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001655.453951159] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001656.453997473] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001657.503938772] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001658.553903575] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001659.553968942] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001660.603925167] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001661.603930241] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001662.653945632] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001663.703924048] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001664.703917992] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001665.753952334] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001666.753942558] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001667.803911475] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001668.803944175] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001669.853971466] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001670.853874364] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001671.903955040] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001672.953925172] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001673.953936939] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001674.953903108] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001676.003907654] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1794001676.995202655] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1794001677.053986887] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001678.053902592] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1794001678.657507414] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1794001678.689933539] [bt_navigator]: Goal succeeded
+[lifecycle_manager-11] [INFO] [1794001679.067504508] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1794001679.067667586] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-11] [INFO] [1794001679.067762262] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[map_server-1] [INFO] [1794001679.067536512] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1794001679.067666797] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1794001679.067747633] [map_server]: Deactivating
+[map_server-1] [INFO] [1794001679.067782558] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[planner_server-6] [INFO] [1794001679.067570269] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-6] [INFO] [1794001679.067650982] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-6] [INFO] [1794001679.067747498] [planner_server]: Deactivating
+[planner_server-6] [INFO] [1794001679.067784241] [global_costmap.global_costmap]: Deactivating
+[bt_navigator-8] [INFO] [1794001679.067510703] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-8] [INFO] [1794001679.067680883] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-8] [INFO] [1794001679.067845451] [bt_navigator]: Deactivating
+[bt_navigator-8] [INFO] [1794001679.067921267] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[static_transform_publisher-3] [INFO] [1794001679.067578053] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-10] [INFO] [1794001679.067591487] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-10] [INFO] [1794001679.067748147] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-10] [INFO] [1794001679.067858060] [velocity_smoother]: Deactivating
+[velocity_smoother-10] [INFO] [1794001679.067920820] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1794001679.067637883] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1794001679.067700509] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-2] [INFO] [1794001679.067736531] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-4] [INFO] [1794001679.067848921] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-4] [INFO] [1794001679.067909955] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-4] [INFO] [1794001679.067986967] [controller_server]: Deactivating
+[controller_server-4] [INFO] [1794001679.068022413] [local_costmap.local_costmap]: Deactivating
+[behavior_server-7] [INFO] [1794001679.067962817] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-7] [INFO] [1794001679.068044274] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-7] [INFO] [1794001679.068374922] [behavior_server]: Deactivating
+[behavior_server-7] [INFO] [1794001679.068652497] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[smoother_server-5] [INFO] [1794001679.068509423] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-5] [INFO] [1794001679.068626723] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-5] [INFO] [1794001679.068696335] [smoother_server]: Deactivating
+[smoother_server-5] [INFO] [1794001679.068789403] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-9] [INFO] [1794001679.070055585] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-9] [INFO] [1794001679.070541618] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-9] [INFO] [1794001679.070617019] [waypoint_follower]: Deactivating
+[waypoint_follower-9] [INFO] [1794001679.070632894] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[map_server-1] [INFO] [1794001679.078176925] [map_server]: Cleaning up
+[map_server-1] [INFO] [1794001679.078327721] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-10] [INFO] [1794001679.078468995] [velocity_smoother]: Cleaning up
+[velocity_smoother-10] [INFO] [1794001679.078643627] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-7] [INFO] [1794001679.079195079] [behavior_server]: Cleaning up
+[smoother_server-5] [INFO] [1794001679.081178201] [smoother_server]: Cleaning up
+[bt_navigator-8] [INFO] [1794001679.082572112] [bt_navigator]: Cleaning up
+[waypoint_follower-9] [INFO] [1794001679.082829327] [waypoint_follower]: Cleaning up
+[behavior_server-7] [INFO] [1794001679.089393710] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-9] [INFO] [1794001679.095964943] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[controller_server-4] [INFO] [1794001679.097225632] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-4] [INFO] [1794001679.108264673] [controller_server]: Cleaning up
+[controller_server-4] [INFO] [1794001679.108730101] [local_costmap.local_costmap]: Cleaning up
+[smoother_server-5] [INFO] [1794001679.115734533] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-4] [INFO] [1794001679.152902754] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-7] [INFO] [1794001679.172478342] [behavior_server]: Destroying
+[smoother_server-5] [INFO] [1794001679.174322012] [smoother_server]: Destroying
+[waypoint_follower-9] [INFO] [1794001679.202461491] [waypoint_follower]: Destroying
+[controller_server-4] [INFO] [1794001679.203009728] [local_costmap.local_costmap]: Destroying
+[velocity_smoother-10] [INFO] [1794001679.213024135] [velocity_smoother]: Destroying
+[map_server-1] [INFO] [1794001679.213063361] [map_server]: Destroying
+[lifecycle_manager-2] [INFO] [1794001679.214531362] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[controller_server-4] [INFO] [1794001679.242058230] [controller_server]: Destroying
+[bt_navigator-8] [INFO] [1794001679.260571356] [bt_navigator]: Completed Cleaning up
+[bt_navigator-8] [INFO] [1794001679.260675744] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-8] [INFO] [1794001679.268838364] [bt_navigator]: Destroying
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 187706]
+[lifecycle_manager-11] [INFO] [1794001679.380030037] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 187704]
+[INFO] [map_server-1]: process has finished cleanly [pid 187702]
+[INFO] [behavior_server-7]: process has finished cleanly [pid 187714]
+[INFO] [velocity_smoother-10]: process has finished cleanly [pid 187722]
+[INFO] [waypoint_follower-9]: process has finished cleanly [pid 187720]
+[INFO] [smoother_server-5]: process has finished cleanly [pid 187710]
+[INFO] [controller_server-4]: process has finished cleanly [pid 187708]
+[INFO] [bt_navigator-8]: process has finished cleanly [pid 187716]
+[planner_server-6] [INFO] [1794001679.504857120] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1794001679.504913250] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-6] [INFO] [1794001679.515079136] [planner_server]: Cleaning up
+[planner_server-6] [INFO] [1794001679.532780484] [global_costmap.global_costmap]: Cleaning up
+[planner_server-6] [INFO] [1794001679.536967010] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1794001679.537028017] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1794001679.547070620] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-6] [INFO] [1794001679.551124932] [global_costmap.global_costmap]: Destroying
+[planner_server-6] [INFO] [1794001679.569126513] [planner_server]: Destroying
+[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 187725]
+[INFO] [planner_server-6]: process has finished cleanly [pid 187712]

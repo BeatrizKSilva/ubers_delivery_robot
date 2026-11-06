@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fast DDS: so UDP e so pela interface local (127.0.0.1).
+     Motivo (testado): na rede "espelhada" do WSL com adaptadores de VPN, a descoberta por
+     multicast parou de funcionar e os nos do ROS deixaram de se enxergar. Junto com o
+     "discovery server" (ver ambiente.sh), a descoberta passa a ser por 127.0.0.1:11811. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor><transport_id>udp_local</transport_id><type>UDPv4</type>
+      <interfaceWhiteList><address>127.0.0.1</address></interfaceWhiteList></transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="udp_local_profile" is_default_profile="true">
+    <rtps><userTransports><transport_id>udp_local</transport_id></userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports></rtps>
+  </participant>
+</profiles>

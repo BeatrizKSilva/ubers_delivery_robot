@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""
+entregas.py - o "cerebro" do robo de entregas.
+
+  ros2 run entregador entregas --pedidos cenario2.yaml
+
+Passo a passo:
+  1. Le o arquivo de pedidos (portaria, pontos de entrega das casas, lista de pedidos).
+  2. Ordena as casas pelo VIZINHO MAIS PROXIMO: a partir de onde o robo esta, vai sempre
+     para a casa ainda nao visitada mais perto. "Perto" = comprimento do caminho que o
+     planejador do Nav2 calcula pelas ruas (se falhar, usa a distancia em linha reta).
+  3. Para cada casa: navega ate a calcada em frente; se nao chegar, tenta mais 1 vez; se falhar
+     de novo, pula a casa e registra no log.
+  4. Chegou: faz aparecer uma caixa (o pacote) no chao, na frente da casa, e espera 3 s.
+  5. No fim volta para a portaria e grava as metricas em resultados/*.csv.
+  Durante o trajeto:
+  - se o detector (Etapa 6) publicar alerta de pessoa/animal a frente (/deteccao/alerta = True),
+    o robo PAUSA, espera a area liberar (ate 30 s) e retoma;
+  - obstaculos fisicos sao desviados pelo proprio Nav2 (LiDAR + costmap);
+  - "colisao" = algo a menos de 5 cm da borda do robo no LiDAR (o corpo nao tem colisao fisica).
+"""
+import argparse, csv, math, os, time, datetime
+import yaml
+import rclpy
+from rclpy.parameter import Parameter
+from rclpy.qos import qos_profile_sensor_data
+from geometry_msgs.msg import PoseStamped, Pose
+from sensor_msgs.msg import LaserScan
+from std_msgs.msg import Bool
+from gazebo_msgs.srv import SpawnEntity
+from ament_index_python.packages import get_package_share_directory
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+
+ESPERA_ENTREGA = 3.0      # s parado na frente da casa
+TIMEOUT_NAV = 300.0       # s (simulados) por tentativa
+TIMEOUT_PAUSA = 30.0      # s esperando pessoa/animal sair da frente
+MEIO_C, MEIO_L = 0.395, 0.285   # metade do comprimento/largura do robo (m)
+PROJ = os.environ.get('PROJ', os.getcwd())
+
+PACOTE_SDF = """<?xml version='1.0'?><sdf version='1.6'><model name='{n}'>
+<link name='l'><inertial><mass>2</mass></inertial>
+<collision name='c'><geometry><box><size>0.40 0.30 0.25</size></box></geometry></collision>
+<visual name='v'><geometry><box><size>0.40 0.30 0.25</size></box></geometry>
+<material><ambient>0.65 0.45 0.25 1</ambient><diffuse>0.65 0.45 0.25 1</diffuse></material></visual>
+</link></model></sdf>"""
+OBSTACULO_SDF = """<?xml version='1.0'?><sdf version='1.6'><model name='{n}'><static>true</static>
+<link name='l'><collision name='c'><geometry><box><size>{s} {s} 0.8</size></box></geometry></collision>
+<visual name='v'><geometry><box><size>{s} {s} 0.8</size></box></geometry>
+<material><ambient>0.2 0.3 0.8 1</ambient><diffuse>0.2 0.3 0.8 1</diffuse></material></visual>
+</link></model></sdf>"""
+
+
+def pose_msg(nav, x, y, yaw):
+    p = PoseStamped()
+    p.header.frame_id = 'map'
+    p.header.stamp = nav.get_clock().now().to_msg()
+    p.pose.position.x, p.pose.position.y = float(x), float(y)
+    p.pose.orientation.z, p.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+    return p
+
+
+class Entregador:
+    def __init__(self, arq_pedidos, localizacao='perfeita'):
+        self.localizacao = localizacao
+        self.cfg = yaml.safe_load(open(arq_pedidos))
+        self.cenario = os.path.splitext(os.path.basename(arq_pedidos))[0]
+        self.nav = BasicNavigator()
+        self.nav.set_parameters([Parameter('use_sim_time', value=True)])
+        self.alerta = False
+        self.colisoes, self._ult_colisao = 0, -99.0
+        self.paradas = 0
+        self.nav.create_subscription(Bool, '/deteccao/alerta', lambda m: setattr(self, 'alerta', m.data), 10)
+        self.nav.create_subscription(LaserScan, 'scan_raw', self.cb_scan, qos_profile_sensor_data)
+        self.spawn_cli = self.nav.create_client(SpawnEntity, '/spawn_entity')
+        os.makedirs(f'{PROJ}/resultados/logs', exist_ok=True)
+        carimbo = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+        self.arq_log = open(f'{PROJ}/resultados/logs/entregas_{self.cenario}_{carimbo}.log', 'w')
+        self.arq_csv = f'{PROJ}/resultados/entregas_{self.cenario}_{carimbo}.csv'
+        self.linhas = []
+
+    # ---------------------------------------------------------------- utilidades
+    def log(self, txt):
+        linha = f'[{self.agora():7.1f}s] {txt}'
+        print(linha, flush=True)
+        self.arq_log.write(linha + '\n'); self.arq_log.flush()
+
+    def agora(self):
+        return self.nav.get_clock().now().nanoseconds / 1e9
+
+    def esperar(self, seg):
+        fim = self.agora() + seg
+        while self.agora() < fim:
+            rclpy.spin_once(self.nav, timeout_sec=0.05)
+
+    def cb_scan(self, m):
+        # menor folga entre a leitura e a borda do retangulo do robo
+        folga = 99.0
+        for i, r in enumerate(m.ranges):
+            if not math.isfinite(r): continue
+            a = m.angle_min + i * m.angle_increment
+            c, s = abs(math.cos(a)), abs(math.sin(a))
+            borda = min(MEIO_C / c if c > 1e-6 else 1e9, MEIO_L / s if s > 1e-6 else 1e9)
+            folga = min(folga, r - borda)
+        t = self.agora()
+        if folga < 0.05 and t - self._ult_colisao > 3.0:      # conta 1 evento a cada 3 s no maximo
+            self.colisoes += 1; self._ult_colisao = t
+            self.log(f'COLISAO: obstaculo a {max(folga, 0)*100:.0f} cm da borda do robo')
+
+    def spawn(self, nome, xml, x, y, z):
+        if not self.spawn_cli.wait_for_service(timeout_sec=5.0):
+            self.log('AVISO: /spawn_entity indisponivel'); return
+        req = SpawnEntity.Request()
+        req.name, req.xml, req.reference_frame = nome, xml, 'world'
+        req.initial_pose = Pose(); req.initial_pose.position.x, req.initial_pose.position.y, req.initial_pose.position.z = x, y, z
+        fut = self.spawn_cli.call_async(req)
+        rclpy.spin_until_future_complete(self.nav, fut, timeout_sec=10.0)
+
+    def distancia(self, a, b):
+        """Comprimento do caminho planejado pelas ruas de a ate b (cai para linha reta se falhar)."""
+        try:
+            path = self.nav.getPath(pose_msg(self.nav, *a), pose_msg(self.nav, *b), use_start=True)
+            if path and len(path.poses) > 1:
+                pts = [(p.pose.position.x, p.pose.position.y) for p in path.poses]
+                return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+        except Exception:
+            pass
+        return math.dist(a[:2], b[:2])
+
+    # ---------------------------------------------------------------- logica
+    def ordenar(self, inicio, pedidos):
+        """Vizinho mais proximo: sempre a casa restante mais perto de onde o robo estara."""
+        casas = self.cfg['casas']
+        restantes, ordem, atual, total = list(pedidos), [], inicio, 0.0
+        while restantes:
+            d = {n: self.distancia(atual, (casas[n]['x'], casas[n]['y'], casas[n]['yaw'])) for n in restantes}
+            prox = min(d, key=d.get)
+            self.log(f'  de {tuple(round(v, 1) for v in atual[:2])}: ' + ', '.join(f'casa {n}={d[n]:.0f} m' for n in sorted(d)) + f' -> casa {prox}')
+            ordem.append(prox); total += d[prox]; restantes.remove(prox)
+            atual = (casas[prox]['x'], casas[prox]['y'], casas[prox]['yaw'])
+        return ordem, total
+
+    def navegar(self, x, y, yaw, nome):
+        """Uma tentativa de ir ate (x, y, yaw), pausando para pessoa/animal. Retorna True se chegou."""
+        t0 = self.agora()
+        self.nav.goToPose(pose_msg(self.nav, x, y, yaw))
+        while True:
+            rclpy.spin_once(self.nav, timeout_sec=0.05)
+            if getattr(self, '_ignorar_ate', 0) > self.agora():
+                self.alerta = False          # acabou de pausar por isso: deixa o Nav2 seguir/desviar
+            if self.alerta:
+                self.nav.cancelTask(); self.paradas += 1
+                self.log(f'PARADA: pessoa/animal a frente indo para {nome}; aguardando liberar')
+                ini, livre_desde = self.agora(), None
+                while self.agora() - ini < TIMEOUT_PAUSA:
+                    rclpy.spin_once(self.nav, timeout_sec=0.05)
+                    if not self.alerta:
+                        livre_desde = livre_desde or self.agora()
+                        if self.agora() - livre_desde > 1.5: break       # livre por 1,5 s
+                    else:
+                        livre_desde = None
+                self.log('  area livre, retomando' if not self.alerta else
+                         f'  ainda bloqueado apos {TIMEOUT_PAUSA:.0f} s: retomando e deixando o Nav2 desviar')
+                self.alerta = False
+                self._ignorar_ate = self.agora() + 10.0   # nao parar de novo pelo mesmo motivo por 10 s
+                self.nav.goToPose(pose_msg(self.nav, x, y, yaw))
+            if self.nav.isTaskComplete():
+                return self.nav.getResult() == TaskResult.SUCCEEDED
+            if self.agora() - t0 > TIMEOUT_NAV:
+                self.nav.cancelTask(); self.log(f'  tempo esgotado indo para {nome}')
+                return False
+
+    def executar(self):
+        cfg = self.cfg
+        port = (cfg['portaria']['x'], cfg['portaria']['y'], cfg['portaria']['yaw'])
+        pedidos = [n for n in cfg['pedidos'] if n in cfg['casas']]
+        self.log(f'cenario {self.cenario}: {cfg.get("descricao", "")} | pedidos: {pedidos}')
+        if self.localizacao == 'amcl':
+            self.nav.setInitialPose(pose_msg(self.nav, *port))
+            self.nav.waitUntilNav2Active()
+        else:   # localizacao perfeita (map->odom fixo): nao ha AMCL para esperar
+            self.nav.waitUntilNav2Active(localizer='map_server')   # espera o map_server (no lugar do AMCL)
+        self.esperar(2.0)
+        for i, o in enumerate(cfg.get('obstaculos_extras') or []):
+            self.spawn(f'obstaculo_{i}', OBSTACULO_SDF.format(n=f'obstaculo_{i}', s=o['lado']), o['x'], o['y'], 0.4)
+            self.log(f'obstaculo extra colocado em ({o["x"]}, {o["y"]})')
+        ordem, dist = self.ordenar(port, pedidos)
+        self.log(f'ordem (vizinho mais proximo): {ordem} | ~{dist:.0f} m ate a ultima casa')
+        t_ini = self.agora()
+        for k, n in enumerate(ordem, 1):
+            c = cfg['casas'][n]
+            t0, status, tent = self.agora(), 'PULADA', 0
+            for tent in (1, 2):
+                self.log(f'[{k}/{len(ordem)}] indo para a casa {n} (tentativa {tent})')
+                if self.navegar(c['x'], c['y'], c['yaw'], f'casa {n}'):
+                    status = 'ENTREGUE'; break
+                self.log(f'  nao chegou na casa {n}: limpando os mapas de custo e tentando de novo')
+                self.nav.clearAllCostmaps(); self.esperar(1.0)
+            if status == 'ENTREGUE':
+                px, py = c['x'] + 1.0 * math.cos(c['yaw']), c['y'] + 1.0 * math.sin(c['yaw'])
+                self.spawn(f'pacote_casa_{n}', PACOTE_SDF.format(n=f'pacote_casa_{n}'), px, py, 0.15)
+                self.log(f'  pacote deixado na frente da casa {n}; esperando {ESPERA_ENTREGA:.0f} s')
+                self.esperar(ESPERA_ENTREGA)
+            else:
+                self.log(f'  casa {n} PULADA apos 2 tentativas (registrado)')
+            self.linhas.append({'cenario': self.cenario, 'ordem': k, 'casa': n, 'status': status,
+                                'tentativas': tent, 'tempo_s': round(self.agora() - t0, 1)})
+        self.log('voltando para a portaria')
+        volta = False
+        for tent in (1, 2, 3):
+            if self.navegar(*port, 'portaria'):
+                volta = True; break
+            self.log(f'  nao chegou na portaria (tentativa {tent}); limpando os mapas de custo')
+            self.nav.clearAllCostmaps(); self.esperar(1.0)
+        total = self.agora() - t_ini
+        ok = sum(1 for l in self.linhas if l['status'] == 'ENTREGUE')
+        self.log(f'FIM: {ok}/{len(ordem)} entregues, voltou a portaria: {volta}, colisoes: {self.colisoes}, '
+                 f'paradas por pessoa/animal: {self.paradas}, tempo total: {total:.0f} s')
+        with open(self.arq_csv, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(self.linhas[0].keys()) if self.linhas else ['cenario'])
+            w.writeheader(); w.writerows(self.linhas)
+        resumo = f'{PROJ}/resultados/resumo.csv'
+        novo = not os.path.exists(resumo)
+        with open(resumo, 'a', newline='') as f:
+            w = csv.writer(f)
+            if novo: w.writerow(['data', 'cenario', 'pedidos', 'entregues', 'puladas', 'voltou_portaria',
+                                 'colisoes', 'paradas_pessoa_animal', 'tempo_total_s'])
+            w.writerow([datetime.datetime.now().isoformat(timespec='seconds'), self.cenario, len(ordem), ok,
+                        len(ordem) - ok, volta, self.colisoes, self.paradas, round(total, 1)])
+        return ok == len(ordem) and volta
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Robo de entregas do condominio')
+    ap.add_argument('--pedidos', default='pedidos.yaml',
+                    help='arquivo de pedidos (caminho, ou nome dentro de entregador/config)')
+    ap.add_argument('--localizacao', default='perfeita', choices=['perfeita', 'amcl'])
+    args, _ = ap.parse_known_args()
+    arq = args.pedidos
+    if not os.path.exists(arq):
+        arq = os.path.join(get_package_share_directory('entregador'), 'config', arq)
+    rclpy.init()
+    e = Entregador(arq, args.localizacao)
+    try:
+        ok = e.executar()
+    finally:
+        e.arq_log.close()
+    print('RESULTADO:', 'SUCESSO' if ok else 'INCOMPLETO')
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

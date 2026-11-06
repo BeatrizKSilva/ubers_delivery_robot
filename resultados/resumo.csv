@@ -1,0 +1,7 @@
+data,cenario,pedidos,entregues,puladas,voltou_portaria,colisoes,paradas_pessoa_animal,tempo_total_s
+2026-11-06T04:18:40,cenario1,1,1,0,True,0,0,237.4
+2026-11-06T17:55:14,cenario2,3,3,0,True,1,0,415.3
+2026-11-06T18:00:22,cenario4,2,2,0,False,0,0,256.0
+2026-11-06T18:13:19,cenario3,8,1,7,False,0,0,720.3
+2026-11-06T18:42:17,cenario3,8,8,0,True,0,0,395.5
+2026-11-06T18:47:58,cenario4,2,2,0,True,0,0,288.8

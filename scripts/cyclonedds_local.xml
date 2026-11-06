@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CycloneDDS so dentro do PC: interface 127.0.0.1, sem multicast, descoberta por "peers".
+     Motivo (testado): com a rede do WSL atual (VPN + rede espelhada) o Fast DDS parou de
+     descobrir os nos (o robo nao era colocado no Gazebo). -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces><NetworkInterface address="127.0.0.1"/></Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+      <!-- pacotes pequenos (sem fragmentacao IP): mensagens grandes (LiDAR, camera) nao chegavam -->
+      <MaxMessageSize>1400B</MaxMessageSize>
+      <FragmentSize>1300B</FragmentSize>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>120</MaxAutoParticipantIndex>
+      <Peers><Peer address="127.0.0.1"/></Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

@@ -1,0 +1,28 @@
+[    0.0s] cenario cenario3: Todas as casas | pedidos: [1, 2, 3, 4, 5, 6, 7, 8]
+[   26.9s]   de (0.0, -6.0): casa 1=25 m, casa 2=38 m, casa 3=54 m, casa 4=61 m, casa 5=61 m, casa 6=54 m, casa 7=39 m, casa 8=25 m -> casa 8
+[   27.4s]   de (18, 11): casa 1=36 m, casa 2=40 m, casa 3=50 m, casa 4=50 m, casa 5=44 m, casa 6=34 m, casa 7=17 m -> casa 7
+[   27.8s]   de (18, 28): casa 1=40 m, casa 2=37 m, casa 3=40 m, casa 4=37 m, casa 5=28 m, casa 6=17 m -> casa 6
+[   28.2s]   de (18, 45): casa 1=50 m, casa 2=40 m, casa 3=36 m, casa 4=28 m, casa 5=13 m -> casa 5
+[   28.4s]   de (8, 54): casa 1=50 m, casa 2=37 m, casa 3=28 m, casa 4=16 m -> casa 4
+[   28.6s]   de (-8, 54): casa 1=44 m, casa 2=28 m, casa 3=13 m -> casa 3
+[   28.7s]   de (-18, 45): casa 1=34 m, casa 2=17 m -> casa 2
+[   28.7s]   de (-18, 28): casa 1=17 m -> casa 1
+[   28.7s] ordem (vizinho mais proximo): [8, 7, 6, 5, 4, 3, 2, 1] | ~136 m ate a ultima casa
+[   28.7s] [1/8] indo para a casa 8 (tentativa 1)
+[   81.8s]   pacote deixado na frente da casa 8; esperando 3 s
+[   84.8s] [2/8] indo para a casa 7 (tentativa 1)
+[  124.3s]   pacote deixado na frente da casa 7; esperando 3 s
+[  127.3s] [3/8] indo para a casa 6 (tentativa 1)
+[  166.9s]   pacote deixado na frente da casa 6; esperando 3 s
+[  169.9s] [4/8] indo para a casa 5 (tentativa 1)
+[  201.9s]   pacote deixado na frente da casa 5; esperando 3 s
+[  204.9s] [5/8] indo para a casa 4 (tentativa 1)
+[  242.3s]   pacote deixado na frente da casa 4; esperando 3 s
+[  245.3s] [6/8] indo para a casa 3 (tentativa 1)
+[  277.4s]   pacote deixado na frente da casa 3; esperando 3 s
+[  280.4s] [7/8] indo para a casa 2 (tentativa 1)
+[  321.1s]   pacote deixado na frente da casa 2; esperando 3 s
+[  324.1s] [8/8] indo para a casa 1 (tentativa 1)
+[  363.9s]   pacote deixado na frente da casa 1; esperando 3 s
+[  366.9s] voltando para a portaria
+[  424.2s] FIM: 8/8 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal: 0, tempo total: 396 s

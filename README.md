@@ -140,3 +140,44 @@ Todos foram baixados do Gazebo Fuel (https://app.gazebosim.org/fuel), sem login,
 | gzserver cai (segfault) logo depois de colocar o robô | Mesh de 61 mil triângulos + câmera | Mesh `uber_robot_leve.dae`, com 44 mil (0 quedas em 5, contra 2 a 3 em 5) |
 | Robô "travado" na frente da casa 4 durante o mapeamento | O script somava (0, −6) a uma odometria que já estava no mundo | Corrigido; o explorador agora também pula pontos onde fica preso |
 | Mapeamento lento ou instável | Câmera ligada sem necessidade | O mapeamento roda com `camera:=false` |
+
+## Entregas (Etapa 5)
+- **Rodar um cenário** (sem janela; sobe tudo, roda e desliga):
+  ```bash
+  bash /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/rodar_cenario.sh cenario2.yaml
+  ```
+  Ou, com a simulação e o Nav2 já no ar: `ros2 run entregador entregas --pedidos cenario2.yaml`
+- **Cenários** (`condominio_ws/src/entregador/config/`):
+
+  | Arquivo | O que faz |
+  |---|---|
+  | `cenario1.yaml` | 1 entrega (casa 3) |
+  | `cenario2.yaml` | 3 entregas espalhadas (casas 1, 5 e 7); é também o `pedidos.yaml` padrão |
+  | `cenario3.yaml` | Todas as 8 casas |
+  | `cenario4.yaml` | Casas 2 e 6, com 2 caixas azuis colocadas no caminho; passa pelo pedestre 2 e pelo cachorro |
+
+- **Trocar os pedidos:** edite a lista `pedidos:` no arquivo do cenário, por exemplo `pedidos: [2, 4, 8]`, e rode `compilar`.
+  Os arquivos são gerados por `ferramentas/gerar_cenarios.py`; edite o script se quiser que a mudança fique permanente.
+- **Como funciona:** o código está no `entregador/entregas.py`, todo comentado. Em resumo:
+  1. **Vizinho mais próximo:** de onde o robô está, vai para a casa ainda não visitada mais perto. A distância é a do caminho pelas ruas, calculada pelo planejador do Nav2.
+  2. **Falhas:** se o robô não chegar a uma casa, limpa os mapas de custo e tenta mais 1 vez. Se falhar de novo, pula a casa e registra no log.
+  3. **Entrega:** chegou, o código chama o `/spawn_entity` do Gazebo, que faz aparecer uma caixa marrom 1 m à frente do robô. Depois espera 3 s.
+  4. **Pausa:** se o detector (Etapa 6) publicar `/deteccao/alerta = true`, o robô pausa e espera a área ficar livre, por até 30 s.
+  5. **Métricas:** `resultados/entregas_<cenario>_<data>.csv` traz os detalhes por casa, `resultados/resumo.csv` traz uma linha por execução, e o log fica em `resultados/logs/`.
+- **Localização:** o padrão é "perfeita", com `map->odom` fixo. No Gazebo a odometria já é a posição exata, e o AMCL às vezes perdia o robô.
+  Para usar o AMCL: `LOC=amcl bash scripts/rodar_cenario.sh cenario2.yaml`
+
+### Resultados (localização perfeita, sem câmera)
+| Cenário | Entregues | Voltou à portaria | Colisões | Tempo |
+|---|---|---|---|---|
+| 1 | 1/1 | sim | 0 | 237 s |
+| 2 | 3/3 | sim | 1 (pedestre cruzando: o Nav2 sozinho não para para pessoas; isso entra na Etapa 6) | 415 s |
+| 3 | 8/8 | sim | 0 | 396 s |
+| 4 | 2/2 | sim | 0 | 289 s |
+
+| Problema | Causa | Solução |
+|---|---|---|
+| Nós do ROS não se enxergam; LiDAR e câmera "somem" | Na rede espelhada do WSL (com VPN), pacotes UDP grandes não chegam nem pelo 127.0.0.1 | CycloneDDS só local, com pacotes de até 1400 bytes (`scripts/cyclonedds_local.xml`); `GAZEBO_IP=127.0.0.1` |
+| Robô "perdido" (`Transform data too old`) | O AMCL parava de atualizar | Localização perfeita como padrão |
+| `waitUntilNav2Active` travado | Sem AMCL, ele esperava um nó que não existe | O código espera o `map_server` |
+| Cancelar um job da ponte | — | Crie o arquivo `ponte/cancelar` |
