@@ -88,3 +88,32 @@ Todos foram baixados do Gazebo Fuel (https://app.gazebosim.org/fuel), sem login,
 
 - **Pessoas andando:** animação `walk.dae`, que já vem com o Gazebo 11, então não precisou baixar.
 - **Gato:** não encontramos modelo livre adequado, então o projeto tem só o cachorro como animal.
+
+## O mundo do condomínio (Etapa 3)
+- **Gerado por código:** `ferramentas/gerar_mundo.py` cria o `condominio.world`, o `config/casas.yaml` e o `resultados/planta_condominio.png`.
+  Para mudar a posição das casas ou dos objetos, edite o script e rode de novo. Não edite o `.world` à mão.
+- **Preparação dos modelos:** `ferramentas/preparar_modelos.py` copia os modelos do Fuel e corrige nomes, URIs e escalas.
+  - As casas foram reduzidas de 1,5 para 1,0 de escala.
+  - O cachorro foi aumentado 2,3 vezes, para ter cerca de 0,5 m.
+- **Planta:**
+  - Rua em anel, com a portaria e a guarita ao sul.
+  - 8 casas: 1, 2 e 3 a oeste; 4 e 5 ao norte; 6, 7 e 8 a leste.
+  - Praça no centro, com árvores e bancos.
+  - Muro de 2 m em volta.
+- **Obstáculos na rota:**
+  - 2 pedestres andando, que atravessam a rua de baixo e a da esquerda.
+  - 1 cachorro parado na calçada leste.
+  - 3 cones: dois entre as casas 2 e 3 e um na rua de baixo.
+- **Pedestres e LiDAR:** o plugin `ActorCollisionsPlugin` (exemplo oficial do Gazebo, compilado no pacote) liga a colisão das pessoas.
+  Teste: com o robô parado olhando para o caminho do pedestre, o LiDAR o viu a cerca de 4,8 m em 40 de 300 varreduras.
+- **Mundo leve:**
+  - Sem sombras e com 1 luz só.
+  - Ruas e calçadas são placas só visuais, sem colisão.
+  - Física a 500 Hz. Com isso o Gazebo roda em tempo real (RTF 1,0), usando cerca de 60% de um núcleo.
+- **Abrir:** `ros2 launch condominio_mundo simulacao.launch.py gui:=true`
+
+| Problema | Causa | Solução |
+|---|---|---|
+| `Unable to find uri[model://...]` e abertura lenta | Caminho dos modelos errado; o Gazebo tentava baixar da internet | Corrigido no `package.xml`, e `GAZEBO_MODEL_DATABASE_URI=""` está no `ambiente.sh` |
+| Pedestre "voando" e invisível ao LiDAR | Actor com z=1,0 | Os pés ficam em z=0 |
+| Vários `filtro_scan` rodando ao mesmo tempo | Processos de testes antigos que não morreram | O `parar_sim` agora mata todos com `-9` |

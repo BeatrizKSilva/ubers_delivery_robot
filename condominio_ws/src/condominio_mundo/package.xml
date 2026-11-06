@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>condominio_mundo</name>
+  <version>0.1.0</version>
+  <description>Mundo do condominio (casas, ruas, aderecos, pedestres e cachorro) para Gazebo Classic</description>
+  <maintainer email="beatrizkauany22@gmail.com">BeatrizKSilva</maintainer>
+  <license>MIT (codigo); modelos: ver README (CC0 / CC-BY-4.0 / Apache-2.0)</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gazebo_dev</depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+    <!-- ${prefix} aqui = share/condominio_mundo (convencao do gazebo_ros) -->
+    <gazebo_ros gazebo_model_path="${prefix}/models" plugin_path="${prefix}/../../lib"/>
+  </export>
+</package>
