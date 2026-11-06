@@ -6,3 +6,4 @@ log/
 __pycache__/
 *.pyc
 resultados/*.mp4
+modelos_baixados/fuel/_zips/

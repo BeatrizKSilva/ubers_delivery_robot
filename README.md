@@ -69,3 +69,22 @@ Para ver com janela: `ros2 launch uber_robot_description robo_vazio.launch.py gu
 | Gazebo lento | O OpenGL estava usando a Intel ou a CPU | O `ambiente.sh` define `GALLIUM_DRIVER=d3d12` e `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` |
 | Teste com distâncias estranhas (0 m ou 2,6 m) | O teste media o tempo do relógio do PC, e não o da simulação | Corrigido: o teste usa `use_sim_time` |
 | `trimesh` dá erro de numpy | O numpy do sistema é antigo (1.21) | A venv `~/condominio_ws/.venv` usa numpy 1.26.4 |
+
+## Modelos do cenário (Etapa 2): fontes e licenças
+Todos foram baixados do Gazebo Fuel (https://app.gazebosim.org/fuel), sem login, para `modelos_baixados/fuel/`.
+
+| Pasta | Modelo no Fuel (dono) | Licença |
+|---|---|---|
+| house_1, house_2, house_3 | House 1/2/3 (OpenRobotics) | CC0 |
+| oak_tree, pine_tree | Oak tree, Pine Tree (OpenRobotics) | CC0 |
+| lamp_post, fire_hydrant, mailbox, postbox | Lamp Post, Fire hydrant, Mailbox, Postbox (OpenRobotics) | CC0 |
+| construction_cone, bench, stop_sign | Construction Cone, FoodCourtBenchLong, Stop Sign (OpenRobotics) | CC0 |
+| standing_person | Standing person (OpenRobotics) | CC0 |
+| trash_bin | TrashBin (OpenRobotics) | CC-BY 4.0: crédito à Open Robotics |
+| fence | fence (athackst) | CC-BY 4.0: crédito a athackst |
+| security_booth | Security Booth (kevinhalim9) | CC-BY 4.0: crédito a kevinhalim9 |
+| dog | Dog (GoogleResearch, Google Scanned Objects) | CC-BY 4.0: crédito ao Google |
+| actor_collisions | exemplo oficial do gazebo-classic (`examples/plugins/actor_collisions`) | Apache 2.0 |
+
+- **Pessoas andando:** animação `walk.dae`, que já vem com o Gazebo 11, então não precisou baixar.
+- **Gato:** não encontramos modelo livre adequado, então o projeto tem só o cachorro como animal.
