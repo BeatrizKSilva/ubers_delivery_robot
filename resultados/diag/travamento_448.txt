@@ -1,5 +1,5 @@
-t=448.0s  robo=(1.98, 10.53, 10 graus)  parado ha 236 s
-Nav2 /cmd_vel: vx=0.00 wz=0.00 (ha 0.1 s)
-rodas /cmd_vel_robo: vx=0.00 wz=0.00 (ha 0.1 s)
-freio: SOLTO:lidar:limite:5.3
-DIAGNOSTICO: (a) o Nav2 esta mandando velocidade ~0
+t=448.0s  robo=(-5.68, 5.04, -76 graus)  parado ha 394 s
+Nav2 /cmd_vel: vx=0.00 wz=0.79 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.00 wz=0.79 (ha 0.1 s)
+freio: SOLTO:yolo:livre:4.4
+DIAGNOSTICO: (c) comando chega nas rodas mas o robo nao anda (preso fisicamente?)

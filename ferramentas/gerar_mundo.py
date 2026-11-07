@@ -20,15 +20,17 @@ RES = sys.argv[2]            # .../resultados
 RUA_L = 6.0   # largura da rua
 CAL = 2.0     # largura da calcada
 # (numero, modelo, x, y, yaw, ponto de entrega (x, y, yaw do robo))
+# entrega na BORDA entre rua e calcada (antes no meio da calcada: com o corpo com colisao o robo
+# ficava sem espaco para manobrar entre a casa, o pacote e a area proibida - Etapa 7)
 CASAS = [
-    (1, "house_1", -26, 11, math.pi/2,  (-18, 11, math.pi)),
-    (2, "house_2", -26, 28, math.pi/2,  (-18, 28, math.pi)),
-    (3, "house_3", -26, 45, math.pi/2,  (-18, 45, math.pi)),
-    (4, "house_1",  -8, 62, 0.0,        ( -8, 54, math.pi/2)),
-    (5, "house_2",   8, 62, 0.0,        (  8, 54, math.pi/2)),
-    (6, "house_3",  26, 45, -math.pi/2, ( 18, 45, 0.0)),
-    (7, "house_1",  26, 28, -math.pi/2, ( 18, 28, 0.0)),
-    (8, "house_2",  26, 11, -math.pi/2, ( 18, 11, 0.0)),
+    (1, "house_1", -26, 11, math.pi/2,  (-17, 11, math.pi)),
+    (2, "house_2", -26, 28, math.pi/2,  (-17, 28, math.pi)),
+    (3, "house_3", -26, 45, math.pi/2,  (-17, 45, math.pi)),
+    (4, "house_1",  -8, 62, 0.0,        ( -8, 53, math.pi/2)),
+    (5, "house_2",   8, 62, 0.0,        (  8, 53, math.pi/2)),
+    (6, "house_3",  26, 45, -math.pi/2, ( 17, 45, 0.0)),
+    (7, "house_1",  26, 28, -math.pi/2, ( 17, 28, 0.0)),
+    (8, "house_2",  26, 11, -math.pi/2, ( 17, 11, 0.0)),
 ]
 PORTARIA = (0.0, -6.0, math.pi/2)    # robo comeca aqui, olhando para o norte
 
@@ -70,8 +72,8 @@ for i, y in enumerate([21, 35, 49]):
 # caixa de correio de cada casa: no jardim, FORA da calcada (antes ficava na borda da calcada e o
 # robo, que nao tem colisao no corpo, chegou a ficar preso em cima de uma - testado)
 for n, _, cx, cy, _, (ex, ey, _) in CASAS:
-    if abs(ex) == 18: ADERECOS.append(("mailbox", f"correio_{n}", ex - 2.8 if ex < 0 else ex + 2.8, ey + 2.5, 0.0))
-    else:             ADERECOS.append(("mailbox", f"correio_{n}", ex + 2.5, ey + 2.8, math.pi/2))
+    if abs(ex) == 17: ADERECOS.append(("mailbox", f"correio_{n}", ex - 3.8 if ex < 0 else ex + 3.8, ey + 2.5, 0.0))
+    else:             ADERECOS.append(("mailbox", f"correio_{n}", ex + 2.5, ey + 3.8, math.pi/2))
 for i, (x, y) in enumerate([(-5, 18), (5, 18), (-5, 38), (5, 38)]):
     ADERECOS.append(("oak_tree" if i % 2 == 0 else "pine_tree", f"arvore_{i}", x, y, 0.0))
 ADERECOS += [("bench", "banco_1", -2.0, 28, 0.0), ("bench", "banco_2", 2.0, 28, math.pi),
@@ -182,10 +184,9 @@ open(f"{PKG}/config/casas.yaml", "w").write("\n".join(y) + "\n")
 # As calcadas externas ganham 0,5 m de folga para o lado das casas (o robo para nelas para entregar).
 perm = []
 for nome, x0, x1, y0, y1, cor, _ in PISOS:
-    if cor == GRAMA: continue
-    if nome.startswith("calc_esq_fora"): x0 -= 0.5
-    if nome.startswith("calc_dir_fora"): x1 += 0.5
-    if nome.startswith("calc_topo_fora"): y1 += 0.5
+    # sem gramado e SEM as calcadas internas: coladas na praca proibida, o robo (com corpo) ficava
+    # sem folga e o Nav2 parava ali (Etapa 7). Rua (6 m) + calcada externa bastam.
+    if cor == GRAMA or "dentro" in nome: continue
     perm.append([x0, x1, y0, y1])
 open(f"{PKG}/config/areas_permitidas.yaml", "w").write("# GERADO por gerar_mundo.py: retangulos [x0, x1, y0, y1] onde o robo pode andar\n" + yaml_dump(perm))
 
