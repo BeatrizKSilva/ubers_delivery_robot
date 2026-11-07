@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 resultados/*.mp4
 modelos_baixados/fuel/_zips/
+resultados/testes/*/*/quadros/
+resultados/testes/*/*/*.mp4

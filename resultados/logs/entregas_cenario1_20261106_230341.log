@@ -1,0 +1,102 @@
+[    0.0s] cenario cenario1: Uma entrega | pedidos: [3]
+[   30.2s]   de (0.0, -6.0): casa 3=55 m -> casa 3
+[   30.2s] ordem (vizinho mais proximo): [3] | ~55 m ate a ultima casa
+[   30.2s] [1/1] indo para a casa 3 (tentativa 1)
+[   54.3s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[   57.5s]   freio solto apos 3.2 s (area livre)
+[  111.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -48 graus, robo em (-12.3, 30.6), 50 raios < 0,8 m
+[  205.2s] COLISAO: obstaculo a 2 cm da borda do robo, angulo -35 graus, robo em (-29.5, 71.5), 103 raios < 0,8 m
+[  208.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-30.4, 71.7), 141 raios < 0,8 m
+[  211.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-31.4, 71.7), 141 raios < 0,8 m
+[  214.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-32.3, 71.7), 141 raios < 0,8 m
+[  217.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.3, 71.7), 186 raios < 0,8 m
+[  220.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  223.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  226.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  230.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  233.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  236.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  239.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 229 raios < 0,8 m
+[  242.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  245.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  248.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  251.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  254.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -38 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  257.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  261.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  264.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  267.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  270.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 229 raios < 0,8 m
+[  273.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  276.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  279.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  282.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  285.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  288.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  292.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  295.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  298.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  301.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 34 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  304.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  307.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  310.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  313.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  316.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  319.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  323.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  326.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  329.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  330.3s]   tempo esgotado indo para casa 3
+[  330.3s]   nao chegou na casa 3
+[  330.3s]   desenroscando: robo em (-33.7, 71.7), indo para o meio da rua (-14.0, 50.0)
+[  332.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  335.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  338.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  341.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  344.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  347.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  350.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  354.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 38 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  357.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -30 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  360.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  363.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  366.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  369.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  372.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  375.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  378.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  381.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  385.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  388.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  391.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  391.4s] [1/1] indo para a casa 3 (tentativa 2)
+[  391.4s]   nao chegou na casa 3
+[  391.4s]   desenroscando: robo em (-33.7, 71.7), indo para o meio da rua (-14.0, 50.0)
+[  394.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -34 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  397.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 34 graus, robo em (-33.7, 71.7), 229 raios < 0,8 m
+[  400.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  403.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  406.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 34 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  409.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  412.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  416.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  419.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  422.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  425.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  428.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  431.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  434.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  437.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  440.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  443.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  447.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  450.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  452.5s]   casa 3 PULADA apos 2 tentativas (registrado)
+[  452.5s] voltando para a portaria
+[  453.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 34 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  456.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  459.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -33 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  462.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  465.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-33.7, 71.7), 231 raios < 0,8 m
+[  468.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m
+[  471.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (-33.7, 71.7), 230 raios < 0,8 m

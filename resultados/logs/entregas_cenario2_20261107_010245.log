@@ -1,0 +1,170 @@
+[    0.0s] cenario cenario2: Tres entregas espalhadas | pedidos: [1, 5, 7]
+[   34.0s]   de (0.0, -6.0): casa 1=26 m, casa 5=63 m, casa 7=39 m -> casa 1
+[   34.4s]   de (-18, 11): casa 5=56 m, casa 7=47 m -> casa 7
+[   34.6s]   de (18, 28): casa 5=28 m -> casa 5
+[   34.6s] ordem (vizinho mais proximo): [1, 7, 5] | ~102 m ate a ultima casa
+[   34.6s] [1/3] indo para a casa 1 (tentativa 1)
+[  334.7s]   tempo esgotado indo para casa 1
+[  334.7s]   nao chegou na casa 1
+[  334.7s]   desenroscando: robo em (-0.0, -6.6), indo para o meio da rua (0.0, -6.0)
+[  335.9s] [1/3] indo para a casa 1 (tentativa 2)
+[  636.0s]   tempo esgotado indo para casa 1
+[  636.0s]   nao chegou na casa 1
+[  636.0s]   desenroscando: robo em (-0.0, -6.5), indo para o meio da rua (0.0, -6.0)
+[  637.2s]   casa 1 PULADA apos 2 tentativas (registrado)
+[  637.2s] [2/3] indo para a casa 7 (tentativa 1)
+[  649.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  654.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  655.3s] COLISAO: obstaculo a 5 cm da borda do robo, angulo 36 graus, robo em (4.4, -6.8), 99 raios < 0,8 m
+[  659.5s] COLISAO: obstaculo a 5 cm da borda do robo, angulo 25 graus, robo em (4.4, -8.0), 26 raios < 0,8 m
+[  664.5s] COLISAO: obstaculo a 4 cm da borda do robo, angulo 39 graus, robo em (4.5, -8.6), 35 raios < 0,8 m
+[  664.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  666.3s]   freio solto apos 1.7 s (area livre)
+[  667.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  670.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  673.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  676.9s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 36 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  680.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  683.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  686.2s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  689.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  692.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  695.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  698.6s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  701.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  704.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 40 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  708.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  711.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  714.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  717.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 39 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  720.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  723.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  726.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  729.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  732.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  735.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 39 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  739.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  742.1s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  745.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 38 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  748.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  751.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 40 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  754.5s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  757.6s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  760.7s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 39 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  763.8s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 40 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  766.9s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  770.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  773.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 41 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  776.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  779.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  782.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  785.7s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  788.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  791.9s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  795.0s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  798.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  801.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  804.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  807.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  810.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  813.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  816.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  819.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  823.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  826.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  829.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  832.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  835.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  838.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 38 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  841.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  844.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  848.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  851.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 41 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  854.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  857.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  860.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  863.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  866.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 39 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  869.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 41 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  872.8s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  875.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 49 graus, robo em (4.6, -8.6), 30 raios < 0,8 m
+[  879.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  882.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  885.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  888.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  891.4s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  894.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  897.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 45 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  900.7s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 40 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  903.8s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 42 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  906.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 46 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  910.0s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  913.1s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 43 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  916.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  919.3s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 37 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  922.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  925.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 44 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  928.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 40 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  931.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 48 graus, robo em (4.6, -8.6), 29 raios < 0,8 m
+[  934.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 47 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  937.3s]   tempo esgotado indo para casa 7
+[  937.3s]   nao chegou na casa 7
+[  937.3s]   desenroscando: robo em (4.6, -8.6), indo para o meio da rua (0.0, -6.0)
+[  937.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 38 graus, robo em (4.6, -8.6), 28 raios < 0,8 m
+[  939.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  941.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (4.5, -8.6), 30 raios < 0,8 m
+[  944.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  944.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (4.5, -8.6), 31 raios < 0,8 m
+[  956.1s] COLISAO: obstaculo a 5 cm da borda do robo, angulo -142 graus, robo em (4.6, -8.9), 43 raios < 0,8 m
+[  959.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -144 graus, robo em (4.7, -8.9), 45 raios < 0,8 m
+[  962.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  962.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -146 graus, robo em (4.7, -8.9), 45 raios < 0,8 m
+[  964.4s]   freio solto apos 2.0 s (area livre)
+[  965.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -146 graus, robo em (4.7, -8.9), 46 raios < 0,8 m
+[  966.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  968.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -145 graus, robo em (4.7, -8.9), 45 raios < 0,8 m
+[  969.8s]   freio solto apos 3.5 s (area livre)
+[  971.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -144 graus, robo em (4.8, -8.9), 43 raios < 0,8 m
+[  971.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  974.5s]   freio solto apos 2.7 s (area livre)
+[  974.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -154 graus, robo em (4.8, -8.9), 45 raios < 0,8 m
+[  976.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  977.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -155 graus, robo em (4.8, -8.9), 44 raios < 0,8 m
+[  981.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -158 graus, robo em (4.8, -8.9), 45 raios < 0,8 m
+[  981.2s]   freio solto apos 4.7 s (area livre)
+[  983.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  984.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -153 graus, robo em (4.8, -8.9), 43 raios < 0,8 m
+[  986.1s]   freio solto apos 2.9 s (area livre)
+[  987.3s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -150 graus, robo em (4.8, -8.9), 42 raios < 0,8 m
+[  988.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  990.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -155 graus, robo em (4.8, -8.9), 42 raios < 0,8 m
+[  993.1s]   freio solto apos 5.0 s (area livre)
+[  993.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -159 graus, robo em (4.8, -8.9), 43 raios < 0,8 m
+[  995.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  996.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -169 graus, robo em (4.8, -8.9), 44 raios < 0,8 m
+[  997.7s]   freio solto apos 2.6 s (area livre)
+[  998.7s] [2/3] indo para a casa 7 (tentativa 2)
+[  999.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  999.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -155 graus, robo em (4.9, -8.9), 42 raios < 0,8 m
+[ 1002.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -165 graus, robo em (4.9, -8.9), 43 raios < 0,8 m
+[ 1004.8s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1006.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -153 graus, robo em (4.9, -8.8), 41 raios < 0,8 m
+[ 1014.7s] COLISAO: obstaculo a 2 cm da borda do robo, angulo 28 graus, robo em (7.2, -8.7), 47 raios < 0,8 m
+[ 1014.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1017.8s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (7.3, -8.7), 50 raios < 0,8 m
+[ 1020.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1020.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (7.5, -8.7), 72 raios < 0,8 m
+[ 1024.0s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (8.4, -8.7), 117 raios < 0,8 m
+[ 1027.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (9.3, -8.7), 116 raios < 0,8 m
+[ 1030.2s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 41 graus, robo em (10.2, -8.7), 72 raios < 0,8 m
+[ 1033.3s] COLISAO: obstaculo a 4 cm da borda do robo, angulo 35 graus, robo em (10.6, -8.5), 48 raios < 0,8 m
+[ 1036.4s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 37 graus, robo em (10.6, -7.6), 115 raios < 0,8 m
+[ 1039.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (10.6, -6.6), 116 raios < 0,8 m
+[ 1042.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 36 graus, robo em (10.6, -5.7), 116 raios < 0,8 m
+[ 1045.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 35 graus, robo em (10.6, -4.9), 91 raios < 0,8 m
+[ 1047.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1078.0s]   freio solto apos 30.2 s (limite de espera: o Nav2 desvia)
+[ 1112.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1113.8s]   freio solto apos 1.7 s (area livre)
+[ 1115.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1120.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)

@@ -97,13 +97,14 @@
   </gazebo>
 
   <xacro:if value="$(arg camera)">
-  <!-- Camera frontal 640x480 @ 10 Hz -->
+  <!-- Camera frontal 320x240 @ 10 Hz (640x480 deixava o notebook sobrecarregado: carga 11, simulacao
+       ate 4x mais lenta, por causa do trafego de imagem no DDS - testado) -->
   <gazebo reference="camera_link">
     <sensor name="camera" type="camera">
       <always_on>true</always_on><update_rate>10</update_rate>
       <camera>
         <horizontal_fov>1.2</horizontal_fov>
-        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <image><width>320</width><height>240</height><format>R8G8B8</format></image>
         <clip><near>0.1</near><far>30</far></clip>
       </camera>
       <plugin name="camera_plugin" filename="libgazebo_ros_camera.so">

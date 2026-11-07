@@ -7,3 +7,6 @@ data,cenario,pedidos,entregues,puladas,voltou_portaria,colisoes,paradas_pessoa_a
 2026-11-06T21:19:17,cenario4,2,2,0,True,0,7,5,435.9
 2026-11-06T21:27:02,cenario2,3,3,0,True,1,4,3,400.7
 2026-11-06T21:39:17,cenario3,8,8,0,False,5,1,11,666.2
+2026-11-06T23:30:35,cenario1,1,0,1,False,0,39,0,987.3
+2026-11-06T23:37:51,cenario2,3,0,3,True,15,0,0,310.4
+2026-11-07T01:01:03,cenario1,1,0,1,False,0,47,17,1140.2

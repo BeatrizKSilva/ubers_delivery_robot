@@ -92,7 +92,7 @@
     <include><uri>model://security_booth</uri><name>guarita</name><static>true</static>
       <pose>7.50 -6.50 0 0 0 0.0000</pose></include>
     <include><uri>model://stop_sign</uri><name>pare</name><static>true</static>
-      <pose>3.60 1.60 0 0 0 3.1416</pose></include>
+      <pose>3.60 0.00 0 0 0 3.1416</pose></include>
     <include><uri>model://fence</uri><name>cerca_1</name><static>true</static>
       <pose>-6.00 -2.00 0 0 0 1.5708</pose></include>
     <include><uri>model://fence</uri><name>cerca_2</name><static>true</static>

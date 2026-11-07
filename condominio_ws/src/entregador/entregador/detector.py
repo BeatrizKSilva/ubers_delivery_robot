@@ -12,7 +12,7 @@ Publica: /deteccao/imagem   imagem com as caixas desenhadas (e a zona a frente e
 "Zona a frente" = faixa central da imagem (40% da largura) e objeto perto: a base da caixa
 fica na metade de baixo da imagem (quanto mais baixo, mais perto do robo) ou a caixa e alta.
 Bicicleta e carro sao detectados e registrados, mas nao pausam o robo (o Nav2 desvia).
-GPU (CUDA) se o PyTorch enxergar; senao CPU com resolucao menor.
+GPU (CUDA) se o PyTorch enxergar; senao CPU.
 """
 import json, os, time
 import numpy as np
@@ -52,7 +52,7 @@ class Detector(Node):
         self.declare_parameter('todas_classes', False)    # diagnostico: publica tambem as outras 75 classes do COCO
         self.gpu = torch.cuda.is_available()
         self.dev = 0 if self.gpu else 'cpu'
-        self.tam = 640 if self.gpu else 320              # CPU: imagem menor para ficar leve
+        self.tam = 320                                   # a camera e 320x240
         self.modelo = YOLO(PESOS)
         self.get_logger().info(f'YOLOv8n carregado em {"GPU (CUDA)" if self.gpu else "CPU"}, imgsz={self.tam}')
         self.pub_img = self.create_publisher(Image, '/deteccao/imagem', qos_profile_sensor_data)
