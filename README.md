@@ -118,7 +118,7 @@ resultados/                planta, mapa, fotos, CSVs, vídeos e logs
 | Robô para só para pessoa perto (menos de cerca de 2,5 m) | Parando para uma pessoa a 5 m, o robô quase não andava. |
 
 ## 8. Diagnóstico das falhas (Etapa 7)
-O `vigia.py` registrou 17 travamentos, em `resultados/diag/rodada1/` e `resultados/diag/`:
+O `vigia.py` registrou 17 travamentos, em `resultados/diag/`:
 
 | Tipo | Quantos | O que acontecia |
 |---|---|---|
