@@ -27,10 +27,11 @@
     <visual>  <!-- so aparencia -->
       <geometry><mesh filename="package://uber_robot_description/meshes/$(arg mesh)"/></geometry>
     </visual>
-    <!-- SEM colisao no corpo (decisao do projeto, testada): no Gazebo Classic/ODE o LiDAR
-         as vezes enxergava a caixa de colisao do proprio corpo (0 a 30% dos raios, aleatorio).
-         So rodas e rodizios colidem. "Colisao" com o mundo e medida pelo LiDAR
-         (obstaculo a menos de 5 cm da borda do robo), ver o script de entregas. -->
+    <!-- Corpo COM colisao (caixa 0,79 x 0,56, de 0,08 a 1,04 m). O LiDAR nao a enxerga porque o
+         MascaraColisaoPlugin poe as colisoes do robo na categoria 0x02 (ignorada pelos raios). -->
+    <collision name="corpo">
+      <origin xyz="0 0 0.56"/><geometry><box size="${L} ${W} 0.96"/></geometry>
+    </collision>
     <inertial>  <!-- 45 kg, centro de massa baixo = nao tomba -->
       <origin xyz="0 0 0.25"/><mass value="45"/>
       <inertia ixx="${45*(W*W+0.9*0.9)/12}" iyy="${45*(L*L+0.9*0.9)/12}" izz="${45*(L*L+W*W)/12}"
@@ -127,6 +128,9 @@
       </plugin>
     </sensor>
   </gazebo>
+
+  <!-- mascara de colisao (plugin do pacote condominio_mundo) -->
+  <gazebo><plugin name="mascara_colisao" filename="libMascaraColisaoPlugin.so"/></gazebo>
 
   <!-- Base diferencial: le /cmd_vel, publica /odom e TF odom->base_footprint -->
   <gazebo>

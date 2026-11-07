@@ -1,0 +1,5 @@
+t=817.0s  robo=(-13.57, 19.53, -164 graus)  parado ha 26 s
+Nav2 /cmd_vel: vx=0.08 wz=-0.16 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.08 wz=-0.16 (ha 0.1 s)
+freio: SOLTO:lidar:limite:5.1
+DIAGNOSTICO: (c) comando chega nas rodas mas o robo nao anda (preso fisicamente?)

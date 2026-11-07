@@ -19,7 +19,7 @@ class FiltroScan(Node):
         super().__init__('filtro_scan')
         self.declare_parameter('meio_comprimento', 0.395)   # 0,79 m / 2
         self.declare_parameter('meia_largura', 0.285)       # 0,57 m / 2
-        self.declare_parameter('margem', 0.05)
+        self.declare_parameter('margem', -0.02)   # so o que esta DENTRO do corpo (com 5 cm escondia obstaculos encostados no robo - Etapa 7)
         self.cache = None                                   # distancias-limite por raio
         self.pub = self.create_publisher(LaserScan, 'scan', qos_profile_sensor_data)
         self.create_subscription(LaserScan, 'scan_raw', self.cb, qos_profile_sensor_data)

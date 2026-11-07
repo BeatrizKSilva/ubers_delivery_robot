@@ -1,0 +1,5 @@
+t=448.0s  robo=(1.98, 10.53, 10 graus)  parado ha 236 s
+Nav2 /cmd_vel: vx=0.00 wz=0.00 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.00 wz=0.00 (ha 0.1 s)
+freio: SOLTO:lidar:limite:5.3
+DIAGNOSTICO: (a) o Nav2 esta mandando velocidade ~0

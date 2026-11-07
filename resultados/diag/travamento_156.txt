@@ -1,0 +1,5 @@
+t=156.0s  robo=(-13.47, 19.44, 174 graus)  parado ha 26 s
+Nav2 /cmd_vel: vx=0.29 wz=-0.70 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.00 wz=0.00 (ha 0.1 s)
+freio: FREIO:lidar
+DIAGNOSTICO: (b) o Nav2 manda andar mas o FREIO segura

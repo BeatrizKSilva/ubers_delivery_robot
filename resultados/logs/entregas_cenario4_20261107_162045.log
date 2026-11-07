@@ -1,0 +1,28 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   32.7s] obstaculo extra colocado em (-14.0, 19.0)
+[   32.9s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.0s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   33.2s]   de (-18, 28): casa 6=47 m -> casa 6
+[   33.2s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   33.2s] [1/2] indo para a casa 2 (tentativa 1)
+[  102.9s]   nao chegou na casa 2
+[  102.9s]   desenroscando: robo em (-9.6, 9.3), indo para o meio da rua (-9.6, 6.0)
+[  136.5s] [1/2] indo para a casa 2 (tentativa 2)
+[  166.1s]   nao chegou na casa 2
+[  166.1s]   desenroscando: robo em (-9.4, 9.6), indo para o meio da rua (-9.4, 6.0)
+[  199.9s]   casa 2 PULADA apos 2 tentativas (registrado)
+[  199.9s] [2/2] indo para a casa 6 (tentativa 1)
+[  225.0s]   nao chegou na casa 6
+[  225.0s]   desenroscando: robo em (-9.2, 9.7), indo para o meio da rua (-9.2, 6.0)
+[  259.4s] [2/2] indo para a casa 6 (tentativa 2)
+[  284.7s]   nao chegou na casa 6
+[  284.7s]   desenroscando: robo em (-9.0, 9.4), indo para o meio da rua (-9.0, 6.0)
+[  319.0s]   casa 6 PULADA apos 2 tentativas (registrado)
+[  319.0s] voltando para a portaria
+[  344.0s]   nao chegou na portaria (tentativa 1)
+[  344.0s]   desenroscando: robo em (-9.2, 9.3), indo para o meio da rua (-9.2, 6.0)
+[  402.4s]   nao chegou na portaria (tentativa 2)
+[  402.4s]   desenroscando: robo em (-9.4, 9.4), indo para o meio da rua (-9.4, 6.0)
+[  461.2s]   nao chegou na portaria (tentativa 3)
+[  461.2s]   desenroscando: robo em (-9.0, 9.5), indo para o meio da rua (-9.0, 6.0)
+[  487.1s] FIM: 0/2 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 0, tempo total: 454 s

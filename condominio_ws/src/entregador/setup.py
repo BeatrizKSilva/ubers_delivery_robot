@@ -9,4 +9,5 @@ setup(name=p, version='0.1.0', packages=[p],
       entry_points={'console_scripts': ['entregas = entregador.entregas:main',
                                           'alerta_lidar = entregador.alerta_lidar:main',
                                           'freio = entregador.freio:main',
-                                          'gravador = entregador.gravador:main']})
+                                          'gravador = entregador.gravador:main',
+                                          'vigia = entregador.vigia:main']})

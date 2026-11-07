@@ -1,0 +1,5 @@
+t=389.0s  robo=(-9.24, 9.66, 50 graus)  parado ha 234 s
+Nav2 /cmd_vel: vx=0.00 wz=0.00 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.00 wz=0.00 (ha 0.1 s)
+freio: nenhum
+DIAGNOSTICO: (a) o Nav2 esta mandando velocidade ~0
