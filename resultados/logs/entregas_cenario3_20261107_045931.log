@@ -1,0 +1,74 @@
+[    0.0s] cenario cenario3: Todas as casas | pedidos: [1, 2, 3, 4, 5, 6, 7, 8]
+[   33.5s]   de (0.0, -6.0): casa 1=26 m, casa 2=39 m, casa 3=55 m, casa 4=63 m, casa 5=63 m, casa 6=55 m, casa 7=39 m, casa 8=26 m -> casa 1
+[   34.0s]   de (-18, 11): casa 2=17 m, casa 3=34 m, casa 4=44 m, casa 5=56 m, casa 6=64 m, casa 7=47 m, casa 8=36 m -> casa 2
+[   34.3s]   de (-18, 28): casa 3=17 m, casa 4=28 m, casa 5=39 m, casa 6=47 m, casa 7=59 m, casa 8=47 m -> casa 3
+[   34.6s]   de (-18, 45): casa 4=13 m, casa 5=28 m, casa 6=36 m, casa 7=47 m, casa 8=64 m -> casa 4
+[   34.8s]   de (-8, 54): casa 5=16 m, casa 6=28 m, casa 7=39 m, casa 8=55 m -> casa 5
+[   34.9s]   de (8, 54): casa 6=13 m, casa 7=28 m, casa 8=44 m -> casa 6
+[   35.0s]   de (18, 45): casa 7=17 m, casa 8=34 m -> casa 7
+[   35.1s]   de (18, 28): casa 8=17 m -> casa 8
+[   35.1s] ordem (vizinho mais proximo): [1, 2, 3, 4, 5, 6, 7, 8] | ~138 m ate a ultima casa
+[   35.1s] [1/8] indo para a casa 1 (tentativa 1)
+[  104.3s]   nao chegou na casa 1
+[  104.3s]   desenroscando: robo em (-11.5, 7.2), indo para o meio da rua (-11.5, 6.0)
+[  143.3s] [1/8] indo para a casa 1 (tentativa 2)
+[  173.1s]   nao chegou na casa 1
+[  173.1s]   desenroscando: robo em (-11.4, 7.1), indo para o meio da rua (-11.4, 6.0)
+[  211.4s]   casa 1 PULADA apos 2 tentativas (registrado)
+[  211.4s] [2/8] indo para a casa 2 (tentativa 1)
+[  235.9s]   nao chegou na casa 2
+[  235.9s]   desenroscando: robo em (-11.5, 6.9), indo para o meio da rua (-11.5, 6.0)
+[  276.2s] [2/8] indo para a casa 2 (tentativa 2)
+[  300.7s]   nao chegou na casa 2
+[  300.7s]   desenroscando: robo em (-11.2, 6.3), indo para o meio da rua (-11.2, 6.0)
+[  302.8s]   casa 2 PULADA apos 2 tentativas (registrado)
+[  302.8s] [3/8] indo para a casa 3 (tentativa 1)
+[  336.6s]   nao chegou na casa 3
+[  336.6s]   desenroscando: robo em (-11.4, 6.5), indo para o meio da rua (-11.4, 6.0)
+[  373.2s] [3/8] indo para a casa 3 (tentativa 2)
+[  406.5s]   nao chegou na casa 3
+[  406.5s]   desenroscando: robo em (-11.5, 6.3), indo para o meio da rua (-11.5, 6.0)
+[  440.9s]   casa 3 PULADA apos 2 tentativas (registrado)
+[  440.9s] [4/8] indo para a casa 4 (tentativa 1)
+[  474.2s]   nao chegou na casa 4
+[  474.2s]   desenroscando: robo em (-11.7, 5.8), indo para o meio da rua (-11.7, 6.0)
+[  500.0s] [4/8] indo para a casa 4 (tentativa 2)
+[  534.2s]   nao chegou na casa 4
+[  534.2s]   desenroscando: robo em (-11.8, 6.0), indo para o meio da rua (-11.8, 6.0)
+[  564.4s]   casa 4 PULADA apos 2 tentativas (registrado)
+[  564.4s] [5/8] indo para a casa 5 (tentativa 1)
+[  597.9s]   nao chegou na casa 5
+[  597.9s]   desenroscando: robo em (-11.6, 5.8), indo para o meio da rua (-11.6, 6.0)
+[  631.1s] [5/8] indo para a casa 5 (tentativa 2)
+[  664.8s]   nao chegou na casa 5
+[  664.8s]   desenroscando: robo em (-11.4, 6.2), indo para o meio da rua (-11.4, 6.0)
+[  695.5s]   casa 5 PULADA apos 2 tentativas (registrado)
+[  695.5s] [6/8] indo para a casa 6 (tentativa 1)
+[  729.3s]   nao chegou na casa 6
+[  729.3s]   desenroscando: robo em (-11.5, 5.8), indo para o meio da rua (-11.5, 6.0)
+[  760.8s] [6/8] indo para a casa 6 (tentativa 2)
+[  790.4s]   nao chegou na casa 6
+[  790.4s]   desenroscando: robo em (-11.0, 5.9), indo para o meio da rua (-11.0, 6.0)
+[  809.4s]   casa 6 PULADA apos 2 tentativas (registrado)
+[  809.4s] [7/8] indo para a casa 7 (tentativa 1)
+[  839.0s]   nao chegou na casa 7
+[  839.0s]   desenroscando: robo em (-10.8, 5.7), indo para o meio da rua (-10.8, 6.0)
+[  882.2s] [7/8] indo para a casa 7 (tentativa 2)
+[  910.9s]   nao chegou na casa 7
+[  910.9s]   desenroscando: robo em (-10.6, 5.8), indo para o meio da rua (-10.6, 6.0)
+[  929.6s]   casa 7 PULADA apos 2 tentativas (registrado)
+[  929.6s] [8/8] indo para a casa 8 (tentativa 1)
+[  958.6s]   nao chegou na casa 8
+[  958.6s]   desenroscando: robo em (-10.4, 5.7), indo para o meio da rua (-10.4, 6.0)
+[  998.6s] [8/8] indo para a casa 8 (tentativa 2)
+[ 1027.4s]   nao chegou na casa 8
+[ 1027.4s]   desenroscando: robo em (-10.2, 5.8), indo para o meio da rua (-10.2, 6.0)
+[ 1068.8s]   casa 8 PULADA apos 2 tentativas (registrado)
+[ 1068.8s] voltando para a portaria
+[ 1092.8s]   nao chegou na portaria (tentativa 1)
+[ 1092.8s]   desenroscando: robo em (-9.9, 5.8), indo para o meio da rua (-9.9, 6.0)
+[ 1146.1s]   nao chegou na portaria (tentativa 2)
+[ 1146.1s]   desenroscando: robo em (-9.7, 5.7), indo para o meio da rua (-9.7, 6.0)
+[ 1192.9s]   nao chegou na portaria (tentativa 3)
+[ 1192.9s]   desenroscando: robo em (-9.4, 5.7), indo para o meio da rua (-9.4, 6.0)
+[ 1211.7s] FIM: 0/8 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 0, tempo total: 1177 s

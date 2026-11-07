@@ -1,0 +1,13 @@
+[    0.0s] cenario cenario1: Uma entrega | pedidos: [3]
+[   33.4s]   de (0.0, -6.0): casa 3=55 m -> casa 3
+[   33.4s] ordem (vizinho mais proximo): [3] | ~55 m ate a ultima casa
+[   33.4s] [1/1] indo para a casa 3 (tentativa 1)
+[  148.2s]   pacote deixado na frente da casa 3; esperando 3 s
+[  151.2s] voltando para a portaria
+[  225.6s]   nao chegou na portaria (tentativa 1)
+[  225.6s]   desenroscando: robo em (-14.2, 20.7), indo para o meio da rua (-14.0, 20.7)
+[  271.0s]   nao chegou na portaria (tentativa 2)
+[  271.0s]   desenroscando: robo em (-14.2, 20.7), indo para o meio da rua (-14.0, 20.7)
+[  316.8s]   nao chegou na portaria (tentativa 3)
+[  316.8s]   desenroscando: robo em (-14.2, 20.7), indo para o meio da rua (-14.0, 20.7)
+[  339.8s] FIM: 1/1 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 0, tempo total: 306 s

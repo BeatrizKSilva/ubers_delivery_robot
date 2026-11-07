@@ -1,0 +1,129 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.5s] obstaculo extra colocado em (-14.0, 19.0)
+[   33.7s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.8s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   33.9s]   de (-18, 28): casa 6=47 m -> casa 6
+[   33.9s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   33.9s] [1/2] indo para a casa 2 (tentativa 1)
+[  126.8s]   nao chegou na casa 2
+[  126.8s]   desenroscando: robo em (-16.4, 25.6), indo para o meio da rua (-14.0, 25.6)
+[  149.8s] [1/2] indo para a casa 2 (tentativa 2)
+[  171.8s]   nao chegou na casa 2
+[  171.8s]   desenroscando: robo em (-16.4, 25.6), indo para o meio da rua (-14.0, 25.6)
+[  195.2s]   casa 2 PULADA apos 2 tentativas (registrado)
+[  195.2s] [2/2] indo para a casa 6 (tentativa 1)
+[  217.6s]   nao chegou na casa 6
+[  217.6s]   desenroscando: robo em (-16.4, 25.6), indo para o meio da rua (-14.0, 25.6)
+[  241.6s] [2/2] indo para a casa 6 (tentativa 2)
+[  264.5s]   nao chegou na casa 6
+[  264.5s]   desenroscando: robo em (-16.4, 25.6), indo para o meio da rua (-14.0, 25.6)
+[  287.9s]   casa 6 PULADA apos 2 tentativas (registrado)
+[  287.9s] voltando para a portaria
+[  288.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  293.5s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  307.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  312.5s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  326.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  331.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  345.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  350.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  364.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  369.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  388.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  393.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  407.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  412.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  426.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  431.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  445.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  450.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  464.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  469.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  483.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  488.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  502.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  507.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  521.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  526.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  539.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  545.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  558.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  564.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  576.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  581.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  588.0s]   tempo esgotado indo para portaria
+[  588.0s]   nao chegou na portaria (tentativa 1)
+[  588.0s]   desenroscando: robo em (-16.4, 25.9), indo para o meio da rua (-14.0, 25.9)
+[  591.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  596.5s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  606.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  611.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  625.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  630.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  644.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  649.5s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  663.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  668.5s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  682.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  687.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  701.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  706.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  720.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  725.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  739.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  744.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  758.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  763.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  777.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  782.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  801.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  806.3s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  820.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  825.2s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  839.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  844.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  858.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  863.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  876.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  882.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  896.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  901.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  911.0s]   tempo esgotado indo para portaria
+[  911.0s]   nao chegou na portaria (tentativa 2)
+[  911.0s]   desenroscando: robo em (-16.1, 25.8), indo para o meio da rua (-14.0, 25.8)
+[  939.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  944.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  957.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  963.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  976.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  981.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  995.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1000.8s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1014.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1019.7s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1032.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1037.1s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1050.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1056.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1069.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1074.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1088.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1093.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1107.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1112.8s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1127.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1132.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1146.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1151.7s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1165.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1170.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1185.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1190.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1204.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1209.7s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1223.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1228.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[ 1234.5s]   tempo esgotado indo para portaria
+[ 1234.5s]   nao chegou na portaria (tentativa 3)
+[ 1234.5s]   desenroscando: robo em (-16.8, 26.5), indo para o meio da rua (-14.0, 26.5)
+[ 1258.2s] FIM: 0/2 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 49, tempo total: 1224 s

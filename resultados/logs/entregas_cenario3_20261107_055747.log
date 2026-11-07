@@ -1,0 +1,36 @@
+[    0.0s] cenario cenario3: Todas as casas | pedidos: [1, 2, 3, 4, 5, 6, 7, 8]
+[   33.4s]   de (0.0, -6.0): casa 1=26 m, casa 2=39 m, casa 3=55 m, casa 4=63 m, casa 5=63 m, casa 6=55 m, casa 7=39 m, casa 8=26 m -> casa 1
+[   33.9s]   de (-18, 11): casa 2=17 m, casa 3=34 m, casa 4=44 m, casa 5=56 m, casa 6=64 m, casa 7=47 m, casa 8=36 m -> casa 2
+[   34.2s]   de (-18, 28): casa 3=17 m, casa 4=28 m, casa 5=39 m, casa 6=47 m, casa 7=59 m, casa 8=47 m -> casa 3
+[   34.5s]   de (-18, 45): casa 4=13 m, casa 5=28 m, casa 6=36 m, casa 7=47 m, casa 8=64 m -> casa 4
+[   34.7s]   de (-8, 54): casa 5=16 m, casa 6=28 m, casa 7=39 m, casa 8=55 m -> casa 5
+[   34.9s]   de (8, 54): casa 6=13 m, casa 7=28 m, casa 8=44 m -> casa 6
+[   35.0s]   de (18, 45): casa 7=17 m, casa 8=34 m -> casa 7
+[   35.0s]   de (18, 28): casa 8=17 m -> casa 8
+[   35.0s] ordem (vizinho mais proximo): [1, 2, 3, 4, 5, 6, 7, 8] | ~138 m ate a ultima casa
+[   35.0s] [1/8] indo para a casa 1 (tentativa 1)
+[   86.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   87.8s]   freio solto apos 1.7 s (area livre)
+[   90.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   95.4s]   freio solto apos 5.4 s (limite de espera: o Nav2 desvia)
+[   97.4s]   pacote deixado na frente da casa 1; esperando 3 s
+[  100.4s] [2/8] indo para a casa 2 (tentativa 1)
+[  139.4s]   pacote deixado na frente da casa 2; esperando 3 s
+[  142.4s] [3/8] indo para a casa 3 (tentativa 1)
+[  182.5s]   pacote deixado na frente da casa 3; esperando 3 s
+[  185.5s] [4/8] indo para a casa 4 (tentativa 1)
+[  212.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  217.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  222.8s]   pacote deixado na frente da casa 4; esperando 3 s
+[  225.8s] [5/8] indo para a casa 5 (tentativa 1)
+[  263.6s]   pacote deixado na frente da casa 5; esperando 3 s
+[  266.6s] [6/8] indo para a casa 6 (tentativa 1)
+[  298.2s]   pacote deixado na frente da casa 6; esperando 3 s
+[  301.2s] [7/8] indo para a casa 7 (tentativa 1)
+[  337.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  342.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  345.7s]   pacote deixado na frente da casa 7; esperando 3 s
+[  348.7s] [8/8] indo para a casa 8 (tentativa 1)
+[  388.4s]   pacote deixado na frente da casa 8; esperando 3 s
+[  391.4s] voltando para a portaria
+[  451.5s] FIM: 8/8 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 4, tempo total: 416 s

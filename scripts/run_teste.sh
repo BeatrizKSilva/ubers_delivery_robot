@@ -24,10 +24,10 @@ for r in $(seq 1 $REP); do
     cp "$(ls -t $PROJ/resultados/logs/entregas_${c}_* | head -1)" $G/entregas.log 2>/dev/null
     ~/condominio_ws/.venv/bin/python -W ignore $PROJ/ferramentas/gerar_video.py $G \
         $WS/install/condominio_mundo/share/condominio_mundo/maps/condominio.yaml $CFG/$c.yaml 2>&1 | tail -2
-    # sobrecarga? RTF < 0,8 (simulacao mais lenta que o real), carga > 10 (12 nucleos) ou RAM > 6500 MB
+    # sobrecarga? RTF MEDIO < 0,9 (simulacao mais lenta que o real; quedas curtas sao normais), carga > 10 (12 nucleos) ou RAM > 6500 MB
     awk '{for(i=1;i<=NF;i++){split($i,a,"="); if(a[1]=="RTF"&&a[2]!=""){n++; s+=a[2]; if(a[2]<mr||mr=="")mr=a[2]} if(a[1]=="carga"&&a[2]>mc)mc=a[2]; if(a[1]=="RAM"){v=a[2]+0; if(v>mm)mm=v}}}
          END{printf "  recursos: RTF medio %.2f (min %.2f) | carga max %.1f | RAM max %d MB\n", s/n, mr, mc, mm;
-             if(mr<0.8||mc>10||mm>6500) print "  ATENCAO: notebook sobrecarregado nesta execucao"}' $G/recursos.log
+             if(s/n<0.9||mc>10||mm>6500) print "  ATENCAO: notebook sobrecarregado nesta execucao"}' $G/recursos.log
     grep -o "GPU=[0-9]* %, [0-9]* MiB" $G/recursos.log | sort -t= -k2 -n | tail -1 | sed 's/^/  pico /'
   done
 done

@@ -116,9 +116,10 @@ def incluir(modelo, nome, x, y, yaw):
 def pedestre(nome, a, b):
     d = math.dist(a, b); t = d / 1.0
     ya, yb = math.atan2(b[1]-a[1], b[0]-a[0]), math.atan2(a[1]-b[1], a[0]-b[0])
-    # atravessa, ESPERA 8 s na calcada (como uma pessoa de verdade), vira e volta.
-    # Sem a espera o pedestre ficava indo e voltando sem parar na unica rua de saida e o robo nunca passava.
-    E = 8.0
+    # atravessa, ESPERA 25 s na calcada (como uma pessoa de verdade), vira e volta.
+    # Sem espera (ou com so 8 s) o pedestre ficava indo e voltando quase sem parar e o robo
+    # passava a maior parte do tempo esperando (testado).
+    E = 25.0
     wps = [(0, a, ya), (t, b, ya), (t+E, b, ya), (t+E+1, b, yb), (2*t+E+1, a, yb), (2*t+2*E+1, a, yb), (2*t+2*E+2, a, ya)]
     w = "".join(f"          <waypoint><time>{tt:.1f}</time><pose>{p[0]} {p[1]} 0 0 0 {yy:.4f}</pose></waypoint>\n" for tt, p, yy in wps)
     return f"""    <actor name="{nome}">

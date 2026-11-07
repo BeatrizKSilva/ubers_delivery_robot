@@ -1,0 +1,20 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.8s] obstaculo extra colocado em (-14.0, 19.0)
+[   34.0s] obstaculo extra colocado em (-16.8, 23.5)
+[   34.1s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   34.2s]   de (-18, 28): casa 6=47 m -> casa 6
+[   34.2s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   34.2s] [1/2] indo para a casa 2 (tentativa 1)
+[  116.3s]   pacote deixado na frente da casa 2; esperando 3 s
+[  119.3s] [2/2] indo para a casa 6 (tentativa 1)
+[  123.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  126.5s]   freio solto apos 3.1 s (area livre)
+[  225.8s]   pacote deixado na frente da casa 6; esperando 3 s
+[  228.8s] voltando para a portaria
+[  329.6s]   nao chegou na portaria (tentativa 1)
+[  329.6s]   desenroscando: robo em (10.4, 12.0), indo para o meio da rua (14.0, 12.0)
+[  390.8s]   nao chegou na portaria (tentativa 2)
+[  390.8s]   desenroscando: robo em (10.1, 11.7), indo para o meio da rua (14.0, 11.7)
+[  449.8s]   nao chegou na portaria (tentativa 3)
+[  449.8s]   desenroscando: robo em (10.1, 12.0), indo para o meio da rua (14.0, 12.0)
+[  483.1s] FIM: 2/2 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 1, tempo total: 449 s

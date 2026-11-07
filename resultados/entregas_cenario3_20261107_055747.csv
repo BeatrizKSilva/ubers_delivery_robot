@@ -1,0 +1,9 @@
+cenario,ordem,casa,status,tentativas,tempo_s
+cenario3,1,1,ENTREGUE,1,65.4
+cenario3,2,2,ENTREGUE,1,42.0
+cenario3,3,3,ENTREGUE,1,43.1
+cenario3,4,4,ENTREGUE,1,40.3
+cenario3,5,5,ENTREGUE,1,40.8
+cenario3,6,6,ENTREGUE,1,34.6
+cenario3,7,7,ENTREGUE,1,47.5
+cenario3,8,8,ENTREGUE,1,42.7

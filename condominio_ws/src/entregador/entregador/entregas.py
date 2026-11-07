@@ -233,6 +233,11 @@ class Entregador:
         for tent in (1, 2, 3):
             if self.navegar(*port, 'portaria'):
                 volta = True; break
+            # o Nav2 as vezes nao "fecha" o objetivo (giro final), mas o robo ja esta la (testado:
+            # parou a 0,2-1,3 m da portaria). A menos de 1 m conta como chegou.
+            if math.dist(self.pose_robo, port[:2]) < 1.0:
+                self.log(f'  ja esta a {math.dist(self.pose_robo, port[:2]):.1f} m da portaria: considerado chegou')
+                volta = True; break
             self.log(f'  nao chegou na portaria (tentativa {tent})')
             self.desenroscar()
         total = self.agora() - t_ini

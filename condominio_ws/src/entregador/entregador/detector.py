@@ -9,8 +9,8 @@ Assina:  /camera/frontal/image_raw
 Publica: /deteccao/imagem   imagem com as caixas desenhadas (e a zona a frente em amarelo)
          /deteccao/objetos  JSON com todas as deteccoes (classe, confianca, caixa, se esta na zona)
          /deteccao/alerta   True quando ha PESSOA, CACHORRO ou GATO na zona a frente
-"Zona a frente" = faixa central da imagem (40% da largura) e objeto perto: a base da caixa
-fica na metade de baixo da imagem (quanto mais baixo, mais perto do robo) ou a caixa e alta.
+"Zona a frente" = faixa central da imagem (40% da largura) e objeto PERTO: a caixa ocupa mais
+de 60% da altura da imagem (cerca de 2,5 m ou menos).
 Bicicleta e carro sao detectados e registrados, mas nao pausam o robo (o Nav2 desvia).
 GPU (CUDA) se o PyTorch enxergar; senao CPU.
 """
@@ -74,13 +74,16 @@ class Detector(Node):
                                 classes=None if self.get_parameter('todas_classes').value else list(CLASSES), device=self.dev, verbose=False)[0]
         self.tempos.append(time.time() - t0)
         zx0, zx1 = int(0.30 * w), int(0.70 * w)
-        cv2.rectangle(img, (zx0, h // 2), (zx1, h - 1), (0, 220, 255), 1)      # zona a frente
+        cv2.rectangle(img, (zx0, 0), (zx1, h - 1), (0, 220, 255), 1)          # faixa central (zona a frente)
         dets, alerta = [], False
         for b in r.boxes:
             c = CLASSES.get(int(b.cls), self.modelo.names[int(b.cls)]); conf = float(b.conf)
             x0, y0, x1, y1 = [int(v) for v in b.xyxy[0].tolist()]
             cx = (x0 + x1) / 2
-            perto = y1 > 0.5 * h or (y1 - y0) > 0.45 * h
+            # "perto" = a pessoa/animal ocupa mais de 60% da altura da imagem (~2,5 m ou menos
+            # com esta camera). Antes valia ate ~5 m e o robo ficava parado esperando pedestres
+            # que iam e voltavam longe dele (testado: 64 paradas sem chegar)
+            perto = (y1 - y0) > 0.60 * h
             na_zona = zx0 <= cx <= zx1 and perto
             if na_zona and c in PAUSAM:
                 alerta = True

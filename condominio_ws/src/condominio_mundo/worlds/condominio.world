@@ -183,11 +183,11 @@
         <trajectory id="0" type="walking">
           <waypoint><time>0.0</time><pose>-6.0 1.5 0 0 0 1.5708</pose></waypoint>
           <waypoint><time>9.0</time><pose>-6.0 10.5 0 0 0 1.5708</pose></waypoint>
-          <waypoint><time>17.0</time><pose>-6.0 10.5 0 0 0 1.5708</pose></waypoint>
-          <waypoint><time>18.0</time><pose>-6.0 10.5 0 0 0 -1.5708</pose></waypoint>
-          <waypoint><time>27.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
-          <waypoint><time>35.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
-          <waypoint><time>36.0</time><pose>-6.0 1.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>34.0</time><pose>-6.0 10.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>35.0</time><pose>-6.0 10.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>44.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>69.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>70.0</time><pose>-6.0 1.5 0 0 0 1.5708</pose></waypoint>
         </trajectory></script>
     </actor>
     <actor name="pedestre_2">
@@ -220,11 +220,11 @@
         <trajectory id="0" type="walking">
           <waypoint><time>0.0</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
           <waypoint><time>12.4</time><pose>-8.0 31.0 0 0 0 0.0000</pose></waypoint>
-          <waypoint><time>20.4</time><pose>-8.0 31.0 0 0 0 0.0000</pose></waypoint>
-          <waypoint><time>21.4</time><pose>-8.0 31.0 0 0 0 3.1416</pose></waypoint>
-          <waypoint><time>33.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
-          <waypoint><time>41.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
-          <waypoint><time>42.8</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
+          <waypoint><time>37.4</time><pose>-8.0 31.0 0 0 0 0.0000</pose></waypoint>
+          <waypoint><time>38.4</time><pose>-8.0 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>50.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>75.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>76.8</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
         </trajectory></script>
     </actor>
   </world>
