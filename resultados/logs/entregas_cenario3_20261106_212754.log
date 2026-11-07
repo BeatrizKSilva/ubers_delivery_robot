@@ -1,0 +1,63 @@
+[    0.0s] cenario cenario3: Todas as casas | pedidos: [1, 2, 3, 4, 5, 6, 7, 8]
+[   35.2s]   de (0.0, -6.0): casa 1=26 m, casa 2=39 m, casa 3=55 m, casa 4=63 m, casa 5=63 m, casa 6=55 m, casa 7=39 m, casa 8=26 m -> casa 1
+[   35.7s]   de (-18, 11): casa 2=17 m, casa 3=34 m, casa 4=44 m, casa 5=56 m, casa 6=64 m, casa 7=47 m, casa 8=36 m -> casa 2
+[   36.2s]   de (-18, 28): casa 3=17 m, casa 4=28 m, casa 5=39 m, casa 6=47 m, casa 7=59 m, casa 8=47 m -> casa 3
+[   36.5s]   de (-18, 45): casa 4=13 m, casa 5=28 m, casa 6=36 m, casa 7=47 m, casa 8=64 m -> casa 4
+[   36.7s]   de (-8, 54): casa 5=16 m, casa 6=28 m, casa 7=39 m, casa 8=55 m -> casa 5
+[   36.8s]   de (8, 54): casa 6=13 m, casa 7=28 m, casa 8=44 m -> casa 6
+[   36.9s]   de (18, 45): casa 7=17 m, casa 8=34 m -> casa 7
+[   37.0s]   de (18, 28): casa 8=17 m -> casa 8
+[   37.0s] ordem (vizinho mais proximo): [1, 2, 3, 4, 5, 6, 7, 8] | ~138 m ate a ultima casa
+[   37.0s] [1/8] indo para a casa 1 (tentativa 1)
+[   59.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   62.4s]   freio solto apos 3.0 s (area livre)
+[   74.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   77.6s]   freio solto apos 3.3 s (area livre)
+[   95.4s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   98.4s]   freio solto apos 3.0 s (area livre)
+[  100.6s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  102.9s]   freio solto apos 2.3 s (area livre)
+[  107.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  109.7s] COLISAO: obstaculo a 2 cm da borda do robo, angulo -35 graus, robo em (-5.5, 3.2), 39 raios < 0,8 m
+[  111.6s]   freio solto apos 4.6 s (area livre)
+[  131.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  132.5s] COLISAO: obstaculo a 2 cm da borda do robo, angulo 27 graus, robo em (-5.5, 3.2), 44 raios < 0,8 m
+[  134.4s]   freio solto apos 2.5 s (area livre)
+[  145.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  145.7s] COLISAO: obstaculo a 4 cm da borda do robo, angulo -4 graus, robo em (-5.6, 3.2), 41 raios < 0,8 m
+[  148.4s]   freio solto apos 2.8 s (area livre)
+[  168.5s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -154 graus, robo em (-5.6, 3.2), 47 raios < 0,8 m
+[  169.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  173.0s]   freio solto apos 3.9 s (area livre)
+[  180.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  181.5s] COLISAO: obstaculo a 4 cm da borda do robo, angulo -34 graus, robo em (-5.6, 3.2), 42 raios < 0,8 m
+[  183.6s]   freio solto apos 3.4 s (area livre)
+[  221.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  227.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  229.4s]   pacote deixado na frente da casa 1; esperando 3 s
+[  232.4s] [2/8] indo para a casa 2 (tentativa 1)
+[  271.6s]   pacote deixado na frente da casa 2; esperando 3 s
+[  274.6s] [3/8] indo para a casa 3 (tentativa 1)
+[  314.7s]   pacote deixado na frente da casa 3; esperando 3 s
+[  317.7s] [4/8] indo para a casa 4 (tentativa 1)
+[  344.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  349.8s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  354.7s]   pacote deixado na frente da casa 4; esperando 3 s
+[  357.7s] [5/8] indo para a casa 5 (tentativa 1)
+[  395.3s]   pacote deixado na frente da casa 5; esperando 3 s
+[  398.3s] [6/8] indo para a casa 6 (tentativa 1)
+[  429.7s]   pacote deixado na frente da casa 6; esperando 3 s
+[  432.7s] [7/8] indo para a casa 7 (tentativa 1)
+[  469.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  474.6s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  477.3s]   pacote deixado na frente da casa 7; esperando 3 s
+[  480.3s] [8/8] indo para a casa 8 (tentativa 1)
+[  520.0s]   pacote deixado na frente da casa 8; esperando 3 s
+[  523.0s] voltando para a portaria
+[  586.1s]   nao chegou na portaria (tentativa 1)
+[  586.1s]   desenroscando: robo em (2.7, 2.3), indo para o meio da rua (0.0, 2.3)
+[  632.0s]   nao chegou na portaria (tentativa 2)
+[  632.0s]   desenroscando: robo em (2.7, 2.3), indo para o meio da rua (0.0, 2.3)
+[  678.9s]   nao chegou na portaria (tentativa 3)
+[  678.9s]   desenroscando: robo em (2.7, 2.3), indo para o meio da rua (0.0, 2.3)
+[  703.2s] FIM: 8/8 entregues, voltou a portaria: False, colisoes: 5, paradas por pessoa/animal (YOLO): 1, paradas por objeto nao mapeado (LiDAR): 11, tempo total: 666 s

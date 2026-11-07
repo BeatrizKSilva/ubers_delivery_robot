@@ -21,6 +21,8 @@ a.update(base_frame_id="base_footprint", laser_max_range=12.0, max_beams=90, set
          initial_pose={"x": 0.0, "y": -6.0, "z": 0.0, "yaw": 1.5708}, scan_topic="scan")
 c = par("controller_server")
 c["general_goal_checker"]["xy_goal_tolerance"] = 0.25
+# o freio pode segurar o robo ate 30 s (pessoa a frente): o Nav2 nao pode desistir antes disso
+c["progress_checker"]["movement_time_allowance"] = 45.0
 f = c["FollowPath"]
 f.update(max_vel_x=0.5, max_speed_xy=0.5, min_vel_x=0.0, max_vel_theta=1.0, acc_lim_x=1.0,
          decel_lim_x=-1.0, acc_lim_theta=2.0, decel_lim_theta=-2.0, vx_samples=20, vtheta_samples=20)

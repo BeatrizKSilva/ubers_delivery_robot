@@ -1,0 +1,7 @@
+porteiro a 5 m               quadros na frente:  82 | detectado como pessoa:  82 (100.0%) | na zona:  82 | conf media: 0.89 | outras classes: {}
+porteiro a 2,5 m             quadros na frente:  80 | detectado como pessoa:  80 (100.0%) | na zona:  80 | conf media: 0.85 | outras classes: {}
+pedestre_1 cruzando a 5 m    quadros na frente:  34 | detectado como pessoa:  34 (100.0%) | na zona:  16 | conf media: 0.87 | outras classes: {}
+pedestre_2 cruzando a 5 m    quadros na frente:  35 | detectado como pessoa:  35 (100.0%) | na zona:   5 | conf media: 0.87 | outras classes: {'bottle': 1}
+cachorro a 5 m               quadros na frente:  79 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {'bed': 75, 'traffic light': 1}
+cachorro a 2,5 m             quadros na frente:  80 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {'bird': 18}
+cachorro de frente a 3 m     quadros na frente:  79 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {}

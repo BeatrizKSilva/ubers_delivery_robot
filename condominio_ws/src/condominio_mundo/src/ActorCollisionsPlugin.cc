@@ -21,6 +21,9 @@
 #include <gazebo/physics/BoxShape.hh>
 #include <gazebo/physics/Collision.hh>
 #include <gazebo/physics/Link.hh>
+#include <gazebo/physics/World.hh>
+#include <gazebo/physics/Model.hh>
+#include <gazebo/common/Events.hh>
 #include "ActorCollisionsPlugin.hh"
 
 using namespace gazebo;
@@ -82,6 +85,10 @@ void ActorCollisionsPlugin::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf)
     // Process all the collisions in all the links
     for (const auto &collision : link->GetCollisions())
     {
+      // [condominio] mascara de colisao: categoria 0x04 e nao "colide" com ninguem (0x00).
+      // O LiDAR (raios) continua enxergando; o robo (0x01, ver OnUpdate) nao encosta mais.
+      collision->SetCategoryBits(0x04);   // 0x02 e o bit dos sensores (GZ_SENSOR_COLLIDE): com ele o LiDAR nao via (testado)
+      collision->SetCollideBits(0x00);
       auto name = collision->GetName();
 
       if (scaling.find(name) != scaling.end())
@@ -101,5 +108,26 @@ void ActorCollisionsPlugin::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf)
       }
     }
   }
+
+  // [condominio] quando o robo aparecer no mundo, poe as colisoes dele na categoria 0x01
+  // (colide com 0x01 = chao, casas...), assim ele nao encosta nos pedestres (0x04).
+  this->world = _model->GetWorld();
+  this->conexao = event::Events::ConnectWorldUpdateBegin(
+      std::bind(&ActorCollisionsPlugin::OnUpdate, this));
 }
 
+void ActorCollisionsPlugin::OnUpdate()
+{
+  if (this->feito) return;
+  if (++this->contador % 500 != 0) return;              // verifica ~1 vez por segundo
+  auto robo = this->world->ModelByName("uber_robot");
+  if (!robo) return;
+  for (const auto &l : robo->GetLinks())
+    for (const auto &col : l->GetCollisions())
+    {
+      col->SetCategoryBits(0x01);
+      col->SetCollideBits(0x01);
+    }
+  gzmsg << "[condominio] colisoes do robo na categoria 0x01 (nao encostam nos pedestres)\n";
+  this->feito = true;
+}

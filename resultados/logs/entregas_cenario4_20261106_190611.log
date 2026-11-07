@@ -1,0 +1,53 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.5s] obstaculo extra colocado em (-14.0, 19.0)
+[   33.7s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.8s]   de (0.0, -6.0): casa 2=38 m, casa 6=54 m -> casa 2
+[   33.9s]   de (-18, 28): casa 6=40 m -> casa 6
+[   33.9s] ordem (vizinho mais proximo): [2, 6] | ~79 m ate a ultima casa
+[   33.9s] [1/2] indo para a casa 2 (tentativa 1)
+[   53.9s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[   56.8s]   area livre, retomando
+[   83.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[   85.8s]   area livre, retomando
+[  107.2s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  110.0s]   area livre, retomando
+[  131.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  134.1s]   area livre, retomando
+[  155.4s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  158.0s]   area livre, retomando
+[  179.2s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  182.0s]   area livre, retomando
+[  203.0s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  206.2s]   area livre, retomando
+[  227.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  230.1s]   area livre, retomando
+[  251.0s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  254.1s]   area livre, retomando
+[  274.9s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  278.1s]   area livre, retomando
+[  298.8s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  302.2s]   area livre, retomando
+[  322.8s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  326.0s]   area livre, retomando
+[  334.0s]   tempo esgotado indo para casa 2
+[  334.0s]   nao chegou na casa 2: limpando os mapas de custo e tentando de novo
+[  335.0s] [1/2] indo para a casa 2 (tentativa 2)
+[  346.7s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  350.1s]   area livre, retomando
+[  370.6s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  374.0s]   area livre, retomando
+[  394.6s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  397.9s]   area livre, retomando
+[  418.7s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  422.1s]   area livre, retomando
+[  442.5s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  446.2s]   area livre, retomando
+[  466.5s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  470.2s]   area livre, retomando
+[  490.5s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  494.2s]   area livre, retomando
+[  514.6s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  518.3s]   area livre, retomando
+[  538.7s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  542.2s]   area livre, retomando
+[  562.7s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s

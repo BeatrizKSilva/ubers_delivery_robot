@@ -1,0 +1,41 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.0s] obstaculo extra colocado em (-14.0, 19.0)
+[   33.2s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.3s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   33.4s]   de (-18, 28): casa 6=47 m -> casa 6
+[   33.4s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   33.4s] [1/2] indo para a casa 2 (tentativa 1)
+[   44.0s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[   46.2s]   area livre, retomando
+[   60.9s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[   64.8s]   area livre, retomando
+[   75.0s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[   77.6s]   area livre, retomando
+[   93.2s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[   95.7s]   area livre, retomando
+[  108.8s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[  110.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 26 graus, robo em (-6.0, 8.2), 24 raios < 0,8 m
+[  113.2s]   area livre, retomando
+[  126.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -159 graus, robo em (-6.0, 8.2), 24 raios < 0,8 m
+[  127.7s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  130.7s]   area livre, retomando
+[  134.9s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 20 graus, robo em (-6.0, 8.2), 24 raios < 0,8 m
+[  150.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -156 graus, robo em (-6.0, 8.2), 23 raios < 0,8 m
+[  153.1s]   nao chegou na casa 2: limpando os mapas de custo e tentando de novo
+[  154.1s] [1/2] indo para a casa 2 (tentativa 2)
+[  158.9s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 12 graus, robo em (-6.0, 8.2), 23 raios < 0,8 m
+[  159.2s] PARADA: pessoa/animal a frente (camera/YOLO) indo para casa 2; aguardando liberar
+[  161.4s]   area livre, retomando
+[  174.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -155 graus, robo em (-6.0, 8.2), 26 raios < 0,8 m
+[  175.9s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[  178.6s]   area livre, retomando
+[  182.9s] COLISAO: obstaculo a 4 cm da borda do robo, angulo 11 graus, robo em (-6.0, 8.2), 20 raios < 0,8 m
+[  198.7s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -158 graus, robo em (-6.0, 8.2), 30 raios < 0,8 m
+[  200.4s]   nao chegou na casa 2: limpando os mapas de custo e tentando de novo
+[  201.4s]   casa 2 PULADA apos 2 tentativas (registrado)
+[  201.4s] [2/2] indo para a casa 6 (tentativa 1)
+[  207.0s] COLISAO: obstaculo a 3 cm da borda do robo, angulo 10 graus, robo em (-6.0, 8.2), 21 raios < 0,8 m
+[  222.6s] COLISAO: obstaculo a 4 cm da borda do robo, angulo -156 graus, robo em (-6.0, 8.2), 20 raios < 0,8 m
+[  223.8s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 6; aguardando ate 5 s
+[  226.5s]   area livre, retomando
+[  231.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 30 graus, robo em (-6.0, 8.2), 38 raios < 0,8 m

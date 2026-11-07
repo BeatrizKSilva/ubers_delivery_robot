@@ -14,8 +14,8 @@ Passo a passo:
   4. Chegou: faz aparecer uma caixa (o pacote) no chao, na frente da casa, e espera 3 s.
   5. No fim volta para a portaria e grava as metricas em resultados/*.csv.
   Durante o trajeto:
-  - se o detector (Etapa 6) publicar alerta de pessoa/animal a frente (/deteccao/alerta = True),
-    o robo PAUSA, espera a area liberar (ate 30 s) e retoma;
+  - pessoa/animal a frente (YOLO) ou objeto nao mapeado (LiDAR): quem para o robo e o FREIO
+    (entregador/freio.py), sem cancelar a rota do Nav2; aqui so registramos as paradas;
   - obstaculos fisicos sao desviados pelo proprio Nav2 (LiDAR + costmap);
   - "colisao" = algo a menos de 5 cm da borda do robo no LiDAR (o corpo nao tem colisao fisica).
 """
@@ -26,19 +26,22 @@ from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 from geometry_msgs.msg import PoseStamped, Pose
 from sensor_msgs.msg import LaserScan
-from std_msgs.msg import Bool
+from nav_msgs.msg import Odometry
+from std_msgs.msg import String
 from gazebo_msgs.srv import SpawnEntity
 from ament_index_python.packages import get_package_share_directory
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 ESPERA_ENTREGA = 3.0      # s parado na frente da casa
+DIST_PACOTE = 1.6         # m: o pacote fica a 1,6 m do centro do robo, do lado da casa
 TIMEOUT_NAV = 300.0       # s (simulados) por tentativa
-TIMEOUT_PAUSA = 30.0      # s esperando pessoa/animal sair da frente
 MEIO_C, MEIO_L = 0.395, 0.285   # metade do comprimento/largura do robo (m)
 PROJ = os.environ.get('PROJ', os.getcwd())
 
-PACOTE_SDF = """<?xml version='1.0'?><sdf version='1.6'><model name='{n}'>
-<link name='l'><inertial><mass>2</mass></inertial>
+# pacote ESTATICO (nao e empurrado): o corpo do robo nao tem colisao, e um pacote solto
+# acabava "dentro" do robo ao girar, e o Nav2 travava achando um obstaculo dentro dele (testado)
+PACOTE_SDF = """<?xml version='1.0'?><sdf version='1.6'><model name='{n}'><static>true</static>
+<link name='l'>
 <collision name='c'><geometry><box><size>0.40 0.30 0.25</size></box></geometry></collision>
 <visual name='v'><geometry><box><size>0.40 0.30 0.25</size></box></geometry>
 <material><ambient>0.65 0.45 0.25 1</ambient><diffuse>0.65 0.45 0.25 1</diffuse></material></visual>
@@ -48,6 +51,18 @@ OBSTACULO_SDF = """<?xml version='1.0'?><sdf version='1.6'><model name='{n}'><st
 <visual name='v'><geometry><box><size>{s} {s} 0.8</size></box></geometry>
 <material><ambient>0.2 0.3 0.8 1</ambient><diffuse>0.2 0.3 0.8 1</diffuse></material></visual>
 </link></model></sdf>"""
+
+
+# linha central das ruas (anel): x=-14 e x=14 (y de 6 a 50), y=6 e y=50 (x de -14 a 14), entrada x=0
+def ponto_na_rua(x, y):
+    """Ponto mais proximo na linha central da rua: usado para 'desenroscar' o robo antes de tentar de novo."""
+    cands = []
+    for cx in (-14.0, 14.0):
+        cands.append((cx, min(max(y, 6.0), 50.0)))
+    for cy in (6.0, 50.0):
+        cands.append((min(max(x, -14.0), 14.0), cy))
+    cands.append((0.0, min(max(y, -6.0), 6.0)))
+    return min(cands, key=lambda c: math.dist(c, (x, y)))
 
 
 def pose_msg(nav, x, y, yaw):
@@ -66,10 +81,13 @@ class Entregador:
         self.cenario = os.path.splitext(os.path.basename(arq_pedidos))[0]
         self.nav = BasicNavigator()
         self.nav.set_parameters([Parameter('use_sim_time', value=True)])
-        self.alerta = False
         self.colisoes, self._ult_colisao = 0, -99.0
         self.paradas = 0
-        self.nav.create_subscription(Bool, '/deteccao/alerta', lambda m: setattr(self, 'alerta', m.data), 10)
+        self.paradas_lidar = 0
+        self.pose_robo = (0.0, 0.0)
+        # as paradas sao feitas pelo FREIO (entregador/freio.py); aqui so registramos
+        self.nav.create_subscription(String, '/freio/estado', self.cb_freio, 10)
+        self.nav.create_subscription(Odometry, '/odom', lambda m: setattr(self, 'pose_robo', (m.pose.pose.position.x, m.pose.pose.position.y)), 10)
         self.nav.create_subscription(LaserScan, 'scan_raw', self.cb_scan, qos_profile_sensor_data)
         self.spawn_cli = self.nav.create_client(SpawnEntity, '/spawn_entity')
         os.makedirs(f'{PROJ}/resultados/logs', exist_ok=True)
@@ -92,19 +110,31 @@ class Entregador:
         while self.agora() < fim:
             rclpy.spin_once(self.nav, timeout_sec=0.05)
 
+    def cb_freio(self, m):
+        p = m.data.split(':')
+        if p[0] == 'FREIO':
+            if p[1] == 'yolo':
+                self.paradas += 1; self.log('PARADA: pessoa/animal a frente (camera/YOLO): freio acionado')
+            else:
+                self.paradas_lidar += 1; self.log('PARADA: objeto nao mapeado a frente (LiDAR): freio acionado')
+        else:
+            self.log(f'  freio solto apos {p[3]} s ' + ('(area livre)' if p[2] == 'livre' else '(limite de espera: o Nav2 desvia)'))
+
     def cb_scan(self, m):
         # menor folga entre a leitura e a borda do retangulo do robo
-        folga = 99.0
+        folga, ang_min = 99.0, 0.0
         for i, r in enumerate(m.ranges):
             if not math.isfinite(r): continue
             a = m.angle_min + i * m.angle_increment
             c, s = abs(math.cos(a)), abs(math.sin(a))
             borda = min(MEIO_C / c if c > 1e-6 else 1e9, MEIO_L / s if s > 1e-6 else 1e9)
-            folga = min(folga, r - borda)
+            if r - borda < folga: folga, ang_min = r - borda, a
         t = self.agora()
         if folga < 0.05 and t - self._ult_colisao > 3.0:      # conta 1 evento a cada 3 s no maximo
             self.colisoes += 1; self._ult_colisao = t
-            self.log(f'COLISAO: obstaculo a {max(folga, 0)*100:.0f} cm da borda do robo')
+            n_perto = sum(1 for r in m.ranges if math.isfinite(r) and r < 0.8)
+            self.log(f'COLISAO: obstaculo a {max(folga, 0)*100:.0f} cm da borda do robo, angulo {math.degrees(ang_min):.0f} graus, '
+                     f'robo em ({self.pose_robo[0]:.1f}, {self.pose_robo[1]:.1f}), {n_perto} raios < 0,8 m')
 
     def spawn(self, nome, xml, x, y, z):
         if not self.spawn_cli.wait_for_service(timeout_sec=5.0):
@@ -139,30 +169,24 @@ class Entregador:
             atual = (casas[prox]['x'], casas[prox]['y'], casas[prox]['yaw'])
         return ordem, total
 
+    def desenroscar(self):
+        """Vai para o meio da rua mais proxima (sem pausas) antes de tentar de novo."""
+        rx, ry = self.pose_robo
+        px, py = ponto_na_rua(rx, ry)
+        self.log(f'  desenroscando: robo em ({rx:.1f}, {ry:.1f}), indo para o meio da rua ({px:.1f}, {py:.1f})')
+        self.nav.clearAllCostmaps(); self.esperar(1.0)
+        self.nav.goToPose(pose_msg(self.nav, px, py, math.atan2(py - ry, px - rx)))
+        t0 = self.agora()
+        while not self.nav.isTaskComplete() and self.agora() - t0 < 60:
+            rclpy.spin_once(self.nav, timeout_sec=0.05)
+        if not self.nav.isTaskComplete(): self.nav.cancelTask()
+
     def navegar(self, x, y, yaw, nome):
         """Uma tentativa de ir ate (x, y, yaw), pausando para pessoa/animal. Retorna True se chegou."""
         t0 = self.agora()
         self.nav.goToPose(pose_msg(self.nav, x, y, yaw))
         while True:
             rclpy.spin_once(self.nav, timeout_sec=0.05)
-            if getattr(self, '_ignorar_ate', 0) > self.agora():
-                self.alerta = False          # acabou de pausar por isso: deixa o Nav2 seguir/desviar
-            if self.alerta:
-                self.nav.cancelTask(); self.paradas += 1
-                self.log(f'PARADA: pessoa/animal a frente indo para {nome}; aguardando liberar')
-                ini, livre_desde = self.agora(), None
-                while self.agora() - ini < TIMEOUT_PAUSA:
-                    rclpy.spin_once(self.nav, timeout_sec=0.05)
-                    if not self.alerta:
-                        livre_desde = livre_desde or self.agora()
-                        if self.agora() - livre_desde > 1.5: break       # livre por 1,5 s
-                    else:
-                        livre_desde = None
-                self.log('  area livre, retomando' if not self.alerta else
-                         f'  ainda bloqueado apos {TIMEOUT_PAUSA:.0f} s: retomando e deixando o Nav2 desviar')
-                self.alerta = False
-                self._ignorar_ate = self.agora() + 10.0   # nao parar de novo pelo mesmo motivo por 10 s
-                self.nav.goToPose(pose_msg(self.nav, x, y, yaw))
             if self.nav.isTaskComplete():
                 return self.nav.getResult() == TaskResult.SUCCEEDED
             if self.agora() - t0 > TIMEOUT_NAV:
@@ -193,11 +217,11 @@ class Entregador:
                 self.log(f'[{k}/{len(ordem)}] indo para a casa {n} (tentativa {tent})')
                 if self.navegar(c['x'], c['y'], c['yaw'], f'casa {n}'):
                     status = 'ENTREGUE'; break
-                self.log(f'  nao chegou na casa {n}: limpando os mapas de custo e tentando de novo')
-                self.nav.clearAllCostmaps(); self.esperar(1.0)
+                self.log(f'  nao chegou na casa {n}')
+                self.desenroscar()
             if status == 'ENTREGUE':
-                px, py = c['x'] + 1.0 * math.cos(c['yaw']), c['y'] + 1.0 * math.sin(c['yaw'])
-                self.spawn(f'pacote_casa_{n}', PACOTE_SDF.format(n=f'pacote_casa_{n}'), px, py, 0.15)
+                px, py = c['x'] + DIST_PACOTE * math.cos(c['yaw']), c['y'] + DIST_PACOTE * math.sin(c['yaw'])
+                self.spawn(f'pacote_casa_{n}', PACOTE_SDF.format(n=f'pacote_casa_{n}'), px, py, 0.125)
                 self.log(f'  pacote deixado na frente da casa {n}; esperando {ESPERA_ENTREGA:.0f} s')
                 self.esperar(ESPERA_ENTREGA)
             else:
@@ -209,12 +233,12 @@ class Entregador:
         for tent in (1, 2, 3):
             if self.navegar(*port, 'portaria'):
                 volta = True; break
-            self.log(f'  nao chegou na portaria (tentativa {tent}); limpando os mapas de custo')
-            self.nav.clearAllCostmaps(); self.esperar(1.0)
+            self.log(f'  nao chegou na portaria (tentativa {tent})')
+            self.desenroscar()
         total = self.agora() - t_ini
         ok = sum(1 for l in self.linhas if l['status'] == 'ENTREGUE')
         self.log(f'FIM: {ok}/{len(ordem)} entregues, voltou a portaria: {volta}, colisoes: {self.colisoes}, '
-                 f'paradas por pessoa/animal: {self.paradas}, tempo total: {total:.0f} s')
+                 f'paradas por pessoa/animal (YOLO): {self.paradas}, paradas por objeto nao mapeado (LiDAR): {self.paradas_lidar}, tempo total: {total:.0f} s')
         with open(self.arq_csv, 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(self.linhas[0].keys()) if self.linhas else ['cenario'])
             w.writeheader(); w.writerows(self.linhas)
@@ -223,9 +247,9 @@ class Entregador:
         with open(resumo, 'a', newline='') as f:
             w = csv.writer(f)
             if novo: w.writerow(['data', 'cenario', 'pedidos', 'entregues', 'puladas', 'voltou_portaria',
-                                 'colisoes', 'paradas_pessoa_animal', 'tempo_total_s'])
+                                 'colisoes', 'paradas_pessoa_animal', 'paradas_lidar', 'tempo_total_s'])
             w.writerow([datetime.datetime.now().isoformat(timespec='seconds'), self.cenario, len(ordem), ok,
-                        len(ordem) - ok, volta, self.colisoes, self.paradas, round(total, 1)])
+                        len(ordem) - ok, volta, self.colisoes, self.paradas, self.paradas_lidar, round(total, 1)])
         return ok == len(ordem) and volta
 
 

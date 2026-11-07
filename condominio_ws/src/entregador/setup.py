@@ -6,4 +6,6 @@ setup(name=p, version='0.1.0', packages=[p],
                   ('share/' + p, ['package.xml']),
                   ('share/' + p + '/config', glob('config/*.yaml'))],
       install_requires=['setuptools'], zip_safe=True,
-      entry_points={'console_scripts': ['entregas = entregador.entregas:main']})
+      entry_points={'console_scripts': ['entregas = entregador.entregas:main',
+                                          'alerta_lidar = entregador.alerta_lidar:main',
+                                          'freio = entregador.freio:main']})

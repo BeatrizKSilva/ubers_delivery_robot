@@ -181,3 +181,49 @@ Todos foram baixados do Gazebo Fuel (https://app.gazebosim.org/fuel), sem login,
 | Robô "perdido" (`Transform data too old`) | O AMCL parava de atualizar | Localização perfeita como padrão |
 | `waitUntilNav2Active` travado | Sem AMCL, ele esperava um nó que não existe | O código espera o `map_server` |
 | Cancelar um job da ponte | — | Crie o arquivo `ponte/cancelar` |
+
+## Detecção de pessoas e animais (Etapa 6)
+- **`entregador/detector.py`:** YOLOv8 nano (`ultralytics` 8.3.40) na câmera frontal. Roda na GPU (cerca de 60 ms por imagem, 5 imagens por segundo).
+  - Publica `/deteccao/imagem` (imagem com as caixas desenhadas), `/deteccao/objetos` (JSON) e `/deteccao/alerta`.
+  - O alerta é `true` quando há pessoa, cachorro ou gato na "zona à frente": faixa central da imagem com o objeto perto.
+  - Bicicleta e carro são detectados e registrados, mas não param o robô (o Nav2 desvia deles).
+  - Roda com o Python da venv `~/condominio_ws/.venv_yolo`, que reaproveita o PyTorch com CUDA de `~/.local` por um arquivo `.pth`, então não foi preciso baixar 2,6 GB de novo.
+    Pesos `yolov8n.pt` (6 MB, Ultralytics, licença AGPL-3.0) em `~/condominio_ws/modelos_yolo/`.
+- **Taxa de acerto no Gazebo** (`ferramentas/teste_yolo.py`; resultado em `resultados/yolo_taxa_acerto.txt`):
+
+  | Alvo | Acerto |
+  |---|---|
+  | Porteiro parado a 5 m | 100% |
+  | Porteiro parado a 2,5 m | 100% |
+  | Pedestre 1 cruzando | 100% |
+  | Pedestre 2 cruzando | 100% |
+  | Cachorro (5 m, 2,5 m, de costas e de frente) | **0%** |
+
+  O cachorro do Fuel é um objeto escaneado com cara de pelúcia, e o YOLO responde "bed" ou "bird".
+- **Plano B para o cachorro: `entregador/alerta_lidar.py`.**
+  Pontos do LiDAR numa caixa à frente do robô (0,45 a 2,5 m) que caem em lugar livre no mapa indicam um objeto que não existia quando o mapa foi feito.
+  Ele não sabe *o que* é (pode ser uma caixa), então o freio espera só 5 s.
+  Para o YOLO funcionar com o animal, seria preciso um modelo 3D de cachorro mais realista (veja "Pendências").
+- **`entregador/freio.py`:** fica entre o Nav2 e as rodas (`/cmd_vel` → `/cmd_vel_robo`) e segura a velocidade em zero:
+  - Com alerta do YOLO: até a área ficar livre por 1,5 s, no máximo 30 s.
+  - Com alerta do LiDAR: até 5 s.
+  - Depois do limite, solta por 10 s para o Nav2 desviar.
+
+  O Nav2 mantém a rota o tempo todo; o progress checker aceita até 45 s parado.
+- **Resultados com detector e freio** (1 execução de cada):
+
+  | Cenário | Entregues | Voltou | Colisões | Paradas por YOLO | Paradas por LiDAR |
+  |---|---|---|---|---|---|
+  | 2 | 3/3 | sim | 1 | 4 | 3 |
+  | 3 | 8/8 | não (preso na placa de pare, que foi movida para fora da calçada) | 5 | 1 | 11 |
+  | 4 | 2/2 | sim | 0 | 7 | 5 |
+
+| Problema | Causa | Solução |
+|---|---|---|
+| Robô preso ao lado do pedestre, parando e retomando sem sair do lugar | A pausa cancelava e reenviava a rota | O nó `freio` segura a velocidade e mantém a rota |
+| Pedestre "prende" as rodas do robô | A colisão do actor empurrava as rodas | Máscaras de colisão: pedestres na categoria 0x04, robô na 0x01. O LiDAR ainda vê os pedestres (com 0x02, que é o bit dos sensores, deixava de ver) |
+| Robô entra na praça, nos jardins ou na varanda das casas | O mapa do SLAM tinha áreas "livres" fora das ruas | `ferramentas/areas_proibidas.py` deixa livre só rua, calçada e portaria (a lista vem do `areas_permitidas.yaml`) |
+| Robô preso em caixa de correio, placa ou pacote | O corpo do robô não tem colisão | Caixas de correio, postes e placa foram para fora da calçada; o pacote é estático e fica a 1,6 m |
+
+### Pendências
+- Cachorro reconhecido pelo YOLO: precisa de um modelo 3D realista. Exemplo: Sketchfab → filtros "Downloadable" e "CC Attribution", busca "dog realistic", formato glTF, menos de 20 MB; salvar em `modelos_baixados/`.

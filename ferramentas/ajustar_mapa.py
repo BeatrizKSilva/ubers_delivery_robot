@@ -9,5 +9,7 @@ m = yaml.safe_load(open(bruto + ".yaml"))
 m["image"] = "condominio.pgm"
 shutil.copy(bruto + ".pgm", destino + "/condominio.pgm")
 yaml.safe_dump(m, open(destino + "/condominio.yaml", "w"), sort_keys=False)
-Image.open(bruto + ".pgm").save(png)
+import subprocess, os
+subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "areas_proibidas.py"), destino + "/condominio.yaml", destino + "/../config/areas_permitidas.yaml"], check=True)
+Image.open(destino + "/condominio.pgm").save(png)
 print("mapa ajustado:", m)

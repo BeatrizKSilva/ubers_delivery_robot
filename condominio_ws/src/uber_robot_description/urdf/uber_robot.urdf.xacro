@@ -130,6 +130,9 @@
   <!-- Base diferencial: le /cmd_vel, publica /odom e TF odom->base_footprint -->
   <gazebo>
     <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <!-- as rodas ouvem /cmd_vel_robo; quem publica nele e o freio (entregador/freio.py),
+           que repassa o /cmd_vel do Nav2 ou segura em zero -->
+      <ros><remapping>cmd_vel:=cmd_vel_robo</remapping></ros>
       <left_joint>junta_roda_esq</left_joint>
       <right_joint>junta_roda_dir</right_joint>
       <wheel_separation>${sep_rodas}</wheel_separation>

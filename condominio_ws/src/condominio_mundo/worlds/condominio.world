@@ -2,6 +2,9 @@
 <!-- GERADO por ferramentas/gerar_mundo.py: edite o script, nao este arquivo -->
 <sdf version="1.6">
   <world name="condominio">
+    <!-- servico /gazebo/set_entity_state: usado nos testes para teleportar o robo -->
+    <plugin name="estado_gazebo" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros><update_rate>1.0</update_rate></plugin>
     <physics type="ode"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor>
       <real_time_update_rate>500</real_time_update_rate></physics>
     <scene><shadows>false</shadows><grid>false</grid><ambient>0.6 0.6 0.6 1</ambient>
@@ -107,33 +110,33 @@
     <include><uri>model://construction_cone</uri><name>cone_3</name><static>true</static>
       <pose>0.80 6.00 0 0 0 0.0000</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_o0</name><static>true</static>
-      <pose>-19.70 21.00 0 0 0 0.0000</pose></include>
+      <pose>-20.40 21.00 0 0 0 0.0000</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_l0</name><static>true</static>
-      <pose>19.70 21.00 0 0 0 3.1416</pose></include>
+      <pose>20.40 21.00 0 0 0 3.1416</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_o1</name><static>true</static>
-      <pose>-19.70 35.00 0 0 0 0.0000</pose></include>
+      <pose>-20.40 35.00 0 0 0 0.0000</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_l1</name><static>true</static>
-      <pose>19.70 35.00 0 0 0 3.1416</pose></include>
+      <pose>20.40 35.00 0 0 0 3.1416</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_o2</name><static>true</static>
-      <pose>-19.70 49.00 0 0 0 0.0000</pose></include>
+      <pose>-20.40 49.00 0 0 0 0.0000</pose></include>
     <include><uri>model://lamp_post</uri><name>poste_l2</name><static>true</static>
-      <pose>19.70 49.00 0 0 0 3.1416</pose></include>
+      <pose>20.40 49.00 0 0 0 3.1416</pose></include>
     <include><uri>model://mailbox</uri><name>correio_1</name><static>true</static>
-      <pose>-19.60 14.00 0 0 0 0.0000</pose></include>
+      <pose>-20.80 13.50 0 0 0 0.0000</pose></include>
     <include><uri>model://mailbox</uri><name>correio_2</name><static>true</static>
-      <pose>-19.60 31.00 0 0 0 0.0000</pose></include>
+      <pose>-20.80 30.50 0 0 0 0.0000</pose></include>
     <include><uri>model://mailbox</uri><name>correio_3</name><static>true</static>
-      <pose>-19.60 48.00 0 0 0 0.0000</pose></include>
+      <pose>-20.80 47.50 0 0 0 0.0000</pose></include>
     <include><uri>model://mailbox</uri><name>correio_4</name><static>true</static>
-      <pose>-5.00 55.60 0 0 0 1.5708</pose></include>
+      <pose>-5.50 56.80 0 0 0 1.5708</pose></include>
     <include><uri>model://mailbox</uri><name>correio_5</name><static>true</static>
-      <pose>11.00 55.60 0 0 0 1.5708</pose></include>
+      <pose>10.50 56.80 0 0 0 1.5708</pose></include>
     <include><uri>model://mailbox</uri><name>correio_6</name><static>true</static>
-      <pose>19.60 48.00 0 0 0 0.0000</pose></include>
+      <pose>20.80 47.50 0 0 0 0.0000</pose></include>
     <include><uri>model://mailbox</uri><name>correio_7</name><static>true</static>
-      <pose>19.60 31.00 0 0 0 0.0000</pose></include>
+      <pose>20.80 30.50 0 0 0 0.0000</pose></include>
     <include><uri>model://mailbox</uri><name>correio_8</name><static>true</static>
-      <pose>19.60 14.00 0 0 0 0.0000</pose></include>
+      <pose>20.80 13.50 0 0 0 0.0000</pose></include>
     <include><uri>model://oak_tree</uri><name>arvore_0</name><static>true</static>
       <pose>-5.00 18.00 0 0 0 0.0000</pose></include>
     <include><uri>model://pine_tree</uri><name>arvore_1</name><static>true</static>
@@ -178,11 +181,13 @@
       </plugin>
       <script><loop>true</loop><auto_start>true</auto_start>
         <trajectory id="0" type="walking">
-          <waypoint><time>0.0</time><pose>-6.0 0.5 0 0 0 1.5708</pose></waypoint>
-          <waypoint><time>11.0</time><pose>-6.0 11.5 0 0 0 1.5708</pose></waypoint>
-          <waypoint><time>12.0</time><pose>-6.0 11.5 0 0 0 -1.5708</pose></waypoint>
-          <waypoint><time>23.0</time><pose>-6.0 0.5 0 0 0 -1.5708</pose></waypoint>
-          <waypoint><time>24.0</time><pose>-6.0 0.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>0.0</time><pose>-6.0 1.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>9.0</time><pose>-6.0 10.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>17.0</time><pose>-6.0 10.5 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>18.0</time><pose>-6.0 10.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>27.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>35.0</time><pose>-6.0 1.5 0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>36.0</time><pose>-6.0 1.5 0 0 0 1.5708</pose></waypoint>
         </trajectory></script>
     </actor>
     <actor name="pedestre_2">
@@ -215,9 +220,11 @@
         <trajectory id="0" type="walking">
           <waypoint><time>0.0</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
           <waypoint><time>12.4</time><pose>-8.0 31.0 0 0 0 0.0000</pose></waypoint>
-          <waypoint><time>13.4</time><pose>-8.0 31.0 0 0 0 3.1416</pose></waypoint>
-          <waypoint><time>25.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
-          <waypoint><time>26.8</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
+          <waypoint><time>20.4</time><pose>-8.0 31.0 0 0 0 0.0000</pose></waypoint>
+          <waypoint><time>21.4</time><pose>-8.0 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>33.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>41.8</time><pose>-20.4 31.0 0 0 0 3.1416</pose></waypoint>
+          <waypoint><time>42.8</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
         </trajectory></script>
     </actor>
   </world>

@@ -1,0 +1,58 @@
+[    0.0s] cenario cenario2: Tres entregas espalhadas | pedidos: [1, 5, 7]
+[   33.1s]   de (0.0, -6.0): casa 1=25 m, casa 5=61 m, casa 7=39 m -> casa 1
+[   33.2s]   de (-18, 11): casa 5=50 m, casa 7=40 m -> casa 7
+[   33.3s]   de (18, 28): casa 5=28 m -> casa 5
+[   33.3s] ordem (vizinho mais proximo): [1, 7, 5] | ~93 m ate a ultima casa
+[   33.3s] [1/3] indo para a casa 1 (tentativa 1)
+[   47.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 1; aguardando ate 5 s
+[   50.1s]   area livre, retomando
+[   91.8s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 1; aguardando ate 5 s
+[   93.5s]   area livre, retomando
+[   97.9s]   pacote deixado na frente da casa 1; esperando 3 s
+[  100.9s] [2/3] indo para a casa 7 (tentativa 1)
+[  141.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 7; aguardando ate 5 s
+[  146.1s]   ainda bloqueado apos 5 s: retomando e deixando o Nav2 desviar
+[  147.3s] COLISAO: obstaculo a 3 cm da borda do robo
+[  150.4s] COLISAO: obstaculo a 0 cm da borda do robo
+[  153.5s] COLISAO: obstaculo a 0 cm da borda do robo
+[  156.6s] COLISAO: obstaculo a 0 cm da borda do robo
+[  159.7s] COLISAO: obstaculo a 0 cm da borda do robo
+[  162.8s] COLISAO: obstaculo a 0 cm da borda do robo
+[  165.9s] COLISAO: obstaculo a 0 cm da borda do robo
+[  169.0s] COLISAO: obstaculo a 0 cm da borda do robo
+[  172.1s] COLISAO: obstaculo a 0 cm da borda do robo
+[  174.8s]   nao chegou na casa 7: limpando os mapas de custo e tentando de novo
+[  175.2s] COLISAO: obstaculo a 0 cm da borda do robo
+[  175.8s] [2/3] indo para a casa 7 (tentativa 2)
+[  178.3s] COLISAO: obstaculo a 0 cm da borda do robo
+[  181.4s] COLISAO: obstaculo a 0 cm da borda do robo
+[  181.8s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 7; aguardando ate 5 s
+[  184.5s] COLISAO: obstaculo a 0 cm da borda do robo
+[  186.8s]   ainda bloqueado apos 5 s: retomando e deixando o Nav2 desviar
+[  187.6s] COLISAO: obstaculo a 0 cm da borda do robo
+[  190.7s] COLISAO: obstaculo a 0 cm da borda do robo
+[  193.8s] COLISAO: obstaculo a 0 cm da borda do robo
+[  196.9s] COLISAO: obstaculo a 0 cm da borda do robo
+[  200.0s] COLISAO: obstaculo a 0 cm da borda do robo
+[  203.1s] COLISAO: obstaculo a 0 cm da borda do robo
+[  206.2s] COLISAO: obstaculo a 0 cm da borda do robo
+[  209.3s] COLISAO: obstaculo a 0 cm da borda do robo
+[  212.1s]   nao chegou na casa 7: limpando os mapas de custo e tentando de novo
+[  212.4s] COLISAO: obstaculo a 0 cm da borda do robo
+[  213.1s]   casa 7 PULADA apos 2 tentativas (registrado)
+[  213.1s] [3/3] indo para a casa 5 (tentativa 1)
+[  215.5s] COLISAO: obstaculo a 0 cm da borda do robo
+[  218.6s] COLISAO: obstaculo a 0 cm da borda do robo
+[  219.1s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 5; aguardando ate 5 s
+[  221.7s] COLISAO: obstaculo a 0 cm da borda do robo
+[  224.1s]   ainda bloqueado apos 5 s: retomando e deixando o Nav2 desviar
+[  224.8s] COLISAO: obstaculo a 0 cm da borda do robo
+[  227.9s] COLISAO: obstaculo a 0 cm da borda do robo
+[  231.0s] COLISAO: obstaculo a 0 cm da borda do robo
+[  234.1s] COLISAO: obstaculo a 0 cm da borda do robo
+[  237.2s] COLISAO: obstaculo a 0 cm da borda do robo
+[  240.3s] COLISAO: obstaculo a 0 cm da borda do robo
+[  243.4s] COLISAO: obstaculo a 0 cm da borda do robo
+[  246.5s] COLISAO: obstaculo a 0 cm da borda do robo
+[  249.6s] COLISAO: obstaculo a 0 cm da borda do robo
+[  252.7s] COLISAO: obstaculo a 0 cm da borda do robo

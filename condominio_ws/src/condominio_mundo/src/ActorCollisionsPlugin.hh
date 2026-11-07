@@ -40,6 +40,13 @@ namespace gazebo
     /// \param[in] _model Pointer to the parent model.
     /// \param[in] _sdf Pointer to the plugin's SDF elements.
     public: virtual void Load(physics::ModelPtr _model, sdf::ElementPtr _sdf);
+
+    /// [condominio] a cada passo: quando o robo existir, ajusta as mascaras de colisao dele
+    private: void OnUpdate();
+    private: physics::WorldPtr world;
+    private: event::ConnectionPtr conexao;
+    private: bool feito = false;
+    private: unsigned int contador = 0;
   };
 }
 #endif

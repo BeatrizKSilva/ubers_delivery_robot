@@ -1,0 +1,6 @@
+[    0.0s] cenario cenario2: Tres entregas espalhadas | pedidos: [1, 5, 7]
+[   33.8s]   de (0.0, -6.0): casa 1=25 m, casa 5=63 m, casa 7=39 m -> casa 1
+[   34.0s]   de (-18, 11): casa 5=56 m, casa 7=47 m -> casa 7
+[   34.1s]   de (18, 28): casa 5=28 m -> casa 5
+[   34.1s] ordem (vizinho mais proximo): [1, 7, 5] | ~100 m ate a ultima casa
+[   34.1s] [1/3] indo para a casa 1 (tentativa 1)

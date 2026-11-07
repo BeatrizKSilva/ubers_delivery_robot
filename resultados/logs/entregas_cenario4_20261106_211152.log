@@ -1,0 +1,36 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.2s] obstaculo extra colocado em (-14.0, 19.0)
+[   33.4s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.5s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   33.6s]   de (-18, 28): casa 6=47 m -> casa 6
+[   33.6s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   33.6s] [1/2] indo para a casa 2 (tentativa 1)
+[   58.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   61.2s]   freio solto apos 3.2 s (area livre)
+[   75.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   78.0s]   freio solto apos 2.9 s (area livre)
+[   94.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   97.7s]   freio solto apos 2.9 s (area livre)
+[  111.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  114.0s]   freio solto apos 2.8 s (area livre)
+[  130.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  134.0s]   freio solto apos 3.2 s (area livre)
+[  136.0s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  148.1s]   freio solto apos 12.1 s (area livre)
+[  205.4s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  207.8s]   freio solto apos 2.4 s (area livre)
+[  209.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  218.5s]   freio solto apos 8.7 s (area livre)
+[  223.7s]   pacote deixado na frente da casa 2; esperando 3 s
+[  226.7s] [2/2] indo para a casa 6 (tentativa 1)
+[  236.7s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  241.2s]   freio solto apos 4.5 s (area livre)
+[  245.3s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  249.5s]   freio solto apos 4.2 s (area livre)
+[  251.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  254.1s]   freio solto apos 2.3 s (area livre)
+[  256.1s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  257.9s]   freio solto apos 1.8 s (area livre)
+[  349.2s]   pacote deixado na frente da casa 6; esperando 3 s
+[  352.2s] voltando para a portaria
+[  469.5s] FIM: 2/2 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal (YOLO): 7, paradas por objeto nao mapeado (LiDAR): 5, tempo total: 436 s

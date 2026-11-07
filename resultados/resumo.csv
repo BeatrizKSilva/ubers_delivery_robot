@@ -1,7 +1,9 @@
-data,cenario,pedidos,entregues,puladas,voltou_portaria,colisoes,paradas_pessoa_animal,tempo_total_s
-2026-11-06T04:18:40,cenario1,1,1,0,True,0,0,237.4
-2026-11-06T17:55:14,cenario2,3,3,0,True,1,0,415.3
-2026-11-06T18:00:22,cenario4,2,2,0,False,0,0,256.0
-2026-11-06T18:13:19,cenario3,8,1,7,False,0,0,720.3
-2026-11-06T18:42:17,cenario3,8,8,0,True,0,0,395.5
-2026-11-06T18:47:58,cenario4,2,2,0,True,0,0,288.8
+data,cenario,pedidos,entregues,puladas,voltou_portaria,colisoes,paradas_pessoa_animal,paradas_lidar,tempo_total_s
+2026-11-06T19:24:05,cenario2,3,1,2,False,0,2,1,322.7
+2026-11-06T19:52:17,cenario2,3,3,0,False,1,4,1,357.4
+2026-11-06T20:04:11,cenario2,3,1,2,False,1,1,1,369.2
+2026-11-06T20:35:06,cenario2,3,3,0,True,1,5,3,397.0
+2026-11-06T20:41:01,cenario4,2,2,0,False,0,2,1,295.4
+2026-11-06T21:19:17,cenario4,2,2,0,True,0,7,5,435.9
+2026-11-06T21:27:02,cenario2,3,3,0,True,1,4,3,400.7
+2026-11-06T21:39:17,cenario3,8,8,0,False,5,1,11,666.2

@@ -12,6 +12,7 @@ Planta (em metros, X para a direita/leste, Y para cima/norte):
   - Praca no meio com arvores e bancos. Muro em volta de tudo.
 """
 import math, os, sys
+def yaml_dump(l): return "areas:\n" + "".join(f"  - [{a}, {b}, {c}, {d}]\n" for a, b, c, d in l)
 PKG = sys.argv[1]            # .../condominio_ws/src/condominio_mundo
 RES = sys.argv[2]            # .../resultados
 
@@ -56,7 +57,7 @@ MUROS = [(-34, 34, -14.2, -14), (-34, 34, 72, 72.2), (-34.2, -34, -14, 72), (34,
 
 # objetos: (modelo, nome, x, y, yaw)
 ADERECOS = [("security_booth", "guarita", 7.5, -6.5, 0.0),
-            ("stop_sign", "pare", 3.6, 1.6, math.pi),
+            ("stop_sign", "pare", 3.6, 0.0, math.pi),   # no gramado: na calcada o robo prendeu nele (testado)
             ("fence", "cerca_1", -6.0, -2.0, math.pi/2), ("fence", "cerca_2", -11.0, -2.0, math.pi/2),
             ("standing_person", "porteiro", 5.0, -9.5, math.pi/2),
             ("fire_hydrant", "hidrante", -19.5, 6.0, 0.0),
@@ -65,17 +66,19 @@ ADERECOS = [("security_booth", "guarita", 7.5, -6.5, 0.0),
             ("construction_cone", "cone_2", -17.6, 35.8, 0.0),
             ("construction_cone", "cone_3", 0.8, 6.0, 0.0)]     # na rua de baixo
 for i, y in enumerate([21, 35, 49]):
-    ADERECOS += [("lamp_post", f"poste_o{i}", -19.7, y, 0.0), ("lamp_post", f"poste_l{i}", 19.7, y, math.pi)]
-for n, _, cx, cy, _, (ex, ey, _) in CASAS:              # caixa de correio ao lado de cada entrega
-    if abs(ex) == 18: ADERECOS.append(("mailbox", f"correio_{n}", ex - 1.6 if ex < 0 else ex + 1.6, ey + 3.0, 0.0))
-    else:             ADERECOS.append(("mailbox", f"correio_{n}", ex + 3.0, ey + 1.6, math.pi/2))
+    ADERECOS += [("lamp_post", f"poste_o{i}", -20.4, y, 0.0), ("lamp_post", f"poste_l{i}", 20.4, y, math.pi)]
+# caixa de correio de cada casa: no jardim, FORA da calcada (antes ficava na borda da calcada e o
+# robo, que nao tem colisao no corpo, chegou a ficar preso em cima de uma - testado)
+for n, _, cx, cy, _, (ex, ey, _) in CASAS:
+    if abs(ex) == 18: ADERECOS.append(("mailbox", f"correio_{n}", ex - 2.8 if ex < 0 else ex + 2.8, ey + 2.5, 0.0))
+    else:             ADERECOS.append(("mailbox", f"correio_{n}", ex + 2.5, ey + 2.8, math.pi/2))
 for i, (x, y) in enumerate([(-5, 18), (5, 18), (-5, 38), (5, 38)]):
     ADERECOS.append(("oak_tree" if i % 2 == 0 else "pine_tree", f"arvore_{i}", x, y, 0.0))
 ADERECOS += [("bench", "banco_1", -2.0, 28, 0.0), ("bench", "banco_2", 2.0, 28, math.pi),
              ("trash_bin", "lixo_1", 0, 31.5, 0.0), ("trash_bin", "lixo_2", -12.0, 1.5, 0.0)]
 
 # pedestres (actors): trajeto ida e volta, 1 m/s. Cruzam a rota do robo.
-PEDESTRES = [("pedestre_1", (-6.0, 0.5), (-6.0, 11.5)),     # atravessa a rua de baixo
+PEDESTRES = [("pedestre_1", (-6.0, 1.5), (-6.0, 10.5)),     # atravessa a rua de baixo
              ("pedestre_2", (-20.4, 31.0), (-8.0, 31.0))]   # atravessa a rua da esquerda
 
 ESCALA_ACTOR = """
@@ -113,7 +116,10 @@ def incluir(modelo, nome, x, y, yaw):
 def pedestre(nome, a, b):
     d = math.dist(a, b); t = d / 1.0
     ya, yb = math.atan2(b[1]-a[1], b[0]-a[0]), math.atan2(a[1]-b[1], a[0]-b[0])
-    wps = [(0, a, ya), (t, b, ya), (t+1, b, yb), (2*t+1, a, yb), (2*t+2, a, ya)]
+    # atravessa, ESPERA 8 s na calcada (como uma pessoa de verdade), vira e volta.
+    # Sem a espera o pedestre ficava indo e voltando sem parar na unica rua de saida e o robo nunca passava.
+    E = 8.0
+    wps = [(0, a, ya), (t, b, ya), (t+E, b, ya), (t+E+1, b, yb), (2*t+E+1, a, yb), (2*t+2*E+1, a, yb), (2*t+2*E+2, a, ya)]
     w = "".join(f"          <waypoint><time>{tt:.1f}</time><pose>{p[0]} {p[1]} 0 0 0 {yy:.4f}</pose></waypoint>\n" for tt, p, yy in wps)
     return f"""    <actor name="{nome}">
       <skin><filename>file://media/models/walk.dae</filename><scale>1.0</scale></skin>
@@ -127,7 +133,10 @@ def pedestre(nome, a, b):
     </actor>\n"""
 
 w = ['<?xml version="1.0"?>\n<!-- GERADO por ferramentas/gerar_mundo.py: edite o script, nao este arquivo -->\n<sdf version="1.6">\n  <world name="condominio">\n']
-w.append("""    <physics type="ode"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor>
+w.append("""    <!-- servico /gazebo/set_entity_state: usado nos testes para teleportar o robo -->
+    <plugin name="estado_gazebo" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros><update_rate>1.0</update_rate></plugin>
+    <physics type="ode"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor>
       <real_time_update_rate>500</real_time_update_rate></physics>
     <scene><shadows>false</shadows><grid>false</grid><ambient>0.6 0.6 0.6 1</ambient>
       <background>0.7 0.8 0.95 1</background></scene>
@@ -166,6 +175,18 @@ for n, mod, x, yy, _, (ex, ey, eyaw) in CASAS:
     y.append(f"  {n}: {{x: {ex}, y: {ey}, yaw: {eyaw:.4f}}}   # {mod} em ({x}, {yy})")
 os.makedirs(f"{PKG}/config", exist_ok=True)
 open(f"{PKG}/config/casas.yaml", "w").write("\n".join(y) + "\n")
+
+# ------------------------------------------------------------------ areas permitidas (para o mapa do Nav2)
+# o robo so anda em rua, calcada e no piso da portaria; o resto (gramados, jardins) vira proibido.
+# As calcadas externas ganham 0,5 m de folga para o lado das casas (o robo para nelas para entregar).
+perm = []
+for nome, x0, x1, y0, y1, cor, _ in PISOS:
+    if cor == GRAMA: continue
+    if nome.startswith("calc_esq_fora"): x0 -= 0.5
+    if nome.startswith("calc_dir_fora"): x1 += 0.5
+    if nome.startswith("calc_topo_fora"): y1 += 0.5
+    perm.append([x0, x1, y0, y1])
+open(f"{PKG}/config/areas_permitidas.yaml", "w").write("# GERADO por gerar_mundo.py: retangulos [x0, x1, y0, y1] onde o robo pode andar\n" + yaml_dump(perm))
 
 # ------------------------------------------------------------------ planta.png
 import matplotlib; matplotlib.use("Agg")

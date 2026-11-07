@@ -1,0 +1,10 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   33.3s] obstaculo extra colocado em (-14.0, 19.0)
+[   33.5s] obstaculo extra colocado em (-16.8, 23.5)
+[   33.7s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   33.7s]   de (-18, 28): casa 6=47 m -> casa 6
+[   33.7s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   33.7s] [1/2] indo para a casa 2 (tentativa 1)
+[   58.0s] PARADA: objeto nao mapeado a frente (LiDAR) indo para casa 2; aguardando ate 5 s
+[   59.1s] COLISAO: obstaculo a 1 cm da borda do robo, angulo 27 graus, robo em (-5.6, 4.7), 43 raios < 0,8 m
+[   61.0s]   area livre, retomando
