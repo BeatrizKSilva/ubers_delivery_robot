@@ -1,0 +1,43 @@
+[    0.0s] cenario cenario2: Tres entregas espalhadas | pedidos: [1, 5, 7]
+[   31.2s]   de (0.0, -6.0): casa 1=26 m, casa 5=63 m, casa 7=39 m -> casa 1
+[   31.4s]   de (-18, 11): casa 5=56 m, casa 7=47 m -> casa 7
+[   31.4s]   de (18, 28): casa 5=28 m -> casa 5
+[   31.4s] ordem (vizinho mais proximo): [1, 7, 5] | ~102 m ate a ultima casa
+[   31.4s] [1/3] indo para a casa 1 (tentativa 1)
+[   82.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   84.4s]   freio solto apos 1.7 s (area livre)
+[   86.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   90.2s]   freio solto apos 3.7 s (area livre)
+[   90.8s]   pacote deixado na frente da casa 1; esperando 3 s
+[   93.8s] [2/3] indo para a casa 7 (tentativa 1)
+[  118.8s]   nao chegou na casa 7
+[  118.8s]   desenroscando: robo em (-17.7, 11.2), indo para o meio da rua (-14.0, 11.2)
+[  152.7s] [2/3] indo para a casa 7 (tentativa 2)
+[  156.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  162.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  181.7s]   nao chegou na casa 7
+[  181.7s]   desenroscando: robo em (-17.8, 10.9), indo para o meio da rua (-14.0, 10.9)
+[  215.0s]   casa 7 PULADA apos 2 tentativas (registrado)
+[  215.0s] [3/3] indo para a casa 5 (tentativa 1)
+[  238.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  243.4s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  245.1s]   nao chegou na casa 5
+[  245.1s]   desenroscando: robo em (-18.1, 10.9), indo para o meio da rua (-14.0, 10.9)
+[  279.0s] [3/3] indo para a casa 5 (tentativa 2)
+[  303.2s]   nao chegou na casa 5
+[  303.2s]   desenroscando: robo em (-18.1, 11.2), indo para o meio da rua (-14.0, 11.2)
+[  321.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  326.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  342.4s]   casa 5 PULADA apos 2 tentativas (registrado)
+[  342.4s] voltando para a portaria
+[  366.8s]   nao chegou na portaria (tentativa 1)
+[  366.8s]   desenroscando: robo em (-17.8, 11.3), indo para o meio da rua (-14.0, 11.3)
+[  404.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  410.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  430.7s]   nao chegou na portaria (tentativa 2)
+[  430.7s]   desenroscando: robo em (-17.7, 11.0), indo para o meio da rua (-14.0, 11.0)
+[  486.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  492.0s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  494.6s]   nao chegou na portaria (tentativa 3)
+[  494.6s]   desenroscando: robo em (-18.0, 10.9), indo para o meio da rua (-14.0, 10.9)
+[  528.2s] FIM: 1/3 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 7, tempo total: 497 s

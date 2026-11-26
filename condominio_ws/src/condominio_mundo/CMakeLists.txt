@@ -11,9 +11,11 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GAZEBO_CXX_FLAGS}")
 add_library(ActorCollisionsPlugin SHARED src/ActorCollisionsPlugin.cc)
 target_link_libraries(ActorCollisionsPlugin ${GAZEBO_LIBRARIES})
 # Plugin do projeto: faz um modelo (o Labrador) passear por uma lista de pontos.
+add_library(MascaraColisaoPlugin SHARED src/MascaraColisaoPlugin.cc)
+target_link_libraries(MascaraColisaoPlugin ${GAZEBO_LIBRARIES})
 add_library(PasseioPlugin SHARED src/PasseioPlugin.cc)
 target_link_libraries(PasseioPlugin ${GAZEBO_LIBRARIES})
-install(TARGETS ActorCollisionsPlugin PasseioPlugin LIBRARY DESTINATION lib)
+install(TARGETS ActorCollisionsPlugin PasseioPlugin MascaraColisaoPlugin LIBRARY DESTINATION lib)
 
 install(DIRECTORY models worlds launch config maps DESTINATION share/${PROJECT_NAME})
 ament_package()

@@ -1,0 +1,99 @@
+[    0.0s] cenario cenario1: Uma entrega | pedidos: [3]
+[   31.2s]   de (0.0, -6.0): casa 3=55 m -> casa 3
+[   31.2s] ordem (vizinho mais proximo): [3] | ~55 m ate a ultima casa
+[   31.2s] [1/1] indo para a casa 3 (tentativa 1)
+[   74.0s] COLISAO: obstaculo a 5 cm da borda do robo, angulo 149 graus, robo em (-6.1, 6.3), 26 raios < 0,8 m
+[   75.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   77.2s]   freio solto apos 2.0 s (area livre)
+[   82.3s]   nao chegou na casa 3
+[   82.3s]   desenroscando: robo em (-6.1, 6.3), indo para o meio da rua (-6.1, 6.0)
+[  105.1s] [1/1] indo para a casa 3 (tentativa 2)
+[  108.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  108.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -36 graus, robo em (-6.1, 6.3), 23 raios < 0,8 m
+[  110.6s]   freio solto apos 2.0 s (area livre)
+[  127.5s]   nao chegou na casa 3
+[  127.5s]   desenroscando: robo em (-6.0, 6.2), indo para o meio da rua (-6.0, 6.0)
+[  144.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 143 graus, robo em (-6.0, 6.2), 37 raios < 0,8 m
+[  145.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  147.2s]   freio solto apos 2.0 s (area livre)
+[  150.7s]   casa 3 PULADA apos 2 tentativas (registrado)
+[  150.7s] voltando para a portaria
+[  178.7s] COLISAO: obstaculo a 3 cm da borda do robo, angulo -49 graus, robo em (-6.0, 6.2), 24 raios < 0,8 m
+[  214.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 144 graus, robo em (-6.0, 6.2), 40 raios < 0,8 m
+[  215.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  217.2s]   freio solto apos 2.1 s (area livre)
+[  248.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 145 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  250.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  251.8s]   freio solto apos 1.8 s (area livre)
+[  284.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -139 graus, robo em (-6.0, 6.2), 40 raios < 0,8 m
+[  317.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  318.6s] COLISAO: obstaculo a 1 cm da borda do robo, angulo -10 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  320.9s]   freio solto apos 3.4 s (area livre)
+[  354.0s] COLISAO: obstaculo a 2 cm da borda do robo, angulo 146 graus, robo em (-6.0, 6.2), 29 raios < 0,8 m
+[  355.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  357.3s]   freio solto apos 2.1 s (area livre)
+[  388.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -160 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  422.7s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  424.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -25 graus, robo em (-6.0, 6.2), 40 raios < 0,8 m
+[  426.2s]   freio solto apos 3.5 s (area livre)
+[  450.8s]   tempo esgotado indo para portaria
+[  450.8s]   nao chegou na portaria (tentativa 1)
+[  450.8s]   desenroscando: robo em (-6.0, 6.2), indo para o meio da rua (-6.0, 6.0)
+[  458.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  458.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -38 graus, robo em (-6.0, 6.2), 22 raios < 0,8 m
+[  460.6s]   freio solto apos 2.0 s (area livre)
+[  493.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  494.0s] COLISAO: obstaculo a 4 cm da borda do robo, angulo -29 graus, robo em (-6.0, 6.2), 29 raios < 0,8 m
+[  496.1s]   freio solto apos 2.5 s (area livre)
+[  528.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  528.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -19 graus, robo em (-6.0, 6.2), 22 raios < 0,8 m
+[  530.6s]   freio solto apos 2.6 s (area livre)
+[  562.4s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  564.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -10 graus, robo em (-6.0, 6.2), 38 raios < 0,8 m
+[  566.2s]   freio solto apos 3.8 s (area livre)
+[  598.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 149 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  633.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  634.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -33 graus, robo em (-6.0, 6.2), 38 raios < 0,8 m
+[  636.4s]   freio solto apos 2.9 s (area livre)
+[  668.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  668.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -19 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  670.6s]   freio solto apos 2.6 s (area livre)
+[  702.4s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  704.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 5 graus, robo em (-6.0, 6.2), 38 raios < 0,8 m
+[  706.4s]   freio solto apos 4.0 s (area livre)
+[  737.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  738.6s] COLISAO: obstaculo a 1 cm da borda do robo, angulo -15 graus, robo em (-6.0, 6.2), 22 raios < 0,8 m
+[  740.7s]   freio solto apos 2.8 s (area livre)
+[  774.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 145 graus, robo em (-6.0, 6.2), 40 raios < 0,8 m
+[  775.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  775.4s]   tempo esgotado indo para portaria
+[  775.4s]   nao chegou na portaria (tentativa 2)
+[  775.4s]   desenroscando: robo em (-6.0, 6.2), indo para o meio da rua (-6.0, 6.0)
+[  777.2s]   freio solto apos 2.1 s (area livre)
+[  808.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo 177 graus, robo em (-6.0, 6.3), 25 raios < 0,8 m
+[  843.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  844.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -21 graus, robo em (-6.0, 6.3), 39 raios < 0,8 m
+[  846.5s]   freio solto apos 3.5 s (area livre)
+[  878.0s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  878.6s] COLISAO: obstaculo a 1 cm da borda do robo, angulo -18 graus, robo em (-6.0, 6.3), 23 raios < 0,8 m
+[  880.8s]   freio solto apos 2.8 s (area livre)
+[  913.5s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  914.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -30 graus, robo em (-6.0, 6.2), 37 raios < 0,8 m
+[  916.2s]   freio solto apos 2.7 s (area livre)
+[  947.9s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  948.6s] COLISAO: obstaculo a 2 cm da borda do robo, angulo -8 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[  951.1s]   freio solto apos 3.2 s (area livre)
+[  984.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -144 graus, robo em (-6.0, 6.2), 38 raios < 0,8 m
+[  985.2s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  987.3s]   freio solto apos 2.1 s (area livre)
+[ 1018.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -157 graus, robo em (-6.0, 6.2), 23 raios < 0,8 m
+[ 1052.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1054.1s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -28 graus, robo em (-6.0, 6.2), 38 raios < 0,8 m
+[ 1056.4s]   freio solto apos 3.8 s (area livre)
+[ 1088.6s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[ 1088.6s] COLISAO: obstaculo a 0 cm da borda do robo, angulo -38 graus, robo em (-6.0, 6.2), 22 raios < 0,8 m
+[ 1090.6s]   freio solto apos 2.0 s (area livre)
+[ 1098.4s]   tempo esgotado indo para portaria
+[ 1098.4s]   nao chegou na portaria (tentativa 3)
+[ 1098.4s]   desenroscando: robo em (-6.0, 6.2), indo para o meio da rua (-6.0, 6.0)
+[ 1123.8s] FIM: 0/1 entregues, voltou a portaria: False, colisoes: 30, paradas por pessoa/animal (YOLO): 2, paradas por objeto nao mapeado (LiDAR): 22, tempo total: 1093 s

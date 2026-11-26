@@ -1,0 +1,21 @@
+[    0.0s] cenario cenario2: Tres entregas espalhadas | pedidos: [1, 5, 7]
+[   32.7s]   de (0.0, -6.0): casa 1=26 m, casa 5=63 m, casa 7=39 m -> casa 1
+[   32.9s]   de (-18, 11): casa 5=56 m, casa 7=47 m -> casa 7
+[   33.0s]   de (18, 28): casa 5=28 m -> casa 5
+[   33.0s] ordem (vizinho mais proximo): [1, 7, 5] | ~102 m ate a ultima casa
+[   33.0s] [1/3] indo para a casa 1 (tentativa 1)
+[   84.3s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   86.1s]   freio solto apos 1.8 s (area livre)
+[   88.1s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[   93.6s]   freio solto apos 5.5 s (limite de espera: o Nav2 desvia)
+[   94.4s]   pacote deixado na frente da casa 1; esperando 3 s
+[   97.4s] [2/3] indo para a casa 7 (tentativa 1)
+[  196.5s]   pacote deixado na frente da casa 7; esperando 3 s
+[  196.8s] PARADA: objeto nao mapeado a frente (LiDAR): freio acionado
+[  199.5s] [3/3] indo para a casa 5 (tentativa 1)
+[  201.9s]   freio solto apos 5.1 s (limite de espera: o Nav2 desvia)
+[  261.4s]   pacote deixado na frente da casa 5; esperando 3 s
+[  264.4s] voltando para a portaria
+[  564.5s]   tempo esgotado indo para portaria
+[  564.5s]   ja esta a 0.1 m da portaria: considerado chegou
+[  564.5s] FIM: 3/3 entregues, voltou a portaria: True, colisoes: 0, paradas por pessoa/animal (YOLO): 0, paradas por objeto nao mapeado (LiDAR): 3, tempo total: 532 s

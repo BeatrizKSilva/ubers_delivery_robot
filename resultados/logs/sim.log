@@ -1,18 +1,18 @@
-[INFO] [launch]: All log files can be found below /home/beatr/.ros/log/2026-11-26-15-51-34-146831-Justablumoon-5910
+[INFO] [launch]: All log files can be found below /home/beatr/.ros/log/2026-11-26-17-58-23-859653-Justablumoon-44318
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gzserver-1]: process started with pid [5920]
-[INFO] [robot_state_publisher-2]: process started with pid [5922]
-[INFO] [freio-3]: process started with pid [5924]
-[INFO] [filtro_scan.py-4]: process started with pid [5926]
-[robot_state_publisher-2] [INFO] [1795719095.766666631] [robot_state_publisher]: got segment base_footprint
-[robot_state_publisher-2] [INFO] [1795719095.766773578] [robot_state_publisher]: got segment base_link
-[robot_state_publisher-2] [INFO] [1795719095.766782038] [robot_state_publisher]: got segment camera_link
-[robot_state_publisher-2] [INFO] [1795719095.766785783] [robot_state_publisher]: got segment imu_link
-[robot_state_publisher-2] [INFO] [1795719095.766790637] [robot_state_publisher]: got segment lidar_link
-[robot_state_publisher-2] [INFO] [1795719095.766795646] [robot_state_publisher]: got segment roda_dir
-[robot_state_publisher-2] [INFO] [1795719095.766799090] [robot_state_publisher]: got segment roda_esq
-[robot_state_publisher-2] [INFO] [1795719095.766802240] [robot_state_publisher]: got segment rodizio_frente
-[robot_state_publisher-2] [INFO] [1795719095.766805948] [robot_state_publisher]: got segment rodizio_tras
+[INFO] [gzserver-1]: process started with pid [44328]
+[INFO] [robot_state_publisher-2]: process started with pid [44330]
+[INFO] [freio-3]: process started with pid [44332]
+[INFO] [filtro_scan.py-4]: process started with pid [44334]
+[robot_state_publisher-2] [INFO] [1795726705.050520567] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795726705.050625649] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795726705.050633474] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795726705.050637436] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1795726705.050640705] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795726705.050644078] [robot_state_publisher]: got segment roda_dir
+[robot_state_publisher-2] [INFO] [1795726705.050647577] [robot_state_publisher]: got segment roda_esq
+[robot_state_publisher-2] [INFO] [1795726705.050650916] [robot_state_publisher]: got segment rodizio_frente
+[robot_state_publisher-2] [INFO] [1795726705.050654749] [robot_state_publisher]: got segment rodizio_tras
 [gzserver-1] Gazebo multi-robot simulator, version 11.10.2
 [gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
 [gzserver-1] Released under the Apache 2 License.
@@ -32,16 +32,6 @@
 [gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
 [gzserver-1] 
 [gzserver-1] [0m[1;33m
-[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
-[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
-[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m127.0.0.1[0m[1;32m
-[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/worlds/condominio.world[0m[1;32m][0m[1;32m
-[INFO] [spawn_entity.py-5]: process started with pid [6056]
-[spawn_entity.py-5] [INFO] [1795719108.119658383] [spawn_entity]: Spawn Entity started
-[spawn_entity.py-5] [INFO] [1795719108.119961407] [spawn_entity]: Loading entity published on topic robot_description
-[spawn_entity.py-5] [INFO] [1795719108.121375281] [spawn_entity]: Waiting for entity xml on robot_description
-[spawn_entity.py-5] [INFO] [1795719108.124992198] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
-[spawn_entity.py-5] [INFO] [1795719108.125238678] [spawn_entity]: Waiting for service /spawn_entity
 [gzserver-1] [0m[1;33m[0m[1;33m[0mALSA lib confmisc.c:855:(parse_card) cannot find card '0'
 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
 [gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
@@ -53,51 +43,100 @@
 [gzserver-1] AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
 [gzserver-1] [1;31m[Err] [OpenAL.cc:84] [0m[1;31mUnable to open audio device[[0m[1;31mdefault[0m[1;31m]
 [gzserver-1]  Audio will be disabled.
-[spawn_entity.py-5] [INFO] [1795719129.170299987] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m127.0.0.1[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/beatr/condominio_ws/install/condominio_mundo/share/condominio_mundo/worlds/condominio.world[0m[1;32m][0m[1;32m
 [gzserver-1] [0m[1;33m[Wrn] [ColladaLoader.cc:1441] [0m[1;33memission texture not supported[0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1795719129.278118103] [gazebo.estado_gazebo]: Publishing states of gazebo models at [/gazebo/model_states]
-[gzserver-1] [INFO] [1795719129.278750181] [gazebo.estado_gazebo]: Publishing states of gazebo links at [/gazebo/link_states]
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1795726707.716449058] [gazebo.estado_gazebo]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795726707.716971472] [gazebo.estado_gazebo]: Publishing states of gazebo links at [/gazebo/link_states]
 [gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32m[passeio] [0m[1;32mcachorro[0m[1;32m: [0m[1;32m2[0m[1;32m pontos
+[INFO] [spawn_entity.py-5]: process started with pid [44478]
+[spawn_entity.py-5] [INFO] [1795726717.351797106] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-5] [INFO] [1795726717.352076657] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-5] [INFO] [1795726717.353542260] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-5] [INFO] [1795726717.356661081] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-5] [INFO] [1795726717.356923489] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-5] [INFO] [1795726717.359750108] [spawn_entity]: Calling service /spawn_entity
 [gzserver-1] [1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
-[gzserver-1] [0m[INFO] [1795719129.595708194] [camera.camera_plugin]: Publishing camera info to [/camera/frontal/camera_info]
-[gzserver-1] [INFO] [1795719129.610909916] [imu_plugin]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[gzserver-1] [0m[INFO] [1795726717.616141774] [camera.camera_plugin]: Publishing camera info to [/camera/frontal/camera_info]
+[gzserver-1] [INFO] [1795726717.623925217] [imu_plugin]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
 [gzserver-1] [1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
-[spawn_entity.py-5] [INFO] [1795719129.672995854] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [uber_robot]
-[INFO] [spawn_entity.py-5]: process has finished cleanly [pid 6056]
-[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1795719131.417618747] [diff_drive]: Wheel pair 1 separation set to [0.500000m]
-[gzserver-1] [INFO] [1795719131.417704940] [diff_drive]: Wheel pair 1 diameter set to [0.200000m]
-[gzserver-1] [INFO] [1795719131.418579414] [diff_drive]: Subscribed to [/cmd_vel_robo]
-[gzserver-1] [INFO] [1795719131.421295473] [diff_drive]: Advertise odometry on [/odom]
-[gzserver-1] [INFO] [1795719131.423412312] [diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
-[gzserver-1] [INFO] [1795719131.423460244] [diff_drive]: Publishing wheel transforms between [base_footprint], [junta_roda_esq] and [junta_roda_dir]
+[spawn_entity.py-5] [INFO] [1795726717.632867517] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [uber_robot]
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[INFO] [1795726717.754753356] [diff_drive]: Wheel pair 1 separation set to [0.500000m]
+[gzserver-1] [INFO] [1795726717.754832824] [diff_drive]: Wheel pair 1 diameter set to [0.200000m]
+[gzserver-1] [INFO] [1795726717.756645043] [diff_drive]: Subscribed to [/cmd_vel_robo]
+[gzserver-1] [INFO] [1795726717.759144935] [diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1795726717.761182495] [diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1795726717.761240801] [diff_drive]: Publishing wheel transforms between [base_footprint], [junta_roda_esq] and [junta_roda_dir]
+[gzserver-1] [INFO] [1795726717.769199350] [joint_states]: Going to publish joint [junta_roda_esq]
+[gzserver-1] [INFO] [1795726717.769271816] [joint_states]: Going to publish joint [junta_roda_dir]
+[gzserver-1] [INFO] [1795726717.769287278] [joint_states]: Missing <update_rate>, defaults to 100.000000
+[INFO] [spawn_entity.py-5]: process has finished cleanly [pid 44478]
+[gzserver-1] [0m[1;32m[Msg] [0m[1;32m[condominio] [0m[1;32m5[0m[1;32m colisoes do robo na categoria 0x02 (invisiveis ao LiDAR)
 [gzserver-1] [1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1795719131.436342087] [joint_states]: Going to publish joint [junta_roda_esq]
-[gzserver-1] [INFO] [1795719131.436390996] [joint_states]: Going to publish joint [junta_roda_dir]
-[gzserver-1] [INFO] [1795719131.436398694] [joint_states]: Missing <update_rate>, defaults to 100.000000
-[gzserver-1] [0m[1;32m[Msg] [0m[1;32m[condominio] colisoes do robo na categoria 0x01 (nao encostam nos pedestres)
-[gzserver-1] [0m[1;32m[Msg] [0m[1;32m[condominio] colisoes do robo na categoria 0x01 (nao encostam nos pedestres)
-[freio-3] [INFO] [1795719196.786838724] [freio]: FREIO:yolo
-[freio-3] [INFO] [1795719228.959290869] [freio]: SOLTO:yolo:limite:30.1
-[freio-3] [INFO] [1795719238.970007478] [freio]: FREIO:yolo
-[freio-3] [INFO] [1795719242.772485861] [freio]: SOLTO:yolo:livre:3.8
-[freio-3] [INFO] [1795719329.797785225] [freio]: FREIO:yolo
-[freio-3] [INFO] [1795719334.392717123] [freio]: SOLTO:yolo:livre:2.7
-[freio-3] [INFO] [1795719367.960480623] [freio]: FREIO:yolo
-[freio-3] [INFO] [1795719371.764323790] [freio]: SOLTO:yolo:livre:3.8
-[robot_state_publisher-2] [INFO] [1795719420.299340193] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [FuelModelDatabase.cc:313] [0m[1;33mURI not supported by Fuel [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [SystemPaths.cc:459] [0m[1;33mFile or path does not exist [[0m[1;33m""[0m[1;33m] [[0m[1;33mHouse_1_Normal.png[0m[1;33m][0m[1;33m
+[robot_state_publisher-2] [INFO] [1795727166.453426625] [rclcpp]: signal_handler(SIGINT/SIGTERM)

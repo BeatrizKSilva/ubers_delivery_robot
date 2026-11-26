@@ -109,15 +109,11 @@ void ActorCollisionsPlugin::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf)
     }
   }
 
-  // [condominio] quando o robo aparecer no mundo, poe as colisoes dele na categoria 0x01
-  // (colide com 0x01 = chao, casas...), assim ele nao encosta nos pedestres (0x04).
-  this->world = _model->GetWorld();
-  this->conexao = event::Events::ConnectWorldUpdateBegin(
-      std::bind(&ActorCollisionsPlugin::OnUpdate, this));
 }
 
 void ActorCollisionsPlugin::OnUpdate()
 {
+  return;   // [condominio] o robo agora ajusta as proprias mascaras (MascaraColisaoPlugin)
   if (this->feito) return;
   if (++this->contador % 500 != 0) return;              // verifica ~1 vez por segundo
   auto robo = this->world->ModelByName("uber_robot");
