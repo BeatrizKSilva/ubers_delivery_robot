@@ -61,7 +61,6 @@ ADERECOS = [("security_booth", "guarita", 7.5, -6.5, 0.0),
             ("fence", "cerca_1", -6.0, -2.0, math.pi/2), ("fence", "cerca_2", -11.0, -2.0, math.pi/2),
             ("standing_person", "porteiro", 5.0, -9.5, math.pi/2),
             ("fire_hydrant", "hidrante", -19.5, 6.0, 0.0),
-            ("dog", "cachorro", 18.6, 33.5, math.pi),          # parado na calcada leste (na rota)
             ("construction_cone", "cone_1", -17.9, 35.0, 0.0),  # no caminho, entre as casas 2 e 3
             ("construction_cone", "cone_2", -17.6, 35.8, 0.0),
             ("construction_cone", "cone_3", 0.8, 6.0, 0.0)]     # na rua de baixo
@@ -113,6 +112,23 @@ def incluir(modelo, nome, x, y, yaw):
     return f"""    <include><uri>model://{modelo}</uri><name>{nome}</name><static>true</static>
       <pose>{x:.2f} {y:.2f} 0 0 0 {yaw:.4f}</pose></include>\n"""
 
+# cachorro (Labrador realista, kenchoo, CC-BY) que PASSEIA pela calcada leste, ida e volta,
+# esperando 10 s em cada ponta (plugin PasseioPlugin do pacote condominio_mundo)
+CACHORRO = {"nome": "cachorro", "pontos": [(18.6, 20.0), (18.6, 40.0)], "velocidade": 0.8, "espera": 10.0}
+
+def cachorro(c):
+    (x0, y0), (x1, y1) = c["pontos"][0], c["pontos"][-1]
+    pts = "".join(f"<ponto>{x} {y}</ponto>" for x, y in c["pontos"])
+    return f"""    <model name="{c['nome']}"><static>true</static>
+      <pose>{x0} {y0} 0 0 0 {math.atan2(y1-y0, x1-x0):.4f}</pose>
+      <link name="link">
+        <collision name="corpo"><pose>0.05 0 0.35 0 0 0</pose><geometry><box><size>0.95 0.32 0.60</size></box></geometry></collision>
+        <visual name="visual"><geometry><mesh><uri>model://labrador/meshes/labrador.obj</uri></mesh></geometry></visual>
+      </link>
+      <plugin name="passeio" filename="libPasseioPlugin.so">{pts}
+        <velocidade>{c['velocidade']}</velocidade><espera>{c['espera']}</espera></plugin>
+    </model>\n"""
+
 def pedestre(nome, a, b):
     d = math.dist(a, b); t = d / 1.0
     ya, yb = math.atan2(b[1]-a[1], b[0]-a[0]), math.atan2(a[1]-b[1], a[0]-b[0])
@@ -161,11 +177,11 @@ for n, mod, x, y, yaw, _ in CASAS:
 base = list(w)
 os.makedirs(f"{PKG}/worlds", exist_ok=True)
 # mundo completo (com pedestres e cachorro)
-w = base + [incluir(*a) for a in ADERECOS] + [pedestre(*p) for p in PEDESTRES] + ["  </world>\n</sdf>\n"]
+w = base + [incluir(*a) for a in ADERECOS] + [pedestre(*p) for p in PEDESTRES] + [cachorro(CACHORRO)] + ["  </world>\n</sdf>\n"]
 open(f"{PKG}/worlds/condominio.world", "w").write("".join(w))
-# mundo para gerar o MAPA: sem o que se move ou nao e "parede" (pedestres e cachorro),
+# mundo para gerar o MAPA: sem o que se move (pedestres e cachorro),
 # senao eles virariam obstaculos fixos no mapa
-w = base + [incluir(*a) for a in ADERECOS if a[0] != "dog"] + ["  </world>\n</sdf>\n"]
+w = base + [incluir(*a) for a in ADERECOS] + ["  </world>\n</sdf>\n"]
 open(f"{PKG}/worlds/condominio_mapeamento.world", "w").write("".join(w))
 
 # ------------------------------------------------------------------ casas.yaml
@@ -206,7 +222,7 @@ for n, mod, x, yy, yaw, (ex, ey, _) in CASAS:
     ax.add_patch(Rectangle((x-a/2, yy-b/2), a, b, color="#c0504d", zorder=4))
     ax.text(x, yy, str(n), color="white", ha="center", va="center", fontsize=14, weight="bold", zorder=5)
     ax.plot(ex, ey, "o", color="#f2c14e", ms=7, zorder=6)
-simb = {"construction_cone": ("^", "#ff7f0e"), "dog": ("*", "#8b4513"), "lamp_post": ("|", "black"),
+simb = {"construction_cone": ("^", "#ff7f0e"), "labrador": ("*", "#8b4513"), "lamp_post": ("|", "black"),
         "mailbox": ("s", "#1f77b4"), "oak_tree": ("o", "#2e7d32"), "pine_tree": ("o", "#1b5e20"),
         "standing_person": ("P", "#9467bd"), "security_booth": ("s", "#555555")}
 for mod, nome, x, yy, _ in ADERECOS:
@@ -214,10 +230,11 @@ for mod, nome, x, yy, _ in ADERECOS:
     ax.plot(x, yy, m, color=c, ms=12 if mod in ("security_booth", "oak_tree") else 7, zorder=6)
 for nome, a, b in PEDESTRES:
     ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="<->", color="#9467bd", lw=2), zorder=7)
+ax.annotate("", xy=CACHORRO["pontos"][-1], xytext=CACHORRO["pontos"][0], arrowprops=dict(arrowstyle="<->", color="#8b4513", lw=2), zorder=7)
 ax.plot(PORTARIA[0], PORTARIA[1], "D", color="#00bcd4", ms=11, zorder=8)
 ax.text(PORTARIA[0]+1.2, PORTARIA[1]-1.5, "portaria (inicio)", fontsize=9, zorder=8)
 ax.set_xlim(-36, 36); ax.set_ylim(-16, 74); ax.set_aspect("equal")
-ax.set_title("Condominio - casas (vermelho), entregas (amarelo), pedestres (roxo), cachorro (*), cones (^)", fontsize=9)
+ax.set_title("Condominio - casas (vermelho), entregas (amarelo), pedestres (roxo), cachorro (marrom), cones (^)", fontsize=9)
 ax.set_xlabel("x (m)"); ax.set_ylabel("y (m)")
 os.makedirs(RES, exist_ok=True)
 fig.savefig(f"{RES}/planta_condominio.png", dpi=110, bbox_inches="tight")

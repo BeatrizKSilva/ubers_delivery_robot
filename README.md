@@ -15,7 +15,7 @@ No caminho, desvia de obstáculos e para quando o YOLO vê uma pessoa perto.
 |---|---|
 | Mundo do condomínio completo: 8 casas, ruas, adereços, 2 pedestres andando e cachorro | **A taxa de entrega é instável.** Na última bateria (8 execuções), o robô fez 16 de 30 entregas (cerca de 53%), e só 2 execuções foram perfeitas (por exemplo, o cenário 3 com 8/8) |
 | Mapa gerado automaticamente (SLAM) e Nav2 configurado para o tamanho do robô | O robô às vezes fica **preso** num ponto e não sai mais. O diagnóstico (seção 8) mostrou a causa principal: **o corpo do robô não tem colisão** e acaba "entrando" em caixas e pacotes |
-| Ordem por vizinho mais próximo, pacote no Gazebo, nova tentativa e log | O YOLO **não reconhece o cachorro** do Gazebo (0%); o robô usa o LiDAR como plano B |
+| Ordem por vizinho mais próximo, pacote no Gazebo, nova tentativa e log | O cachorro agora é um Labrador realista que passeia pela calçada: o YOLO acerta **82% de lado a 3 m** e 99% de frente a 3 m (parado). De longe e de frente, às vezes ele vira "pessoa" |
 | YOLOv8n na GPU: **100% de acerto nas pessoas** e o robô freia quando há uma pessoa perto | A localização é "perfeita" (transform fixo). O AMCL fica disponível como opção, mas perdia o robô |
 | Testes sem janela, com métricas em CSV, vídeo e trajeto gerados automaticamente | |
 
@@ -101,7 +101,8 @@ resultados/                planta, mapa, fotos, CSVs, vídeos e logs
   (https://sketchfab.com/RoboticModels) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
   Alterações: convertido para COLLADA, escalado para 0,79 m, polígonos reduzidos e cores lisas.
 - **Gazebo Fuel (OpenRobotics), CC0:** House 1/2/3, Oak tree, Pine Tree, Lamp Post, Fire hydrant, Mailbox, Postbox, Construction Cone, FoodCourtBenchLong, Stop Sign e Standing person.
-- **CC-BY 4.0:** TrashBin (Open Robotics), fence (athackst), Security Booth (kevinhalim9) e Dog (Google, Google Scanned Objects).
+- **CC-BY 4.0:** TrashBin (Open Robotics), fence (athackst), Security Booth (kevinhalim9) e Dog (Google, Google Scanned Objects; não é mais usado).
+- **Cachorro:** This work is based on "Labrador Dog" (https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a) by kenchoo (https://sketchfab.com/kenchoo) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Alterações: convertido para OBJ, escala de 0,70 m de altura, textura de 1024 px. Ele anda pelo plugin `PasseioPlugin` (do projeto); as pernas não mexem.
 - **Outros:**
   - Plugin `ActorCollisionsPlugin`: exemplo oficial do gazebo-classic, Apache 2.0.
   - Pesos `yolov8n.pt`: Ultralytics, AGPL-3.0.
@@ -140,3 +141,19 @@ Essa versão está no git (commits `0763f22` e `f36045d`). **Próximo passo suge
 | Gazebo lento | O `ambiente.sh` usa a GPU NVIDIA (`GALLIUM_DRIVER=d3d12`). Nos testes, deixe o Gazebo sem janela |
 | Robô travado num cenário | Limitação conhecida (seção 8). Rode de novo ou use outro cenário |
 | Ponte do Claude parada | `bash $PROJ/scripts/ponte.sh` (para cancelar um job: crie o arquivo `ponte/cancelar`) |
+
+## 10. Cachorro realista (atualização)
+- O modelo antigo (objeto escaneado com cara de pelúcia) tinha 0% de acerto no YOLO. Foi trocado pelo **Labrador** (kenchoo, CC-BY),
+  convertido com `ferramentas/conv_lab.py` (está no commit).
+- **`PasseioPlugin`** (`condominio_mundo/src`): faz o cachorro ir e voltar pela calçada leste (y de 20 a 40 m), a 0,8 m/s, esperando 10 s em cada ponta.
+  A colisão dele fica na categoria 0x04, igual à dos pedestres: o LiDAR vê, mas ele não prende o robô.
+- **Detector:** gato, cachorro, cavalo, ovelha e vaca viram "animal". De lado, o YOLO às vezes chama o Labrador de "cavalo".
+  O "perto" do animal é a caixa ocupar mais de 25% da altura da imagem; para pessoas continua 60%.
+
+| Teste (YOLO) | Acerto |
+|---|---|
+| Labrador parado de frente a 3 m | 99% |
+| Labrador parado de lado a 2,5 m | 85% |
+| Labrador parado de lado a 5 m | 28% (o resto como "cavalo", que agora também conta como animal) |
+| Labrador passando de lado a 3 m | **82%** |
+| Labrador vindo de frente, de longe | 0% como animal (às vezes vira "pessoa": pequeno e escuro) |

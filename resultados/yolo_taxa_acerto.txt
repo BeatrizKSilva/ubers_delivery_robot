@@ -1,7 +1,6 @@
-porteiro a 5 m               quadros na frente:  84 | detectado como pessoa:  84 (100.0%) | na zona:  84 | conf media: 0.90 | outras classes: {}
-porteiro a 2,5 m             quadros na frente:  82 | detectado como pessoa:  82 (100.0%) | na zona:  82 | conf media: 0.87 | outras classes: {}
-pedestre_1 cruzando a 5 m    quadros na frente:  26 | detectado como pessoa:  26 (100.0%) | na zona:   8 | conf media: 0.83 | outras classes: {}
-pedestre_2 cruzando a 5 m    quadros na frente:  20 | detectado como pessoa:  20 (100.0%) | na zona:   1 | conf media: 0.75 | outras classes: {}
-cachorro a 5 m               quadros na frente:  81 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {}
-cachorro a 2,5 m             quadros na frente:  82 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {}
-cachorro de frente a 3 m     quadros na frente:  79 | detectado como cachorro:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {}
+porteiro a 5 m               quadros na frente: 166 | detectado como pessoa: 166 (100.0%) | na zona:   0 | conf media: 0.90 | outras classes: {}
+porteiro a 2,5 m             quadros na frente: 140 | detectado como pessoa: 140 (100.0%) | na zona: 140 | conf media: 0.87 | outras classes: {}
+pedestre_1 cruzando a 5 m    quadros na frente:  21 | detectado como pessoa:  21 (100.0%) | na zona:   0 | conf media: 0.82 | outras classes: {}
+pedestre_2 cruzando a 5 m    quadros na frente:  25 | detectado como pessoa:  25 (100.0%) | na zona:   0 | conf media: 0.75 | outras classes: {}
+cachorro passando de lado a 3 m quadros na frente:  22 | detectado como animal:  18 ( 81.8%) | na zona:   6 | conf media: 0.52 | outras classes: {}
+cachorro vindo de frente     quadros na frente: 110 | detectado como animal:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {'pessoa': 77}

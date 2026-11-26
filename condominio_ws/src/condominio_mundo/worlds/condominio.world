@@ -101,8 +101,6 @@
       <pose>5.00 -9.50 0 0 0 1.5708</pose></include>
     <include><uri>model://fire_hydrant</uri><name>hidrante</name><static>true</static>
       <pose>-19.50 6.00 0 0 0 0.0000</pose></include>
-    <include><uri>model://dog</uri><name>cachorro</name><static>true</static>
-      <pose>18.60 33.50 0 0 0 3.1416</pose></include>
     <include><uri>model://construction_cone</uri><name>cone_1</name><static>true</static>
       <pose>-17.90 35.00 0 0 0 0.0000</pose></include>
     <include><uri>model://construction_cone</uri><name>cone_2</name><static>true</static>
@@ -227,5 +225,14 @@
           <waypoint><time>76.8</time><pose>-20.4 31.0 0 0 0 0.0000</pose></waypoint>
         </trajectory></script>
     </actor>
+    <model name="cachorro"><static>true</static>
+      <pose>18.6 20.0 0 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="corpo"><pose>0.05 0 0.35 0 0 0</pose><geometry><box><size>0.95 0.32 0.60</size></box></geometry></collision>
+        <visual name="visual"><geometry><mesh><uri>model://labrador/meshes/labrador.obj</uri></mesh></geometry></visual>
+      </link>
+      <plugin name="passeio" filename="libPasseioPlugin.so"><ponto>18.6 20.0</ponto><ponto>18.6 40.0</ponto>
+        <velocidade>0.8</velocidade><espera>10.0</espera></plugin>
+    </model>
   </world>
 </sdf>

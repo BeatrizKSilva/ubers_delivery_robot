@@ -1,0 +1,8 @@
+# https://github.com/mikedh/trimesh
+
+newmtl material_0
+Ka 0.70 0.70 0.70
+Kd 1.00 1.00 1.00
+Ks 0.05 0.05 0.05
+Ns 1.00000000
+map_Kd material_0.png

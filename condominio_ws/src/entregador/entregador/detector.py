@@ -26,8 +26,14 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import Bool, String
 from ultralytics import YOLO
 
-CLASSES = {0: 'pessoa', 1: 'bicicleta', 2: 'carro', 15: 'gato', 16: 'cachorro'}
-PAUSAM = {'pessoa', 'cachorro', 'gato'}
+# Classes do COCO usadas. Gato, cachorro, cavalo, ovelha e vaca viram "animal": num condominio, quando
+# o YOLO diz "cavalo" e quase certamente o cachorro (teste com o Labrador: de lado a 5 m ele
+# respondeu "horse" em 81 de 86 imagens).
+CLASSES = {0: 'pessoa', 1: 'bicicleta', 2: 'carro', 15: 'animal', 16: 'animal', 17: 'animal', 18: 'animal', 19: 'animal'}
+PAUSAM = {'pessoa', 'animal'}
+# "perto" = altura da caixa / altura da imagem acima disto (cerca de 2,5 m ou menos com esta camera).
+# O cachorro (0,7 m) e bem mais baixo que uma pessoa (1,8 m), entao o limite dele e menor.
+ALTURA_PERTO = {'pessoa': 0.60, 'animal': 0.25}
 PESOS = os.path.expanduser('~/condominio_ws/modelos_yolo/yolov8n.pt')
 
 
@@ -78,19 +84,20 @@ class Detector(Node):
         dets, alerta = [], False
         for b in r.boxes:
             c = CLASSES.get(int(b.cls), self.modelo.names[int(b.cls)]); conf = float(b.conf)
+            nome_coco = self.modelo.names[int(b.cls)]
             x0, y0, x1, y1 = [int(v) for v in b.xyxy[0].tolist()]
             cx = (x0 + x1) / 2
             # "perto" = a pessoa/animal ocupa mais de 60% da altura da imagem (~2,5 m ou menos
             # com esta camera). Antes valia ate ~5 m e o robo ficava parado esperando pedestres
             # que iam e voltavam longe dele (testado: 64 paradas sem chegar)
-            perto = (y1 - y0) > 0.60 * h
+            perto = (y1 - y0) > ALTURA_PERTO.get(c, 0.60) * h
             na_zona = zx0 <= cx <= zx1 and perto
             if na_zona and c in PAUSAM:
                 alerta = True
             cor = (0, 0, 255) if na_zona else (0, 200, 0)
             cv2.rectangle(img, (x0, y0), (x1, y1), cor, 2)
-            cv2.putText(img, f'{c} {conf:.2f}', (x0, max(12, y0 - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, cor, 1)
-            dets.append({'classe': c, 'conf': round(conf, 3), 'caixa': [x0, y0, x1, y1], 'na_zona': na_zona})
+            cv2.putText(img, f'{c} {conf:.2f}' if c != 'animal' else f'animal ({nome_coco}) {conf:.2f}', (x0, max(12, y0 - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, cor, 1)
+            dets.append({'classe': c, 'coco': nome_coco, 'conf': round(conf, 3), 'caixa': [x0, y0, x1, y1], 'na_zona': na_zona})
         if alerta:
             self.ultimo_alerta = agora
         ativo = agora - self.ultimo_alerta < 0.6            # segura o alerta 0,6 s (evita piscar)
