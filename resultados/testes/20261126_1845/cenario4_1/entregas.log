@@ -1,0 +1,75 @@
+[    0.0s] cenario cenario4: Entregas com obstaculos e pessoa/animal no caminho | pedidos: [2, 6]
+[   29.0s] obstaculo extra colocado em (-14.0, 19.0)
+[   29.2s] obstaculo extra colocado em (-16.8, 23.5)
+[   29.3s]   de (0.0, -6.0): casa 2=39 m, casa 6=55 m -> casa 2
+[   29.5s]   de (-18, 28): casa 6=47 m -> casa 6
+[   29.5s] ordem (vizinho mais proximo): [2, 6] | ~86 m ate a ultima casa
+[   29.5s] [1/2] indo para a casa 2 (tentativa 1)
+[  130.6s]   nao chegou na casa 2
+[  130.6s]   desenroscando: robo em (-17.9, 27.9), indo para o meio da rua (-14.0, 27.9)
+[  154.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  154.5s] [1/2] indo para a casa 2 (tentativa 2)
+[  157.9s]   freio solto apos 3.4 s (area livre)
+[  176.7s]   nao chegou na casa 2
+[  176.7s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[  199.8s]   casa 2 PULADA apos 2 tentativas (registrado)
+[  199.8s] [2/2] indo para a casa 6 (tentativa 1)
+[  202.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  205.6s]   freio solto apos 2.8 s (area livre)
+[  223.1s]   nao chegou na casa 6
+[  223.1s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[  231.2s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  234.0s]   freio solto apos 2.8 s (area livre)
+[  251.2s] [2/2] indo para a casa 6 (tentativa 2)
+[  274.2s]   nao chegou na casa 6
+[  274.2s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[  279.9s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  282.5s]   freio solto apos 2.6 s (area livre)
+[  297.4s]   casa 6 PULADA apos 2 tentativas (registrado)
+[  297.4s] voltando para a portaria
+[  310.9s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  313.3s]   freio solto apos 2.4 s (area livre)
+[  355.6s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  358.5s]   freio solto apos 2.9 s (area livre)
+[  386.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  389.5s]   freio solto apos 3.0 s (area livre)
+[  431.1s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  434.1s]   freio solto apos 3.0 s (area livre)
+[  462.9s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  465.4s]   freio solto apos 2.5 s (area livre)
+[  540.2s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  543.0s]   freio solto apos 2.8 s (area livre)
+[  584.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  587.3s]   freio solto apos 2.8 s (area livre)
+[  597.5s]   tempo esgotado indo para portaria
+[  597.5s]   nao chegou na portaria (tentativa 1)
+[  597.5s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[  694.7s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  697.3s]   freio solto apos 2.6 s (area livre)
+[  740.3s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  743.0s]   freio solto apos 2.7 s (area livre)
+[  770.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  773.8s]   freio solto apos 3.0 s (area livre)
+[  848.7s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  851.1s]   freio solto apos 2.4 s (area livre)
+[  893.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  896.5s]   freio solto apos 3.0 s (area livre)
+[  920.9s]   tempo esgotado indo para portaria
+[  920.9s]   nao chegou na portaria (tentativa 2)
+[  920.9s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[  968.8s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[  971.3s]   freio solto apos 2.5 s (area livre)
+[ 1000.2s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1002.6s]   freio solto apos 2.4 s (area livre)
+[ 1077.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1080.5s]   freio solto apos 3.0 s (area livre)
+[ 1121.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1123.8s]   freio solto apos 2.3 s (area livre)
+[ 1153.7s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1156.8s]   freio solto apos 3.1 s (area livre)
+[ 1231.5s] PARADA: pessoa/animal a frente (camera/YOLO): freio acionado
+[ 1234.4s]   freio solto apos 2.9 s (area livre)
+[ 1244.2s]   tempo esgotado indo para portaria
+[ 1244.2s]   nao chegou na portaria (tentativa 3)
+[ 1244.2s]   desenroscando: robo em (-18.1, 28.3), indo para o meio da rua (-14.0, 28.3)
+[ 1267.5s] FIM: 0/2 entregues, voltou a portaria: False, colisoes: 0, paradas por pessoa/animal (YOLO): 22, paradas por objeto nao mapeado (LiDAR): 0, tempo total: 1238 s

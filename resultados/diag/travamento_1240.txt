@@ -1,0 +1,8 @@
+t=1240.0s  robo=(-10.76, 15.25, -31 graus)  parado ha 1158 s
+Nav2 /cmd_vel: vx=0.00 wz=-1.00 (ha 0.1 s)
+rodas /cmd_vel_robo: vx=0.00 wz=-1.00 (ha 0.1 s)
+freio: nenhum
+TF map->base: (-10.76, 15.25) | centro do mapa local a 3.28 m do robo
+plano global: comeca a 0.01 m do robo, ponto mais perto a 0.01 m, recebido ha 0.6 s
+caminho do controlador (RPP): ponto mais perto a 17.63 m
+DIAGNOSTICO: (c) comando chega nas rodas mas o robo nao anda (preso fisicamente?)

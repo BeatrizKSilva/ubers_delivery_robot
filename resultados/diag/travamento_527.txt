@@ -1,0 +1,8 @@
+t=527.0s  robo=(-18.11, 28.32, -127 graus)  parado ha 394 s
+Nav2 /cmd_vel: vx=0.00 wz=0.00 (ha 2.7 s)
+rodas /cmd_vel_robo: vx=0.00 wz=0.00 (ha 2.1 s)
+freio: SOLTO:yolo:livre:2.5
+TF map->base: (-18.11, 28.32) | centro do mapa local a 4.00 m do robo
+plano global: comeca a 0.02 m do robo, ponto mais perto a 0.02 m, recebido ha 4.0 s
+caminho do controlador (RPP): ponto mais perto a 31.46 m
+DIAGNOSTICO: (a) o Nav2 esta mandando velocidade ~0
