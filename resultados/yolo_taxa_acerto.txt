@@ -1,6 +1,6 @@
-porteiro a 5 m               quadros na frente: 166 | detectado como pessoa: 166 (100.0%) | na zona:   0 | conf media: 0.90 | outras classes: {}
-porteiro a 2,5 m             quadros na frente: 140 | detectado como pessoa: 140 (100.0%) | na zona: 140 | conf media: 0.87 | outras classes: {}
-pedestre_1 cruzando a 5 m    quadros na frente:  21 | detectado como pessoa:  21 (100.0%) | na zona:   0 | conf media: 0.82 | outras classes: {}
-pedestre_2 cruzando a 5 m    quadros na frente:  25 | detectado como pessoa:  25 (100.0%) | na zona:   0 | conf media: 0.75 | outras classes: {}
-cachorro passando de lado a 3 m quadros na frente:  22 | detectado como animal:  18 ( 81.8%) | na zona:   6 | conf media: 0.52 | outras classes: {}
-cachorro vindo de frente     quadros na frente: 110 | detectado como animal:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {'pessoa': 77}
+porteiro a 5 m               quadros na frente: 162 | detectado como pessoa: 162 (100.0%) | na zona:   0 | conf media: 0.90 | outras classes: {} | por distancia: 0-4 m: 0/0, 4-8 m: 162/162, 8-12 m: 0/0
+porteiro a 2,5 m             quadros na frente: 161 | detectado como pessoa: 161 (100.0%) | na zona: 161 | conf media: 0.87 | outras classes: {} | por distancia: 0-4 m: 161/161, 4-8 m: 0/0, 8-12 m: 0/0
+pedestre_1 cruzando a 5 m    quadros na frente:  33 | detectado como pessoa:  33 (100.0%) | na zona:   0 | conf media: 0.84 | outras classes: {} | por distancia: 0-4 m: 0/0, 4-8 m: 33/33, 8-12 m: 0/0
+pedestre_2 cruzando a 5 m    quadros na frente:  23 | detectado como pessoa:  23 (100.0%) | na zona:   0 | conf media: 0.76 | outras classes: {} | por distancia: 0-4 m: 0/0, 4-8 m: 23/23, 8-12 m: 0/0
+cachorro passando de lado a 3 m quadros na frente:  22 | detectado como animal:  17 ( 77.3%) | na zona:   7 | conf media: 0.57 | outras classes: {} | por distancia: 0-4 m: 17/22, 4-8 m: 0/0, 8-12 m: 0/0
+cachorro vindo de frente     quadros na frente:  52 | detectado como animal:   0 (  0.0%) | na zona:   0 | conf media: 0.00 | outras classes: {'pessoa': 22} | por distancia: 0-4 m: 0/10, 4-8 m: 0/21, 8-12 m: 0/21
