@@ -20,7 +20,8 @@ import rclpy
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry, OccupancyGrid, Path
+from nav_msgs.msg import Odometry, Path
+from geometry_msgs.msg import PolygonStamped
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 
@@ -35,7 +36,7 @@ class Vigia(Node):
         self.cmd = Twist(); self.cmd_robo = Twist(); self.t_cmd = -1; self.t_cmd_robo = -1
         self.freio = 'nenhum'; self.ref = None; self.t_ref = None; self.ultimo_diag = -999
         self.create_subscription(Odometry, '/odom', self.cb_odom, 10)
-        self.create_subscription(OccupancyGrid, '/local_costmap/costmap', lambda m: setattr(self, 'costmap', m), 1)
+        self.create_subscription(PolygonStamped, '/local_costmap/published_footprint', lambda m: setattr(self, 'costmap', m), 10)
         self.create_subscription(Twist, '/cmd_vel', self.cb_cmd, 10)
         self.create_subscription(Twist, '/cmd_vel_robo', self.cb_cmd_robo, 10)
         self.create_subscription(String, '/freio/estado', lambda m: setattr(self, 'freio', m.data), 10)
@@ -59,12 +60,12 @@ class Vigia(Node):
         except Exception:
             tf_xy = (float('nan'), float('nan'))
         x, y = self.pose[:2]
-        c = self.costmap
-        if c is not None:
-            cx = c.info.origin.position.x + c.info.width * c.info.resolution / 2
-            cy = c.info.origin.position.y + c.info.height * c.info.resolution / 2
+        c = self.costmap        # Rodada 5: contorno do robo segundo o mapa local (nao o mapa inteiro)
+        if c is not None and c.polygon.points:
+            pts = c.polygon.points
+            cx, cy = sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts)
         else:
-            cx = cy = float('nan')
+            c = None; cx = cy = float('nan')
         if self.plano is not None and self.plano.poses:
             pts = [(p.pose.position.x, p.pose.position.y) for p in self.plano.poses]
             ini = math.dist(pts[0], (x, y)); mn = min(math.dist(p, (x, y)) for p in pts)
@@ -108,7 +109,7 @@ class Vigia(Node):
                f'rodas /cmd_vel_robo: vx={self.cmd_robo.linear.x:.2f} wz={self.cmd_robo.angular.z:.2f} (ha {t - self.t_cmd_robo:.1f} s)\n'
                f'freio: {self.freio}\n')
         tf_xy, cc, cd, ini, mn = self.medidas(t)
-        txt += (f'TF map->base: ({tf_xy[0]:.2f}, {tf_xy[1]:.2f}) | centro do mapa local a {cd:.2f} m do robo\n'
+        txt += (f'TF map->base: ({tf_xy[0]:.2f}, {tf_xy[1]:.2f}) | robo segundo o mapa local a {cd:.2f} m do real\n'
                 f'plano global: comeca a {ini:.2f} m do robo, ponto mais perto a {mn:.2f} m, recebido ha {t - self.t_plano:.1f} s\n'
                 f'caminho do controlador (RPP): ponto mais perto a {self.ctrl_min:.2f} m\n')
         # diagnostico automatico
@@ -121,13 +122,10 @@ class Vigia(Node):
         base = os.path.join(PASTA, f'travamento_{int(t)}')
         open(base + '.txt', 'w').write(txt)
         fig, ax = plt.subplots(figsize=(6, 6))
-        c = self.costmap
-        if c is not None:
-            a = np.array(c.data, dtype=np.int16).reshape(c.info.height, c.info.width)
-            a = np.where(a < 0, 50, a)
-            ox, oy, r = c.info.origin.position.x, c.info.origin.position.y, c.info.resolution
-            ax.imshow(a, origin='lower', cmap='magma_r', vmin=0, vmax=100,
-                      extent=[ox, ox + c.info.width * r, oy, oy + c.info.height * r])
+        c = self.costmap        # contorno do robo segundo o mapa local (vermelho)
+        if c is not None and c.polygon.points:
+            ps = list(c.polygon.points) + [c.polygon.points[0]]
+            ax.plot([p.x for p in ps], [p.y for p in ps], 'r--', lw=1.5)
         # contorno do robo (0,84 x 0,62)
         cs, sn = math.cos(yaw), math.sin(yaw)
         cant = [(0.42, 0.31), (0.42, -0.31), (-0.42, -0.31), (-0.42, 0.31), (0.42, 0.31)]

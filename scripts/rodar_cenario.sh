@@ -6,14 +6,14 @@ source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
 CEN=${1:-pedidos.yaml}; CAM=${2:-camera:=true}; LOC=${LOC:-perfeita}   # LOC=amcl para usar o AMCL
 mkdir -p $PROJ/resultados/logs
 # limpa restos de uma execucao anterior (ex.: job cancelado)
-pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/entregas|nav2_|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower|static_transform" 2>/dev/null
+pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|lib/entregador/entregas|nav2_|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower|static_transform" 2>/dev/null
 subir_sim $PROJ/resultados/logs/sim.log ros2 launch condominio_mundo simulacao.launch.py $CAM || exit 1
 for t in 1 2 3; do
   setsid ros2 launch condominio_mundo navegacao.launch.py localizacao:=$LOC > $PROJ/resultados/logs/nav2.log 2>&1 &
   NV=$!
   if esperar_nav2 $PROJ/resultados/logs/nav2.log; then echo "Nav2 ativo (tentativa $t)"; break; fi
   echo "Nav2 nao ativou em 90 s (tentativa $t), reiniciando o Nav2"; kill -INT -$NV; sleep 3
-  pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|nav2_|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
+  pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|nav2_|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
   [ $t = 3 ] && { parar_sim; exit 1; }
 done
 # monitor de recursos (a cada 10 s): fator de tempo real do Gazebo, carga da CPU, RAM e GPU
@@ -26,12 +26,42 @@ fi
 setsid ros2 run entregador alerta_lidar > $PROJ/resultados/logs/alerta_lidar.log 2>&1 &
 # vigia: registra travamentos e grava resultados/diag/vigia_<data>.csv (diagnostico)
 setsid ros2 run entregador vigia > $PROJ/resultados/logs/vigia.log 2>&1 &
+# (o filtro grep la embaixo usa "bt_navigato[r]|amc[l]" para o pkill abaixo nao mata-lo)
+# guarda do Nav2 (Rodada 4): o guarda_nav2 DETECTA o mapa local congelado e cria o arquivo-sinal;
+# este laco mata os processos do Nav2 e sobe tudo de novo (processo novo = sem travamento)
+rm -f $PROJ/resultados/logs/nav2_congelou; : > $PROJ/resultados/logs/nav2_reinicios.log; : > $PROJ/resultados/logs/nav2_threads.log
+setsid ros2 run entregador guarda_nav2 > $PROJ/resultados/logs/guarda.log 2>&1 &
+NAVPAT="nav2_|navegacao.launch|map_para_odom|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
+( N=0
+  while true; do
+    if [ -f $PROJ/resultados/logs/nav2_congelou ]; then
+      rm -f $PROJ/resultados/logs/nav2_congelou; N=$((N+1))
+      echo "$(date +%T) mapa local congelado: matando e subindo o Nav2 de novo (reinicio $N)" >> $PROJ/resultados/logs/nav2_reinicios.log
+      # diagnostico (sem sudo): em que chamada do kernel cada thread do controller_server esta parada
+      CP=$(pgrep -f "nav2_controller/controller_server" | head -1)
+      if [ -n "$CP" ]; then
+        { echo "== $(date +%T) reinicio $N - threads do controller_server (pid $CP): nome / wchan / estado"
+          for th in /proc/$CP/task/*; do echo "$(cat $th/comm 2>/dev/null) | $(cat $th/wchan 2>/dev/null) | $(awk '{print $3}' $th/stat 2>/dev/null)"; done
+        } >> $PROJ/resultados/logs/nav2_threads.log
+      fi
+      pkill -9 -f "$NAVPAT"; sleep 3
+      for t in 1 2 3; do
+        setsid ros2 launch condominio_mundo navegacao.launch.py localizacao:=$LOC > $PROJ/resultados/logs/nav2_reinicio$N.log 2>&1 &
+        if esperar_nav2 $PROJ/resultados/logs/nav2_reinicio$N.log; then
+          echo "$(date +%T) Nav2 de volta (tentativa $t)" >> $PROJ/resultados/logs/nav2_reinicios.log; break; fi
+        echo "$(date +%T) Nav2 nao voltou (tentativa $t)" >> $PROJ/resultados/logs/nav2_reinicios.log
+        pkill -9 -f "$NAVPAT"; sleep 3
+      done
+    fi
+    sleep 1
+  done ) &
+SUP=$!
 # GRAVAR=<pasta>: grava imagens da camera e a trajetoria para o video (usado pelo run_teste.sh)
 [ -n "$GRAVAR" ] && setsid ros2 run entregador gravador --ros-args -p pasta:=$GRAVAR > $PROJ/resultados/logs/gravador.log 2>&1 &
 sleep 8
-timeout 3000 ros2 run entregador entregas --pedidos $CEN --localizacao $LOC 2>&1 | grep -vE "^\[INFO\]|^\[WARN\].*(bt_navigator|amcl)"
+timeout 3000 ros2 run entregador entregas --pedidos $CEN --localizacao $LOC 2>&1 | grep -vE "^\[INFO\]|^\[WARN\].*(bt_navigato[r]|amc[l])"
 RC=${PIPESTATUS[0]}
-kill -INT -$NV 2>/dev/null; kill $MON 2>/dev/null; sleep 3
-pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|nav2_|bringup_launch|navegacao.launch|static_transform_publisher|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
+kill $SUP 2>/dev/null; kill -INT -$NV 2>/dev/null; kill $MON 2>/dev/null; sleep 3
+pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|nav2_|bringup_launch|navegacao.launch|static_transform_publisher|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
 parar_sim
 exit $RC

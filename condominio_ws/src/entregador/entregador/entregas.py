@@ -18,6 +18,9 @@ Passo a passo:
     (entregador/freio.py), sem cancelar a rota do Nav2; aqui so registramos as paradas;
   - obstaculos fisicos sao desviados pelo proprio Nav2 (LiDAR + costmap);
   - "colisao" = algo a menos de 5 cm da borda do robo no LiDAR (o corpo nao tem colisao fisica).
+  - se o mapa de custo local do Nav2 congelar, o guarda_nav2 avisa em /guarda/congelou e o
+    rodar_cenario.sh reinicia os processos do Nav2; aqui esperamos o Nav2 voltar e repetimos o
+    mesmo destino SEM gastar uma tentativa (Rodada 4).
 """
 import argparse, csv, math, os, time, datetime
 import yaml
@@ -90,6 +93,8 @@ class Entregador:
         self.nav.create_subscription(Odometry, '/odom', lambda m: setattr(self, 'pose_robo', (m.pose.pose.position.x, m.pose.pose.position.y)), 10)
         self.nav.create_subscription(LaserScan, 'scan_raw', self.cb_scan, qos_profile_sensor_data)
         self.spawn_cli = self.nav.create_client(SpawnEntity, '/spawn_entity')
+        self.congelou = False; self.reinicios_nav2 = 0
+        self.nav.create_subscription(String, '/guarda/congelou', lambda m: setattr(self, 'congelou', True), 10)
         os.makedirs(f'{PROJ}/resultados/logs', exist_ok=True)
         carimbo = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
         self.arq_log = open(f'{PROJ}/resultados/logs/entregas_{self.cenario}_{carimbo}.log', 'w')
@@ -169,6 +174,16 @@ class Entregador:
             atual = (casas[prox]['x'], casas[prox]['y'], casas[prox]['yaw'])
         return ordem, total
 
+    def esperar_nav2_voltar(self):
+        """O Nav2 esta sendo reiniciado (mapa local congelou): espera os processos novos ficarem ativos."""
+        self.reinicios_nav2 += 1
+        self.log(f'  MAPA LOCAL CONGELOU: Nav2 sendo reiniciado (reinicio {self.reinicios_nav2}), esperando ele voltar')
+        self.esperar(8.0)                                          # tempo para os processos velhos morrerem
+        self.nav.waitUntilNav2Active(localizer='map_server')       # espera os novos ficarem ativos
+        self.congelou = False
+        self.esperar(2.0)
+        self.log('  Nav2 de volta: repetindo o mesmo destino')
+
     def desenroscar(self):
         """Vai para o meio da rua mais proxima (sem pausas) antes de tentar de novo."""
         rx, ry = self.pose_robo
@@ -179,14 +194,25 @@ class Entregador:
         t0 = self.agora()
         while not self.nav.isTaskComplete() and self.agora() - t0 < 60:
             rclpy.spin_once(self.nav, timeout_sec=0.05)
+            if self.congelou:                                      # Nav2 reiniciando: nao da para cancelar
+                self.esperar_nav2_voltar(); return
         if not self.nav.isTaskComplete(): self.nav.cancelTask()
 
     def navegar(self, x, y, yaw, nome):
-        """Uma tentativa de ir ate (x, y, yaw), pausando para pessoa/animal. Retorna True se chegou."""
+        """Uma tentativa de ir ate (x, y, yaw). Retorna True se chegou. Se o Nav2 for reiniciado no meio
+        (mapa local congelou), espera ele voltar e repete o mesmo destino (ate 3 vezes) sem contar tentativa."""
+        for _ in range(4):
+            r = self._navegar_uma_vez(x, y, yaw, nome)
+            if r is not None: return r
+        return False
+
+    def _navegar_uma_vez(self, x, y, yaw, nome):
         t0 = self.agora()
         self.nav.goToPose(pose_msg(self.nav, x, y, yaw))
         while True:
             rclpy.spin_once(self.nav, timeout_sec=0.05)
+            if self.congelou:                       # o objetivo morreu junto com o Nav2: nao chamar cancelTask
+                self.esperar_nav2_voltar(); return None
             if self.nav.isTaskComplete():
                 return self.nav.getResult() == TaskResult.SUCCEEDED
             if self.agora() - t0 > TIMEOUT_NAV:
@@ -243,7 +269,8 @@ class Entregador:
         total = self.agora() - t_ini
         ok = sum(1 for l in self.linhas if l['status'] == 'ENTREGUE')
         self.log(f'FIM: {ok}/{len(ordem)} entregues, voltou a portaria: {volta}, colisoes: {self.colisoes}, '
-                 f'paradas por pessoa/animal (YOLO): {self.paradas}, paradas por objeto nao mapeado (LiDAR): {self.paradas_lidar}, tempo total: {total:.0f} s')
+                 f'paradas por pessoa/animal (YOLO): {self.paradas}, paradas por objeto nao mapeado (LiDAR): {self.paradas_lidar}, '
+                 f'reinicios do Nav2: {self.reinicios_nav2}, tempo total: {total:.0f} s')
         with open(self.arq_csv, 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(self.linhas[0].keys()) if self.linhas else ['cenario'])
             w.writeheader(); w.writerows(self.linhas)

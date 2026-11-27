@@ -10,4 +10,5 @@ setup(name=p, version='0.1.0', packages=[p],
                                           'alerta_lidar = entregador.alerta_lidar:main',
                                           'freio = entregador.freio:main',
                                           'gravador = entregador.gravador:main',
-                                          'vigia = entregador.vigia:main']})
+                                          'vigia = entregador.vigia:main',
+                                          'guarda_nav2 = entregador.guarda_nav2:main']})

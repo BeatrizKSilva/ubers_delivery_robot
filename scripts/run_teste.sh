@@ -20,7 +20,8 @@ for r in $(seq 1 $REP); do
     G=$PASTA/${c}_$r; mkdir -p $G
     echo "----- $c (execucao $r de $REP) -----"
     GRAVAR=$G bash $PROJ/scripts/rodar_cenario.sh $c.yaml camera:=true 2>&1 | grep -E "FIM|RESULTADO|Nav2 n|caiu"
-    cp $PROJ/resultados/logs/recursos.log $G/ 2>/dev/null
+    cp $PROJ/resultados/logs/recursos.log $PROJ/resultados/logs/guarda.log $PROJ/resultados/logs/nav2_reinicios.log $PROJ/resultados/logs/nav2_threads.log $G/ 2>/dev/null
+    echo "  mapa local congelou: $(grep -c CONGELADO $G/guarda.log 2>/dev/null)x | Nav2 voltou: $(grep -c 'de volta' $G/nav2_reinicios.log 2>/dev/null)x"
     cp "$(ls -t $PROJ/resultados/logs/entregas_${c}_* | head -1)" $G/entregas.log 2>/dev/null
     ~/condominio_ws/.venv/bin/python -W ignore $PROJ/ferramentas/gerar_video.py $G \
         $WS/install/condominio_mundo/share/condominio_mundo/maps/condominio.yaml $CFG/$c.yaml 2>&1 | tail -2
