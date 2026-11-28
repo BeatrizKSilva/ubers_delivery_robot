@@ -175,14 +175,21 @@ class Entregador:
         return ordem, total
 
     def esperar_nav2_voltar(self):
-        """O Nav2 esta sendo reiniciado (mapa local congelou): espera os processos novos ficarem ativos."""
+        """O Nav2 esta sendo reiniciado (mapa congelou): espera o rodar_cenario.sh avisar que ele voltou.
+        (Antes usava nav.waitUntilNav2Active(), que as vezes travava para sempre esperando a resposta
+        de um no que tinha acabado de ser morto - Rodada 8.)"""
         self.reinicios_nav2 += 1
         self.log(f'  MAPA LOCAL CONGELOU: Nav2 sendo reiniciado (reinicio {self.reinicios_nav2}), esperando ele voltar')
-        self.esperar(8.0)                                          # tempo para os processos velhos morrerem
-        self.nav.waitUntilNav2Active(localizer='map_server')       # espera os novos ficarem ativos
+        arq = f'{PROJ}/resultados/logs/nav2_voltou'
+        def lido():
+            try: return int(open(arq).read().strip() or 0)
+            except Exception: return 0
+        antes, t0 = lido(), self.agora()
+        while lido() <= antes and self.agora() - t0 < 120.0:
+            self.esperar(0.5)
         self.congelou = False
-        self.esperar(2.0)
-        self.log('  Nav2 de volta: repetindo o mesmo destino')
+        self.esperar(3.0)                                          # deixa os mapas de custo encherem
+        self.log('  Nav2 de volta: repetindo o mesmo destino' if lido() > antes else '  AVISO: o Nav2 nao avisou que voltou em 120 s; tentando assim mesmo')
 
     def desenroscar(self):
         """Vai para o meio da rua mais proxima (sem pausas) antes de tentar de novo."""

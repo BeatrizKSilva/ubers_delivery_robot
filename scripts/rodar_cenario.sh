@@ -29,7 +29,7 @@ setsid ros2 run entregador vigia > $PROJ/resultados/logs/vigia.log 2>&1 &
 # (o filtro grep la embaixo usa "bt_navigato[r]|amc[l]" para o pkill abaixo nao mata-lo)
 # guarda do Nav2 (Rodada 4): o guarda_nav2 DETECTA o mapa local congelado e cria o arquivo-sinal;
 # este laco mata os processos do Nav2 e sobe tudo de novo (processo novo = sem travamento)
-rm -f $PROJ/resultados/logs/nav2_congelou; : > $PROJ/resultados/logs/nav2_reinicios.log; : > $PROJ/resultados/logs/nav2_threads.log
+rm -f $PROJ/resultados/logs/nav2_congelou; echo 0 > $PROJ/resultados/logs/nav2_voltou; : > $PROJ/resultados/logs/nav2_reinicios.log; : > $PROJ/resultados/logs/nav2_threads.log
 setsid ros2 run entregador guarda_nav2 > $PROJ/resultados/logs/guarda.log 2>&1 &
 NAVPAT="nav2_|navegacao.launch|map_para_odom|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
 ( N=0
@@ -48,7 +48,8 @@ NAVPAT="nav2_|navegacao.launch|map_para_odom|amcl|map_server|lifecycle_manager|c
       for t in 1 2 3; do
         setsid ros2 launch condominio_mundo navegacao.launch.py localizacao:=$LOC > $PROJ/resultados/logs/nav2_reinicio$N.log 2>&1 &
         if esperar_nav2 $PROJ/resultados/logs/nav2_reinicio$N.log; then
-          echo "$(date +%T) Nav2 de volta (tentativa $t)" >> $PROJ/resultados/logs/nav2_reinicios.log; break; fi
+          echo "$(date +%T) Nav2 de volta (tentativa $t)" >> $PROJ/resultados/logs/nav2_reinicios.log
+          echo $N > $PROJ/resultados/logs/nav2_voltou; break; fi   # o entregas.py espera este arquivo
         echo "$(date +%T) Nav2 nao voltou (tentativa $t)" >> $PROJ/resultados/logs/nav2_reinicios.log
         pkill -9 -f "$NAVPAT"; sleep 3
       done

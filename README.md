@@ -11,12 +11,12 @@ No caminho, desvia de obstáculos e para quando o YOLO vê uma pessoa perto.
 
 ## 1. Resultado honesto (leia antes de apresentar)
 
-| O que funciona bem | O que não funciona bem |
+| O que funciona bem | O que ainda não é perfeito |
 |---|---|
-| Mundo do condomínio completo: 8 casas, ruas, adereços, 2 pedestres andando e cachorro | **A taxa de entrega é instável.** Na última bateria (8 execuções), o robô fez 16 de 30 entregas (cerca de 53%), e só 2 execuções foram perfeitas (por exemplo, o cenário 3 com 8/8) |
-| Mapa gerado automaticamente (SLAM) e Nav2 configurado para o tamanho do robô | O robô às vezes fica **preso** num ponto e não sai mais. O diagnóstico (seção 8) mostrou a causa principal: **o corpo do robô não tem colisão** e acaba "entrando" em caixas e pacotes |
-| Ordem por vizinho mais próximo, pacote no Gazebo, nova tentativa e log | O cachorro agora é um Labrador realista que passeia pela calçada: o YOLO acerta **82% de lado a 3 m** e 99% de frente a 3 m (parado). De longe e de frente, às vezes ele vira "pessoa" |
-| YOLOv8n na GPU: **100% de acerto nas pessoas** e o robô freia quando há uma pessoa perto | A localização é "perfeita" (transform fixo). O AMCL fica disponível como opção, mas perdia o robô |
+| Mundo do condomínio completo: 8 casas, ruas, adereços, 2 pedestres andando e um Labrador passeando | Um processo do Nav2 às vezes **para de receber a posição do robô** (seção 8). O `guarda_nav2` percebe e reinicia o Nav2 em ~8 s; a causa de fundo não foi encontrada |
+| **Última bateria (Rodada 7, 12 execuções): 40 de 42 entregas (95%) e 11 de 12 execuções perfeitas** (antes das melhorias: 53%) | Com 3 execuções por cenário, as porcentagens podem variar uns 10 pontos de uma bateria para outra |
+| Ordem por vizinho mais próximo, pacote no Gazebo, nova tentativa e log | O YOLO não reconhece o cachorro vindo de frente e de longe (vira "pessoa"); de lado a 3 m acerta 82% (seção 10) |
+| YOLOv8n na GPU: **100% de acerto nas pessoas**; o robô freia para pessoa ou animal perto | A localização é "perfeita" (transform fixo). O AMCL fica disponível como opção, mas perdia o robô |
 | Testes sem janela, com métricas em CSV, vídeo e trajeto gerados automaticamente | |
 
 **Para apresentar:** use o cenário 3 ou o 2, que já completaram, e mostre também o vídeo gravado
@@ -71,7 +71,7 @@ scripts/                   ambiente.sh, rodar_cenario.sh, run_teste.sh, apresent
 condominio_ws/src/
   uber_robot_description/  robô: URDF/xacro, mesh, launch, filtro_scan, teste_movimento, explorar_mapa
   condominio_mundo/        mundo, modelos, mapa, parâmetros do Nav2/SLAM, launches, plugin de colisão dos actors
-  entregador/              entregas (lógica), detector (YOLO), alerta_lidar, freio, gravador, vigia
+  entregador/              entregas (lógica), detector (YOLO), alerta_lidar, freio, gravador, vigia, guarda_nav2
 resultados/                planta, mapa, fotos, CSVs, vídeos e logs
 ```
 
@@ -111,25 +111,53 @@ resultados/                planta, mapa, fotos, CSVs, vídeos e logs
 ## 7. Decisões e simplificações (o que um avaliador vai perguntar)
 | Decisão | Por quê |
 |---|---|
-| Corpo do robô **sem** colisão (só as rodas colidem) | Com uma caixa de colisão, o LiDAR do Gazebo via o próprio corpo de forma aleatória (até 30% dos raios). Testamos 4 variações. |
+| Corpo do robô **com** colisão, numa categoria (0x02) que o LiDAR ignora (`MascaraColisaoPlugin`) | Sem colisão, o robô "entrava" em caixas e pacotes e ficava preso; com uma colisão comum, o LiDAR via o próprio corpo. |
+| Controlador **Regulated Pure Pursuit** no lugar do DWB | Com o corpo com colisão, o DWB não achava folga para manobrar; o RPP segue o caminho e reduz a velocidade perto de obstáculos (Rodada 1: 53% → 74%). |
+| Mapa de custo local 2D (`ObstacleLayer`) | O LiDAR é 2D; a camada 3D (voxel) era mais pesada e não acrescentava nada. |
+| Rodas publicando a 30 Hz (antes 100 Hz) e TF das rodas só uma vez | Eram ~400 mensagens de posição por segundo, sem necessidade. |
+| `guarda_nav2` + reinício do Nav2 por processo | Ver seção 8. Pedir o reinício ao próprio Nav2 (lifecycle) não funcionava: o pedido ficava sem resposta. |
 | Localização "perfeita" (map→odom fixo) | No Gazebo a odometria já é a posição exata, e o AMCL às vezes parava de atualizar. Num robô real, o AMCL seria obrigatório (`LOC=amcl`). |
 | Câmera de 320×240 | Com 640×480, o PC ficava sobrecarregado (carga 11, simulação até 4 vezes mais lenta), e o YOLO continuou com 100% nas pessoas. |
 | Só rua, calçada e portaria são navegáveis | O robô cortava caminho pela praça e pelos jardins e acabava preso em árvores e varandas. |
 | Pedestres esperam 25 s na calçada | Andando sem parar, eles bloqueavam a única saída o tempo todo. |
 | Robô para só para pessoa perto (menos de cerca de 2,5 m) | Parando para uma pessoa a 5 m, o robô quase não andava. |
 
-## 8. Diagnóstico das falhas (Etapa 7)
-O `vigia.py` registrou 17 travamentos, em `resultados/diag/`:
+## 8. Diagnóstico das falhas e melhorias (Etapa 7, rodadas de 26 a 28/11)
+Método: **uma mudança por rodada**, 12 execuções por rodada (4 cenários × 3), comparando com a rodada anterior.
+O `vigia.py` grava um CSV por execução (`resultados/diag/vigia_*.csv`) e uma imagem a cada travamento.
 
-| Tipo | Quantos | O que acontecia |
-|---|---|---|
-| (c) Comando chega às rodas, mas o robô não anda | 9 | O robô estava preso dentro da caixa azul ou do pacote, porque o corpo não tem colisão e o filtro do LiDAR escondia o obstáculo colado nele |
-| (a) Nav2 manda velocidade zero | 7 | Rota impossível perto de áreas proibidas |
-| (b) Freio segurando | 1 | Alerta do LiDAR |
+| Rodada | Mudança | Entregas | Execuções perfeitas |
+|---|---|---|---|
+| base | versão de 07/11 | 16/30 (53%) | 2/8 |
+| 1 | corpo com colisão + controlador Regulated Pure Pursuit | 31/42 (74%) | 6/12 |
+| 2 | mapa de custo local 2D | 34/42 (81%) | 6/12 |
+| 3 | guarda pedindo reinício ao Nav2 (lifecycle) | cancelada: o pedido nunca respondia e o robô ficava 50 min parado | – |
+| 5 | guarda reinicia os **processos** do Nav2 | 33/42 (79%) | 6/12 |
+| 6 | menos mensagens de TF (rodas a 30 Hz) | 40/42 (95%) | 9/12 |
+| 7 | guarda vigia também o mapa global (planejador) | **40/42 (95%)** | **11/12** |
+| 8 | recuperação mais robusta (ver abaixo); teste só do cenário 4, ×3 | 5/6 | 2/3, com 6 a 10 reinícios do Nav2 por execução |
 
-Tentamos a correção natural, que é dar colisão ao corpo numa categoria (0x02) que o LiDAR ignora (`MascaraColisaoPlugin`).
-**O LiDAR ficou limpo em 5 de 5 testes**, mas as entregas pioraram (0 a 1 por cenário), porque o Nav2 passou a não achar folga para manobrar.
-Essa versão está no git (commits `0763f22` e `f36045d`). **Próximo passo sugerido:** partir dela e ajustar o Nav2 com calma, rodada a rodada, observando o RViz.
+(A rodada 4 testou o reinício por processo e encontrou um bug: o `pkill` matava também o filtro `grep` do script de entregas. Corrigido.)
+
+**O problema principal ("mapa local congelado"):** de vez em quando, um processo do Nav2 (o controlador ou o
+planejador) **para de receber a posição do robô (TF)** e continua usando a última, sem nenhuma mensagem de erro.
+- No controlador, o mapa de custo local fica para trás; o robô sai dele e o Nav2 falha com `Resulting plan has 0 poses`.
+- No planejador, os caminhos saem de onde o robô estava 20–40 s antes, e o robô não consegue voltar à portaria.
+- Como foi provado: o mapa de custo publica o contorno do robô com o carimbo de tempo da posição que usou. No
+  congelamento, o carimbo para enquanto as mensagens continuam chegando.
+- O que **não** era a causa (testado): a camada 3D do mapa (Rodada 2), assinantes extras do mapa inteiro (Rodada 5),
+  o excesso de mensagens de TF (Rodada 6).
+- Contorno: `guarda_nav2.py` vigia os contornos do mapa local e do global. Se a posição usada estiver atrasada
+  e o robô já tiver andado mais de 0,5 m, ele avisa; o `rodar_cenario.sh` mata e sobe o Nav2 de novo (~8 s) e o
+  `entregas.py` repete o mesmo destino sem gastar tentativa. Tudo fica em `resultados/logs/guarda.log` e `nav2_reinicios.log`.
+- Rodada 8 (ajustes da recuperação): o `entregas.py` espera o aviso do `rodar_cenario.sh` (arquivo
+  `resultados/logs/nav2_voltou`) em vez de `waitUntilNav2Active()`, que às vezes travava para sempre; o guarda
+  não reinicia com o robô parado (evita reinícios em laço), a não ser que a posição esteja mais de 30 s atrasada.
+- **O congelamento piora com o PC carregado:** no teste da Rodada 8 a placa de vídeo estava em 70–90% por outros
+  programas do Windows (sem nenhum processo do projeto rodando) e houve 6 a 10 congelamentos por execução, contra 1 a 2
+  na Rodada 7. Para apresentar: feche jogos/vídeos/navegador pesado antes de rodar.
+- Próximo passo, se alguém quiser a causa de fundo: com `sudo apt install gdb`, tirar `thread apply all bt` do
+  processo congelado, ou testar outro RMW (Fast DDS com memória compartilhada).
 
 ## 9. Problemas comuns e soluções
 | Problema | Solução |
@@ -139,7 +167,7 @@ Essa versão está no git (commits `0763f22` e `f36045d`). **Próximo passo suge
 | Nav2 não ativa | O `rodar_cenario.sh` espera 90 s e reinicia o Nav2. Confira se há processos antigos (`parar_sim`) |
 | Processos antigos atrapalhando | `parar_sim` (definido no `ambiente.sh`) |
 | Gazebo lento | O `ambiente.sh` usa a GPU NVIDIA (`GALLIUM_DRIVER=d3d12`). Nos testes, deixe o Gazebo sem janela |
-| Robô travado num cenário | Limitação conhecida (seção 8). Rode de novo ou use outro cenário |
+| Robô travado num cenário | Veja `resultados/logs/guarda.log` (reinícios do Nav2) e `resultados/diag/` (vigia). Rode de novo |
 | Ponte do Claude parada | `bash $PROJ/scripts/ponte.sh` (para cancelar um job: crie o arquivo `ponte/cancelar`) |
 
 ## 10. Cachorro realista (atualização)
