@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
 # rodar_cenario.sh <cenarioN.yaml> [camera:=true|false]
 # camera:=true (padrao) liga tambem o detector YOLO; o alerta por LiDAR roda sempre.
-# Sobe mundo + Nav2 sem janelas, roda o cenario de entregas e desliga tudo no final.
+# Sobe mundo + Nav2, roda o cenario de entregas e desliga tudo no final.
+# GUI=1 (usado pelo apresentacao.sh): abre a janela do Gazebo e o RViz e, no fim, espera Enter.
+# Ctrl+C a qualquer momento fecha tudo.
 source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
 CEN=${1:-pedidos.yaml}; CAM=${2:-camera:=true}; LOC=${LOC:-perfeita}   # LOC=amcl para usar o AMCL
+GUI=${GUI:-0}
+TUDO="entregador.detector|alerta_lidar|lib/entregador/|nav2_|bringup_launch|navegacao.launch|static_transform_publisher|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower|rviz2"
+fechar_tudo(){ kill $SUP $MON 2>/dev/null; kill -INT -$NV 2>/dev/null; sleep 2; pkill -9 -f "$TUDO" 2>/dev/null; parar_sim; }
+trap 'echo; echo "Ctrl+C: fechando tudo..."; fechar_tudo; exit 130' INT TERM
 mkdir -p $PROJ/resultados/logs
 # limpa restos de uma execucao anterior (ex.: job cancelado)
-pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|lib/entregador/entregas|nav2_|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower|static_transform" 2>/dev/null
-subir_sim $PROJ/resultados/logs/sim.log ros2 launch condominio_mundo simulacao.launch.py $CAM || exit 1
+pkill -9 -f "$TUDO" 2>/dev/null
+SIMGUI=""; [ "$GUI" = 1 ] && SIMGUI="gui:=true"
+subir_sim $PROJ/resultados/logs/sim.log ros2 launch condominio_mundo simulacao.launch.py $CAM $SIMGUI || exit 1
 for t in 1 2 3; do
   setsid ros2 launch condominio_mundo navegacao.launch.py localizacao:=$LOC > $PROJ/resultados/logs/nav2.log 2>&1 &
   NV=$!
@@ -16,6 +23,12 @@ for t in 1 2 3; do
   pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|nav2_|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
   [ $t = 3 ] && { parar_sim; exit 1; }
 done
+# RViz (so com GUI=1). A config e copiada para um nome sem "nav2_": senao o reinicio do Nav2
+# (pkill "nav2_|...") fecharia o RViz junto
+if [ "$GUI" = 1 ]; then
+  cp /opt/ros/humble/share/nav2_bringup/rviz/nav2_default_view.rviz /tmp/vista_robo.rviz
+  setsid ros2 run rviz2 rviz2 -d /tmp/vista_robo.rviz --ros-args -p use_sim_time:=true > $PROJ/resultados/logs/rviz.log 2>&1 &
+fi
 # monitor de recursos (a cada 10 s): fator de tempo real do Gazebo, carga da CPU, RAM e GPU
 ( while true; do echo "$(date +%T) RTF=$(gz stats -p -d 1 2>/dev/null | tail -1 | cut -d, -f1) carga=$(cut -d' ' -f1 /proc/loadavg) RAM=$(free -m | awk '/Mem/{print $3}')MB GPU=$(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2>/dev/null)"; sleep 10; done ) > $PROJ/resultados/logs/recursos.log 2>&1 &
 MON=$!
@@ -62,7 +75,9 @@ SUP=$!
 sleep 8
 timeout 3000 ros2 run entregador entregas --pedidos $CEN --localizacao $LOC 2>&1 | grep -vE "^\[INFO\]|^\[WARN\].*(bt_navigato[r]|amc[l])"
 RC=${PIPESTATUS[0]}
-kill $SUP 2>/dev/null; kill -INT -$NV 2>/dev/null; kill $MON 2>/dev/null; sleep 3
-pkill -9 -f "entregador.detector|alerta_lidar|lib/entregador/gravador|lib/entregador/vigia|lib/entregador/guarda_nav2|nav2_|bringup_launch|navegacao.launch|static_transform_publisher|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower"
-parar_sim
+if [ "$GUI" = 1 ]; then
+  echo; echo "Cenario terminado (reinicios do Nav2 nesta execucao: $(cat $PROJ/resultados/logs/nav2_voltou))."
+  read -r -p "Aperte Enter para fechar o Gazebo e o RViz... " _
+fi
+fechar_tudo
 exit $RC
