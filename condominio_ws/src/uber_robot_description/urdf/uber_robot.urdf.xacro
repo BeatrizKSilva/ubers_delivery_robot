@@ -118,6 +118,25 @@
 
   </xacro:if>
 
+  <!-- Camera de FILMAGEM (so para o video de apresentacao): liga com a variavel de ambiente FILMAGEM=true.
+       Fica atras e acima do robo, 1280x720, e salva os quadros direto no disco (sem ROS/DDS).
+       Desligada por padrao: com ela desligada o robo e identico ao usado nos testes do relatorio. -->
+  <xacro:if value="$(optenv FILMAGEM false)">
+  <link name="filmagem_link"/>
+  <joint name="junta_filmagem" type="fixed"><parent link="base_link"/><child link="filmagem_link"/><origin xyz="-3.6 0 2.4" rpy="0 0.42 0"/></joint>
+  <gazebo reference="filmagem_link">
+    <sensor name="filmagem" type="camera">
+      <always_on>true</always_on><update_rate>$(optenv FILMAGEM_HZ 6)</update_rate>
+      <camera>
+        <horizontal_fov>1.25</horizontal_fov>
+        <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+        <clip><near>0.2</near><far>80</far></clip>
+        <save enabled="true"><path>$(optenv FILMAGEM_DIR /tmp/filmagem)</path></save>
+      </camera>
+    </sensor>
+  </gazebo>
+  </xacro:if>
+
   <!-- IMU -->
   <gazebo reference="imu_link">
     <sensor name="imu" type="imu">
