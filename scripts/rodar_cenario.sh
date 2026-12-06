@@ -4,7 +4,7 @@
 # Sobe mundo + Nav2, roda o cenario de entregas e desliga tudo no final.
 # GUI=1 (usado pelo apresentacao.sh): abre a janela do Gazebo e o RViz e, no fim, espera Enter.
 # Ctrl+C a qualquer momento fecha tudo.
-source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
+source "$(dirname "${BASH_SOURCE[0]}")"/ambiente.sh
 CEN=${1:-pedidos.yaml}; CAM=${2:-camera:=true}; LOC=${LOC:-perfeita}   # LOC=amcl para usar o AMCL
 GUI=${GUI:-0}
 TUDO="entregador.detector|alerta_lidar|lib/entregador/|nav2_|bringup_launch|navegacao.launch|static_transform_publisher|amcl|map_server|lifecycle_manager|controller_server|planner_server|bt_navigator|behavior_server|smoother_server|velocity_smoother|waypoint_follower|rviz2"

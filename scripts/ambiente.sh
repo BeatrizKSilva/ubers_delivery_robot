@@ -1,5 +1,5 @@
-# ambiente.sh - carregue com: source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
-export PROJ=/mnt/c/Users/beatr/Downloads/ubers_delivery_robot
+# ambiente.sh - carregue com: source scripts/ambiente.sh   (de qualquer pasta: source <projeto>/scripts/ambiente.sh)
+export PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # pasta do projeto (onde este script esta)
 export WS=~/condominio_ws
 source /opt/ros/humble/setup.bash
 [ -f $WS/install/setup.bash ] && source $WS/install/setup.bash

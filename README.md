@@ -51,8 +51,8 @@ Detecção (YOLOv8n, câmera 320×240): **100%** nas pessoas; cachorro de lado a
 ## Instalação
 
 1. Clone o repositório.
-2. Abra `scripts/ambiente.sh` e ajuste no início os caminhos do projeto (`PROJ`) e do workspace (`WS`).
-   Os scripts em `scripts/` fazem `source` desse arquivo pelo caminho completo: se mudar a pasta do projeto, ajuste também a linha `source` deles.
+2. O projeto pode ficar em qualquer pasta: os scripts descobrem sozinhos onde estão (`PROJ`). Se quiser o workspace de
+   compilação em outro lugar que não `~/condominio_ws`, ajuste `WS` no início de `scripts/ambiente.sh`.
 3. Crie as venvs (por exemplo `~/condominio_ws/.venv` e `~/condominio_ws/.venv_yolo`) e coloque `yolov8n.pt` em `~/condominio_ws/modelos_yolo/`.
 4. Compile:
    ```bash

@@ -8,7 +8,7 @@
 #   video_camera.mp4, video_camera.gif, trajeto.png, recursos.log, entregas.log
 # No fim: tabela-resumo (resultados/resumo.csv) e alerta se o notebook ficou sobrecarregado.
 # =====================================================================================
-source /mnt/c/Users/beatr/Downloads/ubers_delivery_robot/scripts/ambiente.sh
+source "$(dirname "${BASH_SOURCE[0]}")"/ambiente.sh
 REP=${1:-1}; shift
 CENARIOS=${@:-cenario1 cenario2 cenario3 cenario4}
 PASTA=$PROJ/resultados/testes/$(date +%Y%m%d_%H%M)
